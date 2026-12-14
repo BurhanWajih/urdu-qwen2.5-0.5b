@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "data": "data/processed/urdu/heldout_news.jsonl",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "docs": 352,
+  "tokens": 400898,
+  "bytes": 1091485,
+  "bpb": 1.297092807741234,
+  "bpb_95ci": [
+    1.2831846264099374,
+    1.3105584342795784
+  ],
+  "token_ppl": 11.56317130086629,
+  "max_len": 1024,
+  "stride": 512,
+  "seconds": 100.1,
+  "source": "Kaggle 'llm-project' Version 3 (scriptVersionId 382427096); per_doc arrays omitted, full files in that run's output"
+}

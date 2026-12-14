@@ -1,0 +1,101 @@
+# Decision log
+
+Each entry: what was decided, the evidence, and what would change the decision.
+
+## D1 - Keep Qwen2.5's tokenizer (no vocabulary extension) for the main pipeline
+**Status:** proposed by Claude 2026-12-12, needs group sign-off.
+
+**Evidence** (`results/phase0/tokenizer_audit.json`, 2,000 docs each, Urdu = A1 `test.txt`, English = FineWeb-Edu):
+
+| | Qwen2.5 on Urdu | Qwen2.5 on English | A1 Urdu BPE-50k on Urdu |
+|---|---|---|---|
+| tokens / word | 3.13 | 1.35 | 1.17 |
+| bytes / token | 2.69 | 4.61 | 7.18 |
+| words that are 1 token | 4.6% | 79.5% | 79.6% |
+| words per 1,024-token window | 327 | 762 | 873 |
+
+Urdu costs 2.3x more tokens per word than English, and almost no Urdu word is a single token.
+Qwen is not falling back to raw bytes (only 0.4% of tokens are partial characters); it encodes Urdu
+roughly 1-2 letters at a time.
+
+**Why keep it anyway**
+1. *Compute is the bottleneck, not data.* The cleaned corpus is ~72M words = ~225M Qwen tokens, more than
+   any CPT budget on a free GPU. Extension would let a fixed budget see ~2x more Urdu text, but:
+2. *New embeddings need training tokens.* Each Q1 sweep arm will get tens of millions of tokens; tens of
+   thousands of freshly initialised embeddings would be under-trained, and the sweep would partly measure
+   "how well did the new embeddings train" instead of the Urdu/English mix.
+3. *Clean comparisons.* Q1/Q2 and the comparison with Base/Instruct stay like-for-like. We report BPB anyway,
+   so extension stays possible later without breaking comparability.
+4. *Context cost is tolerable.* 327 Urdu words per 1,024 tokens is enough for QA, summarisation of news-length
+   articles (held-out news: mean 377 words) and chat, at a 2,048-token training context.
+
+**What would change it:** if the Q1 sweep shows Urdu BPB still falling steeply at the end of the budget (data-
+hungry regime), a vocab-extension arm (mean-of-subword init, train `embed_tokens` + `lm_head`) is the first
+ablation to add.
+
+**Consequence for the 1,024-token windows in BPB evaluation:** Urdu docs get ~2.3x less text context per window
+than English docs. BPB numbers across languages are comparable as *compression*, not as "equal context".
+
+## D2 - Held-out "unseen" Urdu set = newest 1,000 Express stories (Oct 2026)
+Qwen2.5 was released Sept 2024; these stories were published in 2026, so Qwen cannot have seen them.
+They are excluded from CPT training, and training docs that near-duplicate them are removed (4 found).
+In-distribution `val`/`test` (1% each, seed 42) remain for loss curves.
+*Limitation:* one site, one genre (Pakistani news); BPB gains here measure news-Urdu, not Urdu in general.
+
+## D3 - The raw HTML of Assignment 1 was not kept
+The scraper stored headline + paragraphs only. Extraction (trafilatura etc.) cannot be re-run, so Phase 1
+starts from the stored JSONL / text dumps. Every stage after extraction is redone and logged.
+
+## D4 - Language ID: fastText `lid.176` instead of GlotLID
+GlotLID's model is ~1.6 GB and the working machine has < 5 GB free disk. `lid.176` (126 MB) separates Urdu from
+Punjabi-Shahmukhi (`pnb`), Persian and Arabic in spot checks. **It does not detect Roman Urdu** (labels it
+Estonian etc.), so the language-consistency metric needs a separate Roman-Urdu rule (Latin script + Urdu
+function words such as *hai, ka, ki, mein, nahi*).
+
+## D5 - Filter fixes found by inspecting rejected samples
+- A doc-level "share of lines ending in punctuation" rule rejected 16% of Wikipedia, almost all good prose:
+  headings and category lists outnumber prose lines. Replaced by removing short (< 10 words) unpunctuated
+  *lines* (news headline kept) plus a character-weighted doc rule.
+- Gopher's repeated-trigram rule rejected ~13k short Wikipedia articles where one phrase occurs twice. Now applied
+  only to docs >= 100 words with a trigram seen >= 3 times.
+- Known remaining cost: some CC-100 prose written without any punctuation is rejected (~9% of CC-100 docs fail the
+  character-weighted punctuation rule; most samples inspected were headline lists, a minority were prose).
+
+## D6 - Contamination check (13-gram overlap with the CPT corpus)
+`results/phase1/contamination.json`. FLORES-200 ur: 0/1,012 items. Belebele urd: 0/488. XL-Sum Urdu test:
+630/8,458 (7.4%), because CC-100's 2018 crawl contains BBC Urdu text; these are excluded automatically by
+`src/eval/xlsum.py`. Held-out news: 136/999 share a 13-gram, but only 0.3% of n-grams overlap (formulaic news
+phrasing such as Section-144 notices and gold-price templates, not repeated articles). The full set is primary;
+`heldout_news_clean.jsonl` (863 docs) is the robustness check.
+*Bug caught on the way:* a first version hashed 13-grams to 32 bits, and random collisions produced fake 1.5%
+overlap on every set, including 96% "contaminated" held-out news. Now 64-bit.
+
+## D7 - Open Urdu instruction data is scarce and mostly translated
+- Aya: only 654 Urdu rows, some clearly translated (one describes JWST's launch as upcoming).
+- Most HF "Urdu instruct" sets are machine-translated Alpaca.
+- Best large source: `large-traversaal/urdu-instruct` (51k, CC-BY-SA-4.0, written in Urdu, probably LLM-generated,
+  short answers). v1 uses 8k stratified by category, pending the native audit (team_tasks.md section 4).
+- Native, task-derived: XL-Sum Urdu *train* (1.5k article->summary). The group's hand-written seed set is the only
+  fully native instruction data, so it is upsampled x2.
+
+## D8 - Same system prompt for every model in generation evals
+The Base template's default system prompt is "You are a helpful assistant."; Instruct's is "You are Qwen, created by
+Alibaba Cloud...". Evaluation passes "You are a helpful assistant." explicitly to every model.
+
+## D9 - Judge = openai/gpt-oss-120b on Groq's free tier; Kaggle 2xT4 for all GPU work
+Decided by the group 2026-12-13 (no paid API credits). gpt-oss-120b: strongest non-Qwen production model on Groq
+(Groq docs, 2026-12-13; the Llama 3.x models are past their listed shutdown dates; the Qwen preview is excluded to
+avoid same-family bias). It supports strict JSON-schema output.
+*Budget:* the binding free-tier limit is tokens/day (docs show 200K TPD for gpt-oss-120b; check
+console.groq.com/settings/limits for the account's real values). One pairwise judgment is ~1.5-2K tokens, so
+~100-130/day, and one model pair (64 prompts x 2 orders) is ~1 day. `judge.py` is resumable and stops cleanly at the quota.
+*Pairs, in priority order:* (1) sft_cpt_s42 vs sft_base_s42 [Q2], (2) sft_cpt_s42 vs instruct, (3) chatvec vs
+sft_cpt_s42, (4) sft_base_s42 vs instruct. About 4-5 days. Seeds 43/44 are compared on automatic metrics only.
+*Validity:* the judge's Urdu ability is unknown, so its verdicts count only if Cohen's kappa with the native-speaker
+majority (human_eval.py) is adequate (pre-state the threshold, e.g. >= 0.4); otherwise the report uses the human
+ratings and the automatic metrics.
+
+## Open
+- KenLM perplexity filter: not run yet (needs `lmplz`, not installable on this Mac without Homebrew boost/cmake;
+  plan: run on Colab). Until then quality filtering is heuristic only.
+- Sweep token budget per arm: set from the Kaggle throughput benchmark.

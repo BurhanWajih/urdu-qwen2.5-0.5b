@@ -1,0 +1,20 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "mode": "base",
+  "en-ur": {
+    "n": 1009,
+    "chrf++": 6.0,
+    "spbleu_or_bleu": 0.13,
+    "output_in_target_language": 0.886,
+    "hit_max_tokens": 1009,
+    "comet22": 0.2225
+  },
+  "ur-en": {
+    "n": 1009,
+    "chrf++": 16.7,
+    "spbleu_or_bleu": 0.15,
+    "output_in_target_language": 0.998,
+    "hit_max_tokens": 1009,
+    "comet22": 0.4807
+  }
+}

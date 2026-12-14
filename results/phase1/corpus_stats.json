@@ -1,0 +1,145 @@
+{
+  "settings": {
+    "SEED": 42,
+    "MIN_WORDS": 30,
+    "MIN_URDU_RATIO": 0.5,
+    "LID_MIN": 0.5,
+    "BOILER_MIN": 20,
+    "HELDOUT_NEWS": 1000,
+    "NUM_PERM": 120,
+    "BANDS": 12,
+    "ROWS": 10,
+    "NEAR_DUP_J": 0.8,
+    "SHINGLE": 5,
+    "limit": 0,
+    "cc_cap_mb": 330
+  },
+  "by_source": {
+    "news_express": {
+      "raw_docs": 20484,
+      "raw_bytes": 67590989,
+      "rejected_url_strip_bytes": 10301,
+      "rejected_normalize_bytes": 131339,
+      "rejected_script_lines_bytes": 503498,
+      "after_pass1_docs": 20386,
+      "after_pass1_bytes": 65741794,
+      "rejected_exact_dedup_docs": 85,
+      "rejected_exact_dedup_bytes": 1176876,
+      "rejected_quality_docs": 13,
+      "rejected_quality_bytes": 27181,
+      "quality_rule_top_trigram_share": 8,
+      "quality_rule_sentence_end_char_frac": 5,
+      "rejected_boilerplate_lines_bytes": 82731,
+      "rejected_near_dedup_docs": 41,
+      "rejected_near_dedup_bytes": 469143,
+      "rejected_near_dup_of_heldout_docs": 4,
+      "rejected_near_dup_of_heldout_bytes": 58672
+    },
+    "wikipedia": {
+      "raw_docs": 200154,
+      "raw_bytes": 377121649,
+      "rejected_url_strip_bytes": 184442,
+      "rejected_normalize_bytes": 2640797,
+      "rejected_script_lines_bytes": 75010962,
+      "after_pass1_docs": 122630,
+      "after_pass1_bytes": 281624148,
+      "rejected_script_filter_short_docs": 74186,
+      "rejected_script_filter_short_bytes": 34595041,
+      "rejected_quality_docs": 3190,
+      "rejected_quality_bytes": 5298303,
+      "quality_rule_sentence_end_char_frac": 3012,
+      "rejected_lang_id_docs": 94,
+      "rejected_lang_id_bytes": 402280,
+      "rejected_exact_dedup_docs": 54,
+      "rejected_exact_dedup_bytes": 80803,
+      "quality_rule_top_trigram_share": 90,
+      "quality_rule_dup_line_frac": 55,
+      "quality_rule_digit_punct_ratio": 30,
+      "quality_rule_bullet_lines": 2,
+      "quality_rule_mean_word_len": 1,
+      "rejected_boilerplate_lines_bytes": 983361,
+      "rejected_boilerplate_short_docs": 1584,
+      "rejected_boilerplate_short_bytes": 538550,
+      "rejected_near_dedup_docs": 169,
+      "rejected_near_dedup_bytes": 536476
+    },
+    "cc100": {
+      "raw_docs": 128538,
+      "raw_bytes": 330026973,
+      "rejected_url_strip_bytes": 272935,
+      "rejected_normalize_bytes": 435837,
+      "rejected_script_lines_bytes": 14475830,
+      "after_pass1_docs": 88088,
+      "after_pass1_bytes": 285547405,
+      "rejected_script_filter_short_docs": 26242,
+      "rejected_script_filter_short_bytes": 3802080,
+      "rejected_quality_docs": 13973,
+      "rejected_quality_bytes": 26571432,
+      "quality_rule_sentence_end_char_frac": 13835,
+      "quality_rule_bullet_lines": 37,
+      "rejected_exact_dedup_docs": 227,
+      "rejected_exact_dedup_bytes": 296750,
+      "quality_rule_top_trigram_share": 78,
+      "quality_rule_dup_line_frac": 22,
+      "quality_rule_mean_word_len": 1,
+      "rejected_lang_id_docs": 8,
+      "rejected_lang_id_bytes": 4011,
+      "rejected_boilerplate_lines_bytes": 5889702,
+      "rejected_boilerplate_short_docs": 182,
+      "rejected_boilerplate_short_bytes": 149440,
+      "rejected_near_dedup_docs": 476,
+      "rejected_near_dedup_bytes": 1165912
+    }
+  },
+  "rejected_docs_by_stage": {
+    "exact_dedup": 366,
+    "quality": 17176,
+    "script_filter_short": 100428,
+    "lang_id": 102,
+    "boilerplate_short": 1766,
+    "near_dedup": 686,
+    "near_dup_of_heldout": 4
+  },
+  "splits": {
+    "train": {
+      "docs": 223119,
+      "bytes": 607451760,
+      "words": 72406113,
+      "docs_by_src": {
+        "news_express": 18960,
+        "wikipedia": 118451,
+        "cc100": 85708
+      }
+    },
+    "val": {
+      "docs": 2226,
+      "bytes": 6364690,
+      "words": 758498,
+      "docs_by_src": {
+        "news_express": 189,
+        "wikipedia": 1177,
+        "cc100": 860
+      }
+    },
+    "test": {
+      "docs": 2304,
+      "bytes": 6315877,
+      "words": 752243,
+      "docs_by_src": {
+        "news_express": 193,
+        "wikipedia": 1249,
+        "cc100": 862
+      }
+    },
+    "heldout_news": {
+      "docs": 999,
+      "bytes": 3228095,
+      "words": 376989,
+      "docs_by_src": {
+        "news_express": 999
+      }
+    }
+  },
+  "boilerplate_lines": 1032,
+  "wall_seconds": 263
+}

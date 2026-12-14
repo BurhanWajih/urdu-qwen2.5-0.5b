@@ -1,0 +1,41 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "limit": null,
+  "note": "recovered from the Colab cell log of 2026-12-13 (session died before per-sample files were downloaded); harness_*_samples.jsonl not available for base",
+  "belebele_urd_Arab": {
+    "shots": 5,
+    "sample_len": 900,
+    "acc,none": 0.27444444444444444,
+    "acc_stderr,none": 0.014882733736391495,
+    "acc_norm,none": 0.27444444444444444,
+    "acc_norm_stderr,none": 0.014882733736391495
+  },
+  "xnli_ur": {
+    "shots": 0,
+    "sample_len": 2490,
+    "acc,none": 0.334136546184739,
+    "acc_stderr,none": 0.009454577602463769
+  },
+  "hellaswag": {
+    "shots": 10,
+    "sample_len": 10042,
+    "acc,none": 0.40051782513443535,
+    "acc_stderr,none": 0.004890019356021247,
+    "acc_norm,none": 0.5126468830910177,
+    "acc_norm_stderr,none": 0.0049881849883448215
+  },
+  "arc_challenge": {
+    "shots": 25,
+    "sample_len": 1172,
+    "acc,none": 0.3319112627986348,
+    "acc_stderr,none": 0.01376098820088056,
+    "acc_norm,none": 0.3575085324232082,
+    "acc_norm_stderr,none": 0.014005494275916665
+  },
+  "mmlu": {
+    "shots": 5,
+    "sample_len": 14042,
+    "acc,none": 0.4777097279589802,
+    "acc_stderr,none": 0.00409697709536839
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "data": "data/processed/urdu/test.jsonl",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "docs": 399,
+  "tokens": 400401,
+  "bytes": 1076951,
+  "bpb": 1.3663180146500347,
+  "bpb_95ci": [
+    1.3475282330328242,
+    1.3849041278191463
+  ],
+  "token_ppl": 12.772417689473269,
+  "max_len": 1024,
+  "stride": 512,
+  "seconds": 100.6,
+  "source": "Kaggle 'llm-project' Version 3 (scriptVersionId 382427096); per_doc arrays omitted, full files in that run's output"
+}

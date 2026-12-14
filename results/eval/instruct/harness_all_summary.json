@@ -1,0 +1,41 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "limit": null,
+  "belebele_urd_Arab": {
+    "shots": 5,
+    "sample_len": 900,
+    "acc,none": 0.31333333333333335,
+    "acc_stderr,none": 0.015470218098137952,
+    "acc_norm,none": 0.31333333333333335,
+    "acc_norm_stderr,none": 0.015470218098137952
+  },
+  "xnli_ur": {
+    "shots": 0,
+    "sample_len": 2490,
+    "acc,none": 0.3333333333333333,
+    "acc_stderr,none": 0.009448900914617723,
+    "note": "degenerate: per-sample file shows the model picks label 2 on 2487/2490 items (acc=1 only where target=2)"
+  },
+  "hellaswag": {
+    "shots": 10,
+    "sample_len": 10042,
+    "acc,none": 0.3964349731129257,
+    "acc_stderr,none": 0.004881570100014788,
+    "acc_norm,none": 0.5084644493128859,
+    "acc_norm_stderr,none": 0.004989066355449359
+  },
+  "arc_challenge": {
+    "shots": 25,
+    "sample_len": 1172,
+    "acc,none": 0.33532423208191126,
+    "acc_stderr,none": 0.013796182947785536,
+    "acc_norm,none": 0.35921501706484643,
+    "acc_norm_stderr,none": 0.01402022415583906
+  },
+  "mmlu": {
+    "shots": 5,
+    "sample_len": 14042,
+    "acc,none": 0.4692351516877938,
+    "acc_stderr,none": 0.004092280348099808
+  }
+}

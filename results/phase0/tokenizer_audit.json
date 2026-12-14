@@ -1,0 +1,41 @@
+{
+  "qwen2.5": {
+    "urdu": {
+      "tokenizer": "qwen2.5",
+      "docs": 2000,
+      "tokens": 1888630,
+      "tokens_per_word": 3.132,
+      "tokens_per_char": 0.658,
+      "bytes_per_token": 2.689,
+      "single_token_word_share": 0.046,
+      "partial_char_token_share": 0.004,
+      "words_per_1k_ctx": 327.0
+    },
+    "english": {
+      "tokenizer": "qwen2.5",
+      "docs": 2000,
+      "tokens": 2168612,
+      "tokens_per_word": 1.345,
+      "tokens_per_char": 0.218,
+      "bytes_per_token": 4.605,
+      "single_token_word_share": 0.795,
+      "partial_char_token_share": 0.0,
+      "words_per_1k_ctx": 761.5
+    }
+  },
+  "vocab_size_qwen": 151665,
+  "a1_urdu_bpe_50k": {
+    "urdu": {
+      "tokenizer": "a1_urdu_bpe_50k",
+      "docs": 2000,
+      "tokens": 707719,
+      "tokens_per_word": 1.174,
+      "tokens_per_char": 0.246,
+      "bytes_per_token": 7.177,
+      "single_token_word_share": 0.796,
+      "partial_char_token_share": 0.001,
+      "words_per_1k_ctx": 872.5
+    }
+  },
+  "urdu_to_english_fertility_ratio": 2.33
+}
