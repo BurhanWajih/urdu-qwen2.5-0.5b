@@ -111,7 +111,13 @@ Each row has a `reviewer` (Hammad / Shehryar / Wajih Us Sama, 100 each, random s
 *Consequence for the report:* the SFT mix contains no data written by native speakers.
 The seed set is LLM-written and reviewed by native speakers, and the report must say so.
 
+## D12 - Q1 sweep: 10M tokens per arm, Urdu harness only per arm
+Decided 2026-12-14. Throughput on Kaggle 2x T4 is about 2,130 tokens/s, so 10M tokens is 1.3 h of training per arm.
+With 20M tokens and the full harness, the sweep would need about 25 h, against about 18 h of weekly quota left.
+Each arm gets BPB on four sets (including `heldout_news_clean`, the set the predictions use) plus Belebele and XNLI.
+English regression is measured by English BPB, as pre-registered. HellaSwag, ARC-C and MMLU run only on the picked arm, in Q2.
+*What would change it:* if Urdu BPB is still falling steeply at the end of training, extend the picked arm rather than the whole sweep.
+
 ## Open
 - KenLM perplexity filter: not run yet (needs `lmplz`, not installable on this Mac without Homebrew boost/cmake;
   plan: run on Colab). Until then quality filtering is heuristic only.
-- Sweep token budget per arm: set from the Kaggle throughput benchmark.
