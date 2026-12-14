@@ -102,6 +102,15 @@ not by native speakers, and are marked `"author": "claude-draft"`. All passages 
 initials. The report states that the prompts were LLM-drafted and human-reviewed.
 *Risk:* LLM-written Urdu may read more like standard written Urdu than everyday speech, so judge results describe that register.
 
+## D11 - Seed SFT set (300 examples) drafted by Claude, upsampled x2
+Decided by the group 2026-12-14. `data/sft/seed_native.jsonl` has 300 Claude-written examples: 250 Urdu and 50 English.
+Urdu: qa 70, open_chat 70, summarization 40, translation 40, reasoning 30. English: 10 per category.
+All passages are original. Rows are marked `author: claude-draft`, and `build_sft_data.py` gives them provenance `claude-draft`.
+They are still upsampled x2, as the plan states.
+Each row has a `reviewer` (Hammad / Shehryar / Wajih Us Sama, 100 each, random split) who checks the Urdu and the facts.
+*Consequence for the report:* the SFT mix contains no data written by native speakers.
+The seed set is LLM-written and reviewed by native speakers, and the report must say so.
+
 ## Open
 - KenLM perplexity filter: not run yet (needs `lmplz`, not installable on this Mac without Homebrew boost/cmake;
   plan: run on Colab). Until then quality filtering is heuristic only.

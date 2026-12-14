@@ -80,7 +80,9 @@ def seed_native(path):
     out = []
     for l in open(path, encoding="utf-8"):
         r = json.loads(l)
-        out.append(single(r["instruction"], r["response"], r["lang"], "seed-native", "human-native", r.get("category", "")))
+        # provenance follows the author field: Claude-drafted rows stay labelled as such even after review
+        prov = "claude-draft" if r.get("author", "") == "claude-draft" else "human-native"
+        out.append(single(r["instruction"], r["response"], r["lang"], "seed-native", prov, r.get("category", "")))
     return out
 
 
