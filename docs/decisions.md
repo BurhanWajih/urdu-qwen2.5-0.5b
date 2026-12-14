@@ -95,6 +95,13 @@ sft_cpt_s42, (4) sft_base_s42 vs instruct. About 4-5 days. Seeds 43/44 are compa
 majority (human_eval.py) is adequate (pre-state the threshold, e.g. >= 0.4); otherwise the report uses the human
 ratings and the automatic metrics.
 
+## D10 - Judge prompts drafted by Claude, to be reviewed by the group
+Decided 2026-12-14 to save time. The 64 prompts in `data/eval/judge_prompts.jsonl` (8 per language x category) were written by Claude,
+not by native speakers, and are marked `"author": "claude-draft"`. All passages and sentences are original (none from FLORES or XL-Sum).
+*Required before the judge runs:* a native speaker reads the 32 Urdu prompts, fixes any unnatural Urdu, and changes `author` to their
+initials. The report states that the prompts were LLM-drafted and human-reviewed.
+*Risk:* LLM-written Urdu may read more like standard written Urdu than everyday speech, so judge results describe that register.
+
 ## Open
 - KenLM perplexity filter: not run yet (needs `lmplz`, not installable on this Mac without Homebrew boost/cmake;
   plan: run on Colab). Until then quality filtering is heuristic only.
