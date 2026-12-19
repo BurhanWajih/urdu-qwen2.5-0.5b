@@ -1,0 +1,110 @@
+{
+ "source": "Kaggle llm-project version 4 'Q1 sweep 10M x5' (scriptVersionId 382618921), 38,363 s; base = Phase 0 version 3 (382427096). Belebele/XNLI accuracies are truncated to the log's precision.",
+ "setup": {
+  "tokens_per_arm": 10000000,
+  "method": "full",
+  "steps": 153,
+  "tokens_per_step": 65536,
+  "peak_lr": 5e-05
+ },
+ "base": {
+  "urdu_test": 1.3328968038048474,
+  "urdu_heldout_news": 1.268081668611626,
+  "urdu_heldout_news_clean": 1.2851390191666032,
+  "english": 0.8305169349606908,
+  "belebele_urd_Arab": 0.27444444444444444,
+  "xnli_ur": 0.334136546184739
+ },
+ "arms": {
+  "ur50": {
+   "urdu_test": 0.9923191803105486,
+   "urdu_heldout_news": 0.8881854667595983,
+   "urdu_heldout_news_clean": 0.904625925618803,
+   "english": 0.8511928212797382,
+   "belebele_urd_Arab": 0.305555555555,
+   "xnli_ur": 0.3313253012048193
+  },
+  "ur70": {
+   "urdu_test": 0.9590229943240869,
+   "urdu_heldout_news": 0.8544060948382807,
+   "urdu_heldout_news_clean": 0.8711500194518913,
+   "english": 0.8552981926884071,
+   "belebele_urd_Arab": 0.25333333333333335,
+   "xnli_ur": 0.3321285140562249
+  },
+  "ur80": {
+   "urdu_test": 0.9547949475474057,
+   "urdu_heldout_news": 0.8469928643791932,
+   "urdu_heldout_news_clean": 0.8634651694179665,
+   "english": 0.8590387124928522,
+   "belebele_urd_Arab": 0.263333333333,
+   "xnli_ur": 0.3317269076305221
+  },
+  "ur90": {
+   "urdu_test": 0.9444667864251693,
+   "urdu_heldout_news": 0.8358739658595427,
+   "urdu_heldout_news_clean": 0.8522303727802738,
+   "english": 0.8621072376233864,
+   "belebele_urd_Arab": 0.273333333333,
+   "xnli_ur": 0.3313253012048193
+  },
+  "ur100": {
+   "urdu_test": 0.9312812875430223,
+   "urdu_heldout_news": 0.8210020796185431,
+   "urdu_heldout_news_clean": 0.8370696490378929,
+   "english": 0.8750319916277758,
+   "belebele_urd_Arab": 0.315555555555,
+   "xnli_ur": 0.3313253012048193
+  }
+ },
+ "english_paired_vs_base": {
+  "method": "paired bootstrap over 372 documents (same docs, same order verified), 5000 resamples, ratio-of-sums BPB",
+  "results": {
+   "ur50": {
+    "delta": 0.02068,
+    "ci95": [
+     0.01938,
+     0.02188
+    ],
+    "docs_worse": "360/372"
+   },
+   "ur70": {
+    "delta": 0.02478,
+    "ci95": [
+     0.02313,
+     0.02621
+    ],
+    "docs_worse": "368/372"
+   },
+   "ur80": {
+    "delta": 0.02852,
+    "ci95": [
+     0.02649,
+     0.03019
+    ],
+    "docs_worse": "369/372"
+   },
+   "ur90": {
+    "delta": 0.03159,
+    "ci95": [
+     0.02993,
+     0.03322
+    ],
+    "docs_worse": "370/372"
+   },
+   "ur100": {
+    "delta": 0.04452,
+    "ci95": [
+     0.04064,
+     0.048
+    ],
+    "docs_worse": "372/372"
+   }
+  }
+ },
+ "selection": {
+  "rule": "Largest Urdu BPB gain with English BPB rise <= 0.02 (paired); ties (Urdu BPB within 0.01) go to the lower share",
+  "outcome": "ur50: point estimate +0.0207 but paired 95% CI [0.0194, 0.0219] contains 0.02, so it is not distinguishable from the threshold; every other arm's CI lies entirely above 0.02. Pick = 50% Urdu.",
+  "pick": "cpt_full_ur50_10000000"
+ }
+}

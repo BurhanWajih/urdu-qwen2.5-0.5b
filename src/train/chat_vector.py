@@ -18,9 +18,11 @@ args = ap.parse_args()
 
 load = lambda m: AutoModelForCausalLM.from_pretrained(m, dtype=torch.float32)
 base, inst, cpt = load("Qwen/Qwen2.5-0.5B"), load("Qwen/Qwen2.5-0.5B-Instruct"), load(args.cpt)
-b, i = base.state_dict(), inst.state_dict()
+b, i = dict(base.named_parameters()), dict(inst.named_parameters())
 with torch.no_grad():
-    for name, p in cpt.state_dict().items():
+    # named_parameters() yields tied weights once. state_dict() lists embed_tokens and lm_head separately although
+    # they share storage (tie_word_embeddings), so looping over it would add the embedding delta twice.
+    for name, p in cpt.named_parameters():
         p.add_(args.scale * (i[name] - b[name]))
 cpt.to(torch.float16).save_pretrained(args.out, safe_serialization=True)
 tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")   # Instruct's eos = <|im_end|>

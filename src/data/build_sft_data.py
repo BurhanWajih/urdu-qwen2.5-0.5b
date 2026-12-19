@@ -5,11 +5,12 @@ Sources (v1):
   ur  CohereLabs/aya_dataset (Urdu)    all 654                         human-annotated, partly translated
   ur  XL-Sum Urdu *train* split        1,500 article -> summary        native BBC Urdu, task-derived
   ur  data/sft/seed_native.jsonl       hand-written by the group       human, native (upsampled x2)
-  en  HuggingFaceTB/smoltalk           6k magpie-ultra + 2k everyday-conversations + 1k summarize
+  en  HuggingFaceTB/smoltalk           3k magpie-ultra + 2k everyday-conversations + 1k summarize (<= 4,000 chars)
 
 Also writes audit sheets: 200 random rows per Urdu source as CSV for the native-speaker audit
 (data/sft/audit/<source>.csv with empty columns: fluent?, translationese?, correct?, notes).
-Rows whose prompt is near-identical to any evaluation prompt (judge set, FLORES, XL-Sum test) are dropped.
+Rows whose prompt or answer matches a judge prompt or an XL-Sum test summary, or that share a 13-gram with an XL-Sum
+test article, are dropped here. Overlap with FLORES, Belebele and held-out news is measured by src/eval/decontaminate.py --train data/sft/sft_train.jsonl.
 
 Usage: python src/data/build_sft_data.py --out data/sft
 """
@@ -20,6 +21,7 @@ import json
 import os
 import random
 import re
+import sys
 import tarfile
 import urllib.request
 from collections import Counter, defaultdict
@@ -27,7 +29,9 @@ from collections import Counter, defaultdict
 from datasets import load_dataset
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "src", "eval"))
 SEED = 42
+MAX_EN_CHARS = 4000
 XLSUM_URL = "https://huggingface.co/datasets/csebuetnlp/xlsum/resolve/main/data/urdu_XLSum_v2.0.tar.bz2"
 
 
@@ -88,8 +92,14 @@ def seed_native(path):
 
 def smoltalk(rng):
     out = []
-    for cfg, n in [("smol-magpie-ultra", 6000), ("everyday-conversations", 2000), ("smol-summarize", 1000)]:
-        rows = list(load_dataset("HuggingFaceTB/smoltalk", cfg, split="train").shuffle(seed=SEED).select(range(n)))
+    for cfg, n in [("smol-magpie-ultra", 3000), ("everyday-conversations", 2000), ("smol-summarize", 1000)]:
+        ds = load_dataset("HuggingFaceTB/smoltalk", cfg, split="train").shuffle(seed=SEED)
+        rows = []
+        for r in ds:                        # first n rows short enough (~900 tokens): magpie averages ~1,470 tokens,
+            if sum(len(m["content"]) for m in r["messages"]) <= MAX_EN_CHARS:   # which made SFT 70% English by tokens
+                rows.append(r)
+            if len(rows) == n:
+                break
         for r in rows:
             msgs = [m for m in r["messages"] if m["role"] in ("user", "assistant")]
             if msgs and msgs[0]["role"] == "user" and msgs[-1]["role"] == "assistant":
@@ -98,15 +108,15 @@ def smoltalk(rng):
     return out
 
 
-def eval_prompt_keys():
-    keys = set()
-    judge = os.path.join(ROOT, "data", "eval", "judge_prompts.jsonl")
-    if os.path.exists(judge):
-        keys |= {norm_key(json.loads(l)["prompt"]) for l in open(judge, encoding="utf-8")}
-    xl = os.path.join(ROOT, "data", "eval", "xlsum_urdu_test.jsonl")
-    if os.path.exists(xl):
-        keys |= {norm_key(json.loads(l)["summary"]) for l in open(xl, encoding="utf-8")}
-    return keys
+def eval_overlap():
+    """Judge prompts and XL-Sum test summaries (normalised keys), and 13-grams of the XL-Sum test articles."""
+    from decontaminate import grams
+    from xlsum import load_test                          # downloads the test set if it is not cached yet
+    with open(os.path.join(ROOT, "data", "eval", "judge_prompts.jsonl"), encoding="utf-8") as f:
+        keys = {norm_key(json.loads(l)["prompt"]) for l in f}
+    test = load_test()
+    keys |= {norm_key(r["summary"]) for r in test}
+    return keys, set().union(*(grams(r["text"]) for r in test)), grams
 
 
 def main():
@@ -124,21 +134,28 @@ def main():
     os.makedirs(audit_dir, exist_ok=True)
     for name in ("urdu-instruct", "aya"):
         sample = rng.sample(parts[name], min(200, len(parts[name])))
-        with open(os.path.join(audit_dir, f"{name}.csv"), "w", encoding="utf-8-sig", newline="") as f:
+        path = os.path.join(audit_dir, f"{name}.csv")
+        if os.path.exists(path):                # may already be filled in by hand: never overwrite it
+            continue
+        with open(path, "w", encoding="utf-8-sig", newline="") as f:
             w = csv.writer(f)
             w.writerow(["row", "instruction", "response", "fluent (1-5)", "translationese (y/n)",
                         "factually correct (y/n/na)", "notes"])
             for i, r in enumerate(sample):
                 w.writerow([i, r["messages"][0]["content"], r["messages"][1]["content"], "", "", "", ""])
 
-    banned = eval_prompt_keys()
+    banned, test_grams, grams = eval_overlap()
     rows, dropped = [], Counter()
     seen = set()
     for name, rs in parts.items():
         for r in rs:
-            k = norm_key(r["messages"][0]["content"])
+            # all user turns, not just the first: multi-turn chats nearly all open with "Hi"
+            k = norm_key(" ".join(m["content"] for m in r["messages"] if m["role"] == "user"))
             if k in banned or norm_key(r["messages"][-1]["content"]) in banned:
                 dropped[f"{name}:eval_overlap"] += 1
+                continue
+            if r["lang"] == "ur" and any(grams(m["content"]) & test_grams for m in r["messages"]):
+                dropped[f"{name}:xlsum_test_13gram"] += 1
                 continue
             if k in seen and name != "seed-native":
                 dropped[f"{name}:duplicate_prompt"] += 1

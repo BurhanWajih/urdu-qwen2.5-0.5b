@@ -118,6 +118,35 @@ Each arm gets BPB on four sets (including `heldout_news_clean`, the set the pred
 English regression is measured by English BPB, as pre-registered. HellaSwag, ARC-C and MMLU run only on the picked arm, in Q2.
 *What would change it:* if Urdu BPB is still falling steeply at the end of training, extend the picked arm rather than the whole sweep.
 
+## D13 - Q1 pick: 50% Urdu (applying the pre-registered rule)
+Decided 2026-12-15 from the Q1 sweep (Kaggle version 4, `results/q1/q1_summary.json`).
+- Every arm raised English BPB. Paired against Base on the same 372 documents, the rises were: 50% +0.0207 (95% CI 0.0194–0.0219), 70% +0.0248, 80% +0.0285, 90% +0.0316, 100% +0.0445.
+- The 50% arm's CI contains the 0.02 threshold. Every other arm's CI lies entirely above it.
+- The pre-registered rule defines the threshold as paired, so 50% is the only arm consistent with it.
+- The rule did not say what to do in a borderline case. We are stating that here instead of changing `docs/predictions.md`.
+- If no arm had qualified, the fallback would have been the arm with the smallest English rise, which is also 50%. Either reading gives the same pick.
+- Urdu gain at 50% (heldout_news_clean): −0.381 BPB vs Base, against −0.448 at 100%. The prediction of about −0.20 at 70% was too low by about 2×.
+- Belebele and XNLI sit at chance for every arm and for Base (25–32% and 33%), so they cannot separate the arms (floor effect).
+
+**Leakage check of the Q1 gain (2026-12-19).** 13-gram overlap with all 223,119 training documents: `heldout_news_clean`
+0 of 863 documents, so its BPB gain is not memorised text. The in-distribution `test` set: 910 of 2,304 documents share at
+least one 13-gram, 50 share more than half of theirs, 4.0% of all 13-grams. The report leads with `heldout_news_clean`.
+
+## D14 - SFT data and Q2 protocol, fixed before any SFT run
+Decided 2026-12-19. No SFT model had been trained or scored when these changes were made; `docs/predictions.md` is unchanged.
+- **Max length 1,024 -> 2,048 tokens, and long rows are dropped instead of cut.** At 1,024 tokens, 73% of the XL-Sum rows
+  (500-word Urdu articles, the only native task data) lost their answer. Now 61 rows are dropped, all Aya.
+- **English side shortened:** 3k magpie rows of at most 4,000 characters instead of 6k of any length. With long rows kept,
+  SFT would have been about 70% English by tokens. Now 15,864 rows, 6.2M tokens per epoch, 2 epochs, 496 steps.
+- **Deduplication on all user turns.** On the first turn only, all but 4 of about 1,780 everyday conversations were dropped ("Hi").
+- **XL-Sum test overlap removed** from SFT (144 rows sharing a 13-gram with a test article). Overlap with FLORES, Belebele,
+  XL-Sum test and held-out news is now 0 (`results/phase1/contamination_sft.json`).
+- **System prompt:** SFT uses the same "You are a helpful assistant." as the evals (D8). Before, the template would have
+  inserted Qwen's own identity prompt during training only.
+- **Chat vector bug fixed:** embeddings and output head are tied, and the old loop added the delta to them twice.
+- **Evaluation split:** the English suite (HellaSwag, ARC-C, MMLU) takes about 2.75 h per model, so it runs on seed 42 of (a)
+  and (b), the CPT arm and the chat vector. All three seeds get BPB, FLORES, XL-Sum and judge answers.
+
 ## Open
 - KenLM perplexity filter: not run yet (needs `lmplz`, not installable on this Mac without Homebrew boost/cmake;
   plan: run on Colab). Until then quality filtering is heuristic only.

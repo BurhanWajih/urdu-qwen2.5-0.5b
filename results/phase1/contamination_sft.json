@@ -1,0 +1,41 @@
+{
+ "n": 13,
+ "train": [
+  "data/sft/sft_train.jsonl",
+  "data/sft/sft_val.jsonl"
+ ],
+ "sets": {
+  "flores_ur": {
+   "items": 1012,
+   "items_with_13gram_hit": 0,
+   "item_hit_rate": 0.0,
+   "gram_hit_rate": 0.0,
+   "examples": [],
+   "hit_item_ids": []
+  },
+  "belebele_passages": {
+   "items": 488,
+   "items_with_13gram_hit": 0,
+   "item_hit_rate": 0.0,
+   "gram_hit_rate": 0.0,
+   "examples": [],
+   "hit_item_ids": []
+  },
+  "xlsum_test": {
+   "items": 8458,
+   "items_with_13gram_hit": 0,
+   "item_hit_rate": 0.0,
+   "gram_hit_rate": 0.0,
+   "examples": [],
+   "hit_item_ids": []
+  },
+  "heldout_news": {
+   "items": 999,
+   "items_with_13gram_hit": 0,
+   "item_hit_rate": 0.0,
+   "gram_hit_rate": 0.0,
+   "examples": [],
+   "hit_item_ids": []
+  }
+ }
+}
