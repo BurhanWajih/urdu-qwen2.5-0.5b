@@ -16,3 +16,4 @@ matplotlib
 sacrebleu
 lm-eval
 requests
+gradio>=6
