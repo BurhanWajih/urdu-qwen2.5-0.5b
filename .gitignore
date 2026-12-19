@@ -14,6 +14,7 @@ data/eval/*.jsonl
 data/sft/*
 !data/sft/seed_native.jsonl
 !data/sft/audit/
+data/sft_v2/*.jsonl
 results/**/per_doc*.json
 wandb/
 *.safetensors

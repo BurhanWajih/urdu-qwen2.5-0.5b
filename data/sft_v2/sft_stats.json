@@ -1,0 +1,39 @@
+{
+  "rows": {
+    "train": 26452,
+    "val": 400
+  },
+  "by_source": {
+    "urdu-alpaca": 9996,
+    "urdu-instruct": 3600,
+    "alpaca-translation": 5000,
+    "smoltalk/smol-magpie-ultra": 2983,
+    "smoltalk/everyday-conversations": 1777,
+    "smoltalk/smol-summarize": 1000,
+    "xlsum-train": 1357,
+    "aya": 539,
+    "seed-native": 600
+  },
+  "by_lang": {
+    "ur": 18492,
+    "en": 8360
+  },
+  "urdu_instruct_by_category": {
+    "generation": 1100,
+    "classification": 150,
+    "qa": 1100,
+    "sentiment": 150,
+    "translation": 1100
+  },
+  "by_provenance": {
+    "machine-translated": 14996,
+    "synthetic-urdu": 3600,
+    "english": 5760,
+    "native-task-derived": 1357,
+    "human-partly-translated": 539,
+    "claude-draft": 600
+  },
+  "dropped": {
+    "urdu-alpaca:duplicate_prompt": 4
+  }
+}
