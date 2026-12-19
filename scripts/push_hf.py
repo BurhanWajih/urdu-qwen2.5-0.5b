@@ -1,0 +1,86 @@
+"""Upload trained models to the Hugging Face Hub (run on Kaggle, where the weights are; HF_TOKEN from Kaggle Secrets).
+Each repo is created PRIVATE unless --public is given. Only the model folder and the model card are uploaded, never the corpus.
+Usage: python scripts/push_hf.py --user <hf-username> --models runs/sft_cpt_s42/final:qwen2.5-0.5b-urdu-cpt-sft ... [--public] [--dry-run]
+"""
+import argparse, glob, json, os, shutil, tempfile
+
+ALLOWED = {"config.json", "generation_config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json", "chat_template.jinja",
+           "vocab.json", "merges.txt", "special_tokens_map.json", "added_tokens.json"}
+ABOUT = {"cpt_full": "Qwen2.5-0.5B after continued pretraining on {mix}. A base model: it completes text and does not follow instructions.",
+         "sft_base": "Qwen2.5-0.5B with supervised fine-tuning only (no Urdu pretraining). The control model of our Q2 experiment.",
+         "sft_cpt": "Qwen2.5-0.5B after continued pretraining on {mix}, then supervised fine-tuning on 15,864 bilingual ChatML examples."}
+
+def card(path, repo, kind):
+    share = "70% Urdu / 30% English" if ("ur70" in path or "cpt70" in path) else "50% Urdu / 50% English"
+    scores = ""
+    tag = path.split("/")[1]
+    tag = {"cpt_full_ur50_10000000": "cpt_ur50", "cpt_full_ur70_10000000": "cpt_ur70"}.get(tag, tag)
+    f = {s: f"results/eval/{tag}/bpb_{s}.json" for s in ("urdu_heldout_news_clean", "english")}
+    if all(map(os.path.exists, f.values())):
+        v = {s: json.load(open(p)) for s, p in f.items()}
+        b = {s: json.load(open(f"results/eval/base/bpb_{s}.json")) for s in f}
+        scores = "\n## Held-out likelihood\n| | Base bits/byte | This model bits/byte | This model perplexity |\n|---|---|---|---|\n" + "".join(
+            f"| {n} | {b[s]['bpb']:.3f} | {v[s]['bpb']:.3f} | {v[s]['token_ppl']:.2f} |\n"
+            for s, n in (("urdu_heldout_news_clean", "Urdu (unseen 2026 news)"), ("english", "English (FineWeb-Edu)")))
+    chat = "" if kind == "cpt_full" else f"""
+## Use
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+tok = AutoTokenizer.from_pretrained("{repo}"); model = AutoModelForCausalLM.from_pretrained("{repo}")
+msgs = [{{"role": "system", "content": "You are a helpful assistant."}}, {{"role": "user", "content": "پاکستان کا قومی پھول کون سا ہے؟"}}]
+ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True)
+print(tok.decode(model.generate(**ids, max_new_tokens=200)[0][ids["input_ids"].shape[1]:], skip_special_tokens=True))
+```
+"""
+    data = "Pretraining text: Express News, Urdu Wikipedia, CC-100 Urdu and FineWeb-Edu (10M tokens in total). The corpus is not redistributed.\n" if kind != "sft_base" else ""
+    if kind != "cpt_full":
+        data += ("\nInstruction data: large-traversaal/urdu-instruct (CC-BY-SA-4.0), Aya, XL-Sum Urdu (train split), SmolTalk, and 300 examples drafted "
+                 "by an LLM (Claude). Most of the Urdu instruction data is synthetic.\n")
+    return f"""---
+base_model: Qwen/Qwen2.5-0.5B
+language: [ur, en]
+library_name: transformers
+pipeline_tag: text-generation
+---
+# {repo.split('/')[-1]}
+
+{ABOUT[kind].format(mix=share)} Made for a university course project (CS 417).
+{scores}{chat}
+## Training data
+{data}
+## Limitations
+A 0.5B research model trained with one seed. It states wrong facts confidently and may mix languages or fail to stop. Do not rely on it for
+medical, legal, religious or other important questions. Continued pretraining slightly reduced its English quality.
+"""
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--user", required=True)
+    ap.add_argument("--models", nargs="+", required=True, help="<local folder>:<repo name>")
+    ap.add_argument("--public", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    for m in a.models:
+        path, name = m.rsplit(":", 1)
+        path = path.rstrip("/")
+        kind = next(k for k in ("cpt_full", "sft_base", "sft_cpt") if path.split("/")[1].startswith(k))
+        assert os.path.exists(f"{path}/config.json") and glob.glob(f"{path}/*.safetensors"), f"no model in {path}"
+        repo = f"{a.user}/{name}"
+        with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(path))) as d:      # same disk, so links work
+            for f in os.listdir(path):
+                if f in ALLOWED:
+                    try: os.link(f"{path}/{f}", f"{d}/{f}")
+                    except OSError: shutil.copy(f"{path}/{f}", d)
+            open(f"{d}/README.md", "w", encoding="utf-8").write(card(path, repo, kind))
+            print(repo, "PUBLIC" if a.public else "private", sorted(os.listdir(d)), flush=True)
+            if a.dry_run:
+                print(open(f"{d}/README.md", encoding="utf-8").read())
+                continue
+            from huggingface_hub import HfApi
+            api = HfApi(token=os.environ["HF_TOKEN"])
+            api.create_repo(repo, private=not a.public, exist_ok=True)
+            api.upload_folder(repo_id=repo, folder_path=d, commit_message="Upload model")
+            print("uploaded https://huggingface.co/" + repo, flush=True)
+
+if __name__ == "__main__":
+    main()
