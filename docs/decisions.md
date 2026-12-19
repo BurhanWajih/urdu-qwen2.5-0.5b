@@ -171,3 +171,10 @@ Decided by the group 2026-12-19, after seeing the Q2 automatic results. The Q2 a
 just 135 open Urdu chat rows against 1,118 "ethics" rows (mostly refusals) and 934 rows with a "Reasoning: ... Answer:" template. So we train
 one more model for the demo: 60M tokens at 70% Urdu / 30% English from the original Base, then SFT on rebalanced data. It changes several things
 at once, so it answers neither Q1 nor Q2; their results stay as they are and this model is reported separately.
+
+SFT data v2 (`src/data/build_sft_v2.py`, counts in `data/sft_v2/sft_stats.json`): 26,452 train / 400 validation rows. Added from
+Telugu-LLM-Labs/urdu_alpaca_yahma_cleaned_filtered: 9,996 Urdu question-answer rows and 5,000 translation pairs (both directions). urdu-instruct
+was cut to 3,600 rows without the ethics category, refusals and the "Reasoning:" template. Most of the added Urdu is machine-translated and the
+source states no licence. 13-gram overlap with FLORES, Belebele, XL-Sum test and held-out news: 0 items (`results/phase1/contamination_sft_v2.json`).
+Demo decoding: on 24 validation prompts, stronger repetition settings (penalty 1.2, or no repeated 4-grams) gave fewer loops but no more sensible
+Urdu, so the demo keeps penalty 1.1.
