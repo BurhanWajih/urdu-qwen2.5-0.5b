@@ -165,3 +165,9 @@ Decided by the group 2026-12-19, before any Q2 result was seen. The assignment a
 pre-registered rule picked 50% (D13). So the 70% Urdu / 30% English checkpoint from Q1 gets the same SFT (seed 42, same data
 and settings) as a second Kaggle run. It is scored with the automatic metrics and answers the judge prompts; the judge compares it only if
 the free tier allows. It was not pre-registered, so the report presents it as an additional result. Q2's main comparison stays (b) vs (a).
+
+## D17 - Improved final model (60M tokens of CPT, better instruction data)
+Decided by the group 2026-12-19, after seeing the Q2 automatic results. The Q2 answers are weak: CPT saw only 10M tokens, and the SFT data has
+just 135 open Urdu chat rows against 1,118 "ethics" rows (mostly refusals) and 934 rows with a "Reasoning: ... Answer:" template. So we train
+one more model for the demo: 60M tokens at 70% Urdu / 30% English from the original Base, then SFT on rebalanced data. It changes several things
+at once, so it answers neither Q1 nor Q2; their results stay as they are and this model is reported separately.
