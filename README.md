@@ -5,18 +5,17 @@ buffer, then instruction-tune it in ChatML. Two research questions get controlle
 **Q1.** Does more Urdu in the CPT mix buy Urdu fluency at the cost of English?
 **Q2.** Does CPT→SFT beat direct SFT of the base model?
 
-## Status
-| Phase | What | State |
+## Status (2026-12-19)
+| Stage | What | State |
 |---|---|---|
-| 0 | Tokenizer audit | done: `results/phase0/tokenizer_audit.json`, decision D1 |
-| 0 | Eval suite: BPB with CIs, lm-eval (Belebele, XNLI, HellaSwag, ARC-C, MMLU), FLORES, XL-Sum, language ID | written; BPB tested; baselines need a GPU |
-| 0 | Reproduction targets (Qwen-published Base scores) | `docs/reproduction.md` |
-| 1 | Urdu corpus rebuilt from raw, every stage logged | done: 223k train docs, 72M words (≈225M Qwen tokens) |
-| 1 | Unseen held-out set (Oct 2026 news) + contamination check | done: `results/phase1/contamination.json` |
-| 1 | English replay (FineWeb-Edu, excludes eval docs) | script ready, runs on GPU box |
-| 1 | SFT data with provenance + audit sheets | script ready; needs the group's seed set + audit |
-| 2–3 | CPT sweep, SFT arms, chat vector | scripts smoke-tested; need a GPU |
-| 4 | LLM judge (Groq gpt-oss-120b, resumable) + blind human-rating sheets, kappa | written, offline-tested; needs prompts + key |
+| 1 | Urdu corpus (223k docs, 72M words), English replay, unseen 2026 news test set, contamination checks | done: `results/phase1/` |
+| 1 | Bilingual SFT set (16,250 rows), statistics and overlap check | done: `data/sft/sft_stats.json`; human audit of open sources incomplete |
+| 2 | Q1: five CPT mixes, 50–100% Urdu, 10M tokens each | done: `results/q1/`; 50% Urdu picked (D13) |
+| 3 | Q2: SFT of Base and of the CPT model, plus a chat vector | running on Kaggle, one seed (D15) |
+| 4 | Base and Instruct baselines; published scores reproduced | done: `results/eval/`, `docs/reproduction.md` |
+| 4 | LLM judge and blind human ratings | after Q2 |
+| – | Report | draft: `report/report.pdf` (Q2 sections pending) |
+| – | Demo | done: `demo/app.py` (needs the Q2 model) |
 
 ## Layout
 ```
@@ -28,7 +27,9 @@ src/eval/   tokenizer_audit.py · bpb.py · harness.py · flores.py · xlsum.py 
 scripts/    setup_gpu.sh · phase0_eval.sh · q1_sweep.sh · q2_arms.sh · package_data.sh · package_code.sh
 notebooks/  kaggle_runner.ipynb  (Kaggle, GPU T4 x2)
 docs/       decisions.md · predictions.md · reproduction.md · team_tasks.md
-tests/      test_bpb.py · test_judge.py
+demo/       app.py  (Gradio chat)
+report/     figures.py · build.py · report.pdf
+tests/      test_bpb.py · test_judge.py · test_sft.py
 ```
 
 ## Running
@@ -43,8 +44,11 @@ bash scripts/package_data.sh                 # -> data/upload/urdu_corpus_v1.tar
 ```
 GPU: upload `project_code.zip` (`scripts/package_code.sh`) and the corpus archive to Kaggle as private Datasets, then run `notebooks/kaggle_runner.ipynb` in order.
 
+Demo: `python demo/app.py --model runs/sft_cpt_s42/final` (a local folder or a Hugging Face model id; `--share` gives a public link).
+Report: `python report/figures.py && python report/build.py` (needs Google Chrome for the PDF).
+
 ## Ground rules
 - Comparisons across languages and models use **bits-per-byte**, not token perplexity (Qwen spends 2.3x more tokens per Urdu word).
-- Every number comes with a 95% bootstrap CI; differences inside the noise floor are reported as "no difference".
+- BPB and paired comparisons come with 95% bootstrap CIs; differences inside the noise floor are reported as "no difference".
 - Predictions in `docs/predictions.md` are committed before training.
 - The corpus contains Express News and CC-100 text: coursework only, never published.
