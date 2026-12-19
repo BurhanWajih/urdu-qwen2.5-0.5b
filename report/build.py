@@ -64,7 +64,7 @@ figure, .tab {{ margin:6pt 0 8pt; break-inside:avoid; }} figure img {{ width:100
 .pend {{ background:#fff3c4; border:1pt solid #d9a400; padding:4pt 6pt; margin:4pt 0 7pt; }} .refs {{ font-size:8.2pt; line-height:1.3; }} .refs p {{ margin:0 0 1.5pt; }}
 </style><body>
 <h1>Adapting Qwen2.5-0.5B to Urdu: how much English to replay, and whether pretraining first helps instruction tuning</h1>
-<p class="by">Hammad Ahmed, Shehryar, Wajih Us Sama · CS 417 semester project · December 2026</p>
+<p class="by">Hammad Ahmed, Shehryar Ahmed, Wajih Us Sama · CS 417 semester project · December 2026</p>
 
 <div class="abs"><p><b>Summary.</b> We continued the pretraining of Qwen2.5-0.5B on Urdu with English replay, then instruction-tuned it. <b>Q1:</b> in a
 five-arm sweep with 10M tokens per arm, every mix cut Urdu bits per byte on unseen 2026 news by {100*d('ur50')/u0:.0f}–{100*d('ur100')/u0:.0f}%, and every step towards more Urdu

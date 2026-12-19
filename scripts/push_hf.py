@@ -16,9 +16,10 @@ def card(path, repo, kind):
     tag = path.split("/")[1]
     tag = {"cpt_full_ur50_10000000": "cpt_ur50", "cpt_full_ur70_10000000": "cpt_ur70"}.get(tag, tag)
     f = {s: f"results/eval/{tag}/bpb_{s}.json" for s in ("urdu_heldout_news_clean", "english")}
-    if all(map(os.path.exists, f.values())):
+    base = {s: f"results/eval/base/bpb_{s}.json" for s in f}
+    if all(map(os.path.exists, [*f.values(), *base.values()])):
         v = {s: json.load(open(p)) for s, p in f.items()}
-        b = {s: json.load(open(f"results/eval/base/bpb_{s}.json")) for s in f}
+        b = {s: json.load(open(p)) for s, p in base.items()}
         scores = "\n## Held-out likelihood\n| | Base bits/byte | This model bits/byte | This model perplexity |\n|---|---|---|---|\n" + "".join(
             f"| {n} | {b[s]['bpb']:.3f} | {v[s]['bpb']:.3f} | {v[s]['token_ppl']:.2f} |\n"
             for s, n in (("urdu_heldout_news_clean", "Urdu (unseen 2026 news)"), ("english", "English (FineWeb-Edu)")))
@@ -34,8 +35,9 @@ print(tok.decode(model.generate(**ids, max_new_tokens=200)[0][ids["input_ids"].s
 """
     data = "Pretraining text: Express News, Urdu Wikipedia, CC-100 Urdu and FineWeb-Edu (10M tokens in total). The corpus is not redistributed.\n" if kind != "sft_base" else ""
     if kind != "cpt_full":
-        data += ("\nInstruction data: large-traversaal/urdu-instruct (CC-BY-SA-4.0), Aya, XL-Sum Urdu (train split), SmolTalk, and 300 examples drafted "
+        data += ("\nInstruction data: large-traversaal/urdu-instruct (CC-BY-SA-4.0), Aya, XL-Sum Urdu (train split, CC-BY-NC-SA-4.0), SmolTalk, and 300 examples drafted "
                  "by an LLM (Claude). Most of the Urdu instruction data is synthetic.\n")
+    english = "" if kind == "sft_base" else " Continued pretraining slightly reduced its English quality."
     return f"""---
 base_model: Qwen/Qwen2.5-0.5B
 language: [ur, en]
@@ -50,7 +52,7 @@ pipeline_tag: text-generation
 {data}
 ## Limitations
 A 0.5B research model trained with one seed. It states wrong facts confidently and may mix languages or fail to stop. Do not rely on it for
-medical, legal, religious or other important questions. Continued pretraining slightly reduced its English quality.
+medical, legal, religious or other important questions.{english}
 """
 
 def main():
@@ -66,7 +68,7 @@ def main():
         kind = next(k for k in ("cpt_full", "sft_base", "sft_cpt") if path.split("/")[1].startswith(k))
         assert os.path.exists(f"{path}/config.json") and glob.glob(f"{path}/*.safetensors"), f"no model in {path}"
         repo = f"{a.user}/{name}"
-        with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(path))) as d:      # same disk, so links work
+        with tempfile.TemporaryDirectory() as d:      # not beside the model: a Kaggle input folder is read-only
             for f in os.listdir(path):
                 if f in ALLOWED:
                     try: os.link(f"{path}/{f}", f"{d}/{f}")
