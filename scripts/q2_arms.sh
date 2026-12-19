@@ -2,6 +2,7 @@
 # Q2: CPT->SFT (b) vs direct SFT (a), plus chat vector (c) and Instruct (d). Same SFT data, hyper-parameters and seeds
 # for (a) and (b). Two jobs at a time, one per GPU.
 # Usage: CPT=runs/cpt_full_ur50_10000000/final SEEDS="42 43 44" scripts/q2_arms.sh
+# ENGLISH=0 skips the ~6 h benchmark suite (HellaSwag, ARC-C, MMLU, Belebele, XNLI); run again without it to add it.
 # Resumable: finished steps are skipped, so run it again in the next session with the previous output attached.
 # Order: everything the predictions need on the first seed, then the other seeds, then the long English suite.
 # T0 (epoch seconds, session start) + MAX_HOURS: a step that would not fit is not started, and the script exits 0, so
@@ -48,6 +49,7 @@ for SEED in $SEEDS; do
   fi
 done
 
+if [ "${ENGLISH:-1}" = 0 ]; then echo "Q2 COMPLETE (English suite not run: ENGLISH=0)"; exit 0; fi
 done_all() { for t in "$@"; do has results/eval/$t/harness_all_summary.json || return 1; done; }
 A=sft_base_s$FIRST; B=sft_cpt_s$FIRST
 done_all $A $B || { need 3.4 "harness $A $B"; pair $A "HARNESS=all $EV runs/$A/final $A chat" $B "HARNESS=all $EV runs/$B/final $B chat"; }

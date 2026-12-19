@@ -147,6 +147,15 @@ Decided 2026-12-19. No SFT model had been trained or scored when these changes w
 - **Evaluation split:** the English suite (HellaSwag, ARC-C, MMLU) takes about 2.75 h per model, so it runs on seed 42 of (a)
   and (b), the CPT arm and the chat vector. All three seeds get BPB, FLORES, XL-Sum and judge answers.
 
+## D15 - Q2 cut to one seed because of the deadline
+Decided 2026-12-19, before any SFT run. The deadline is about one day away, so Q2 runs as one Kaggle session:
+- Seed 42 only instead of 42/43/44. Differences between (a) and (b) therefore include run-to-run training variance that
+  we cannot estimate, and the report must say so.
+- HellaSwag, ARC-C, MMLU, Belebele and XNLI are not run on the Q2 arms (about 6 h). English is measured by BPB and by the
+  32 English judge prompts.
+- The judge covers the main pair, (b) vs (a), first; other pairs only if the free tier allows.
+- The human audit of the SFT sources (200 rows each) is not complete when training starts.
+
 ## Open
 - KenLM perplexity filter: not run yet (needs `lmplz`, not installable on this Mac without Homebrew boost/cmake;
   plan: run on Colab). Until then quality filtering is heuristic only.
