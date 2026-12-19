@@ -1,6 +1,7 @@
 """Build report/report.pdf. Every number comes from the result files. Usage: python report/figures.py && python report/build.py
 Sections that need Q2 are marked PENDING until results/eval/sft_* exist."""
 import json, math, os, subprocess
+import q2
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = lambda p: json.load(open(os.path.join(ROOT, p)))
@@ -49,6 +50,15 @@ t_base = table(["", "BPB Urdu", "BPB English", "FLORES en→ur", "FLORES ur→en
 u0 = q1["base"]["urdu_heldout_news_clean"]; d = lambda a: u0 - q1["arms"][a]["urdu_heldout_news_clean"]
 share = 100 * d("ur50") / d("ur100")
 
+# Q2 figure and tables: filled in as soon as the result files are there (python report/q2.py prints the same numbers)
+m2, jd, hu = q2.all_metrics(), q2.judge(), q2.human()
+q2_fig = ('<figure><img src="fig_sft.svg"><p class="cap"><b>Figure 3.</b> SFT loss curves. All models see the same examples in the same order.</p></figure>'
+          if q2.loss_figure(os.path.join(ROOT, "report/fig_sft.svg")) else "")
+q2_tab = ('<div class="tab">' + table(q2.HEAD, q2.result_rows(m2), "num wide") + '<p class="cap"><b>Table 6.</b> Q2 models. FLORES shows chrF++ / COMET. "ur→ur" and "en→en" are the shares of '
+          'judge prompts (translation excluded) answered in the language of the question.</p></div>') if {"sft_base_s42", "sft_cpt_s42"} <= set(m2) else ""
+q2_judge = ('<div class="tab">' + table(["(b) CPT→SFT against (a) Base→SFT", "Prompts", "Win", "Tie", "Loss", "Win rate, ties as half", "95% CI (%)"], q2.judge_rows(jd), "num")
+            + '<p class="cap"><b>Table 7.</b> Judge results (gpt-oss-120b, both orders).</p></div>') if jd else ""
+
 html = f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Adapting Qwen2.5-0.5B to Urdu</title><style>
 @page {{ size: A4; margin: 17mm 18mm 16mm; }}
 body {{ font: 9.6pt/1.38 'Charter','Georgia',serif; color:#191919; margin:0; }}
@@ -59,6 +69,7 @@ table {{ border-collapse:collapse; font:8.3pt/1.3 'Helvetica Neue',sans-serif; w
 th {{ text-align:left; border-bottom:1pt solid #191919; padding:2pt 4pt; font-weight:600; }} td {{ padding:1.8pt 4pt; border-bottom:.4pt solid #ddd; }}
 .num td:not(:first-child), .num th:not(:first-child) {{ text-align:right; font-variant-numeric:tabular-nums; }}
 figure, .tab {{ margin:6pt 0 8pt; break-inside:avoid; }} figure img {{ width:100%; display:block; }}
+.wide {{ font-size:7.1pt; }} .wide th, .wide td {{ padding-left:2pt; padding-right:2pt; }} .wide td:first-child {{ white-space:nowrap; }}
 .cap {{ font:8.3pt/1.35 'Helvetica Neue',sans-serif; color:#444; margin:2pt 0 0; }} .two {{ display:grid; grid-template-columns:1fr 1.15fr; gap:14pt; break-inside:avoid; }}
 .abs {{ border-top:.6pt solid #999; border-bottom:.6pt solid #999; padding:5pt 0 1pt; }}
 .pend {{ background:#fff3c4; border:1pt solid #d9a400; padding:4pt 6pt; margin:4pt 0 7pt; }} .refs {{ font-size:8.2pt; line-height:1.3; }} .refs p {{ margin:0 0 1.5pt; }}
@@ -124,6 +135,7 @@ ends with rising English loss.</p></figure>
 <p>Urdu validation loss was still falling at the end of every arm ({lc['arms']['ur50']['val_urdu'][0]:.2f} to {lc['arms']['ur50']['val_urdu'][1]:.2f} over the last 53 steps at 50%). The models had seen only 2–5% of the Urdu corpus, so a longer run would probably help.</p>
 
 <h3>4.2 Q2: CPT→SFT against direct SFT</h3>
+{q2_fig}{q2_tab}{q2_judge}
 {PEND("SFT loss curves; table of BPB, perplexity, FLORES, XL-Sum and language consistency for (a), (b), (c), Instruct; judge win rate of (b) over (a) by language and category with CIs; human ratings and kappa; 2–3 side-by-side answers.")}
 
 <h2>5. Predictions against outcomes</h2>
@@ -133,7 +145,7 @@ ends with rising English loss.</p></figure>
  ["English BPB rises steadily with Urdu share", "Yes, in every step", "right"],
  ["English rise at 100% Urdu: +0.06", f"+{pe['ur100']['delta']:.3f}", "too high"],
  ["English limit first crossed at 90%; pick 80%", "Crossed by 70%, borderline at 50%; picked 50%", "wrong"]])}
-<p class="cap"><b>Table 6.</b> Q1 predictions. We underestimated how fast Urdu improves and how early English suffers.</p></div>
+<p class="cap"><b>Table 8.</b> Q1 predictions. We underestimated how fast Urdu improves and how early English suffers.</p></div>
 {PEND("the six Q2 predictions.")}
 
 <h2>6. Failure cases</h2>
