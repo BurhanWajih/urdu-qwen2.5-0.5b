@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = lambda p: json.load(open(os.path.join(ROOT, p)))
 INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
 RAMP = dict(zip(["ur50", "ur70", "ur80", "ur90", "ur100"], ["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0e3d7e"]))
-plt.rcParams.update({"font.family": "Helvetica Neue", "font.size": 8, "axes.edgecolor": GRID, "axes.labelcolor": MUTED,
+plt.rcParams.update({"font.family": ["Helvetica Neue", "DejaVu Sans"], "svg.hashsalt": "report", "font.size": 8, "axes.edgecolor": GRID, "axes.labelcolor": MUTED,
                      "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
                      "axes.axisbelow": True, "svg.fonttype": "path", "axes.titlesize": 8.5, "axes.titlelocation": "left"})
@@ -28,7 +28,7 @@ b.errorbar(x, d, yerr=[[p[k]["delta"] - p[k]["ci95"][0] for k in arms], [p[k]["c
 b.axhline(.02, color=MUTED, lw=1.2, ls=(0, (5, 3)), zorder=1); b.text(100, .0188, "pre-registered limit 0.02", ha="right", va="top", color=MUTED)
 for i in (0, 4): b.text(x[i] + (1.5 if i == 0 else -1.5), d[i] + (.0035 if i == 0 else .001), f"+{d[i]:.4f}", ha="left" if i == 0 else "right")
 b.set(title="English: rise over Base, same 372 documents", ylabel="Δ bits per byte (95% CI)", xlabel="Urdu share of the CPT mix (%)", ylim=(0, .052), xticks=x, xlim=(45, 105))
-fig.tight_layout(w_pad=2.5); fig.savefig(os.path.join(ROOT, "report/fig_q1.svg")); plt.close(fig)
+fig.tight_layout(w_pad=2.5); fig.savefig(os.path.join(ROOT, "report/fig_q1.svg"), metadata={"Date": None}); plt.close(fig)
 
 fig, ax = plt.subplots(1, 3, figsize=(6.9, 2.3), gridspec_kw={"width_ratios": [1.5, 1, 1]})
 for k in arms:
@@ -41,4 +41,4 @@ for i, t in ((1, "Validation loss, Urdu"), (2, "Validation loss, English")):
     ax[i].set(title=t, xlabel="step", xticks=lc["val_steps"], xlim=(90, 163))
 fig.tight_layout(w_pad=1.5, rect=(0, 0, 1, .91))
 fig.legend(*ax[0].get_legend_handles_labels(), loc="upper center", ncol=5, frameon=False, fontsize=7.5, labelcolor=INK)
-fig.savefig(os.path.join(ROOT, "report/fig_loss.svg")); plt.close(fig)
+fig.savefig(os.path.join(ROOT, "report/fig_loss.svg"), metadata={"Date": None}); plt.close(fig)
