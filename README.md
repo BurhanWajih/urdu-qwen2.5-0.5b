@@ -11,11 +11,12 @@ buffer, then instruction-tune it in ChatML. Two research questions get controlle
 | 1 | Urdu corpus (223k docs, 72M words), English replay, unseen 2026 news test set, contamination checks | done: `results/phase1/` |
 | 1 | Bilingual SFT set (16,250 rows), statistics and overlap check | done: `data/sft/sft_stats.json`; human audit of open sources incomplete |
 | 2 | Q1: five CPT mixes, 50–100% Urdu, 10M tokens each | done: `results/q1/`; 50% Urdu picked (D13) |
-| 3 | Q2: SFT of Base and of the CPT model, plus a chat vector | running on Kaggle, one seed (D15) |
+| 3 | Q2: SFT of Base and of the CPT model, a chat vector, and SFT of the 70% Urdu model (D16) | done, one seed (D15): `results/eval/`, `results/q2/` |
 | 4 | Base and Instruct baselines; published scores reproduced | done: `results/eval/`, `docs/reproduction.md` |
-| 4 | LLM judge and blind human ratings | after Q2 |
-| – | Report | draft: `report/report.pdf` (Q2 sections pending) |
-| – | Demo | done: `demo/app.py` (needs the Q2 model) |
+| 4 | LLM judge and blind human ratings | in progress: `results/judge/`, `results/human/` |
+| – | Model weights | public: [huggingface.co/hammad911](https://huggingface.co/hammad911) (main model `qwen2.5-0.5b-urdu-cpt-sft`) |
+| – | Report | `report/report.pdf` (judge and human ratings pending) |
+| – | Demo | `demo/app.py` |
 
 ## Layout
 ```
@@ -25,7 +26,7 @@ src/train/  cpt.py · sft.py · chat_vector.py
 src/eval/   tokenizer_audit.py · bpb.py · harness.py · flores.py · xlsum.py · lang_id.py · gen_utils.py · decontaminate.py
             judge_answers.py · judge.py (Groq) · human_eval.py
 scripts/    setup_gpu.sh · phase0_eval.sh · q1_sweep.sh · q2_arms.sh · package_data.sh · package_code.sh
-notebooks/  kaggle_runner.ipynb  (Kaggle, GPU T4 x2)
+notebooks/  kaggle_runner.ipynb  (Kaggle, GPU T4 x2) · push_hf.ipynb (uploads the weights)
 docs/       decisions.md · predictions.md · reproduction.md · team_tasks.md
 demo/       app.py  (Gradio chat)
 report/     figures.py · build.py · report.pdf
@@ -44,8 +45,8 @@ bash scripts/package_data.sh                 # -> data/upload/urdu_corpus_v1.tar
 ```
 GPU: upload `project_code.zip` (`scripts/package_code.sh`) and the corpus archive to Kaggle as private Datasets, then run `notebooks/kaggle_runner.ipynb` in order.
 
-Demo: `python demo/app.py --model runs/sft_cpt_s42/final` (a local folder or a Hugging Face model id; `--share` gives a public link).
-Report: `python report/figures.py && python report/build.py` (needs Google Chrome for the PDF).
+Demo: `python demo/app.py --model hammad911/qwen2.5-0.5b-urdu-cpt-sft` (a Hugging Face model id or a local folder; `--share` gives a public link).
+Report: `python scripts/q2_significance.py && python report/figures.py && python report/build.py` (needs Google Chrome for the PDF).
 
 ## Ground rules
 - Comparisons across languages and models use **bits-per-byte**, not token perplexity (Qwen spends 2.3x more tokens per Urdu word).

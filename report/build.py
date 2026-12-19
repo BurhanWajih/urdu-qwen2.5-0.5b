@@ -59,6 +59,23 @@ q2_tab = ('<div class="tab">' + table(q2.HEAD, q2.result_rows(m2), "num wide") +
 q2_judge = ('<div class="tab">' + table(["(b) CPT→SFT against (a) Base→SFT", "Prompts", "Win", "Tie", "Loss", "Win rate, ties as half", "95% CI (%)"], q2.judge_rows(jd), "num")
             + '<p class="cap"><b>Table 7.</b> Judge results (gpt-oss-120b, both orders).</p></div>') if jd else ""
 
+sg = R("results/q2/significance.json")
+def ci(pair, k):                        # "+0.5 [0.1, 0.8]"
+    d_, lo, hi = sg[pair][k]
+    return f"{d_:+.1f} [{lo:.1f}, {hi:.1f}]"
+BA, B70 = "sft_cpt_s42 - sft_base_s42", "sft_cpt70_s42 - sft_cpt_s42"
+M = lambda t, k, n=3: f"{m2[t][k]:.{n}f}"
+val = lambda t: [float(x["eval_loss"]) for x in R(f"results/q2/run_info_{t}.json")["log_history"] if "eval_loss" in x][-1]
+UR = lambda t: f'<span class="ur" dir="rtl" lang="ur">{t}</span>'
+
+jw = lambda k: f"{100*jd[k]['score']:.0f}%" if jd else "PENDING"
+t_pred2 = '<div class="tab">' + table(["Q2 prediction (fixed before training)", "Outcome", ""], [
+ ["(b) beats (a) on Urdu prompts, 62% win rate", jw("lang=ur"), "JUDGE"], ["No detectable difference on English prompts, 48%", jw("lang=en"), "JUDGE"],
+ ["FLORES en→ur: (b) ahead by 3 chrF++", ci(BA, "chrf++ en-ur"), "right direction, too high"],
+ ["Urdu answers to Urdu prompts: (a) 85%, (b) 93%", f"(a) {M('sft_base_s42','ur_in_ur',0)}%, (b) {M('sft_cpt_s42','ur_in_ur',0)}% (24 prompts)", "about right"],
+ ["(c) loses to (b) on Urdu, about 40% win rate", "Not judged. Summaries far worse, chrF++ into Urdu higher, COMET lower", "untested"],
+ ["SFT removes about 15% of the CPT gain in Urdu BPB", f"{q2.forgetting(m2):.0f}%", "too high"]]) + '<p class="cap"><b>Table 9.</b> Q2 predictions.</p></div>'
+
 html = f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Adapting Qwen2.5-0.5B to Urdu</title><style>
 @page {{ size: A4; margin: 17mm 18mm 16mm; }}
 body {{ font: 9.6pt/1.38 'Charter','Georgia',serif; color:#191919; margin:0; }}
@@ -71,6 +88,7 @@ th {{ text-align:left; border-bottom:1pt solid #191919; padding:2pt 4pt; font-we
 figure, .tab {{ margin:6pt 0 8pt; break-inside:avoid; }} figure img {{ width:100%; display:block; }}
 .wide {{ font-size:7.1pt; }} .wide th, .wide td {{ padding-left:2pt; padding-right:2pt; }} .wide td:first-child {{ white-space:nowrap; }}
 .cap {{ font:8.3pt/1.35 'Helvetica Neue',sans-serif; color:#444; margin:2pt 0 0; }} .two {{ display:grid; grid-template-columns:1fr 1.15fr; gap:14pt; break-inside:avoid; }}
+.ur {{ font-family:"Noto Nastaliq Urdu","Geeza Pro",serif; font-size:8pt; line-height:1.9; unicode-bidi:isolate; }} .fail td {{ vertical-align:top; }} .fail td:nth-child(2) {{ width:46%; }}
 .abs {{ border-top:.6pt solid #999; border-bottom:.6pt solid #999; padding:5pt 0 1pt; }}
 .pend {{ background:#fff3c4; border:1pt solid #d9a400; padding:4pt 6pt; margin:4pt 0 7pt; }} .refs {{ font-size:8.2pt; line-height:1.3; }} .refs p {{ margin:0 0 1.5pt; }}
 </style><body>
@@ -105,13 +123,14 @@ The planned 200-row audit of each open Urdu source was not finished before train
 <h2>3. Training and evaluation setup</h2>
 <div class="tab">{table(["", "CPT (Q1)", "SFT (Q2)"], [
  ["Method", "full fine-tuning, 494M parameters", "full fine-tuning, loss on assistant turns only, ChatML"],
- ["Budget", "10M tokens per arm, 153 steps", "2 epochs, 15,864 examples, about 496 steps"],
+ ["Budget", "10M tokens per arm, 153 steps", "2 epochs, 15,864 examples, 496 steps"],
  ["Batch", "65,536 tokens (32 × 2,048)", "64 examples, up to 2,048 tokens each"],
  ["Peak learning rate", "5e-5, cosine to 10%, 2% warm-up", "2e-5"],
  ["Optimizer, precision", "8-bit AdamW, weight decay 0.1, fp16", "8-bit AdamW, fp16"],
- ["Hardware, time", "2 × T4 (Kaggle), 1.4 h per arm", "1 × T4 per model"]])}<p class="cap"><b>Table 3.</b> Hyperparameters. All runs use seed 42.</p></div>
+ ["Hardware, time", "2 × T4 (Kaggle), 1.4 h per arm", "1 × T4, 3.2 h per model"]])}<p class="cap"><b>Table 3.</b> Hyperparameters. All runs use seed 42.</p></div>
 <p><b>Arms.</b> Q1 trains five models that differ only in the Urdu share: 50, 70, 80, 90 and 100%. Q2 compares (a) Base→SFT, (b) CPT→SFT, and (c) CPT plus a chat vector [9], meaning the weight
-difference between Qwen's Instruct and Base models added to our CPT model. Instruct itself is a reference.</p>
+difference between Qwen's Instruct and Base models added to our CPT model. Instruct itself is a reference. Because the assignment suggests 20–30% English, we also ran the same SFT on the 70% Urdu checkpoint (b′). We decided this before seeing
+any Q2 result, but it was not in our written predictions, so we report it as an additional result.</p>
 <p><b>Metrics.</b> We use BPB and perplexity on held-out text, FLORES-200 translation [3] (chrF++ and COMET-22), XL-Sum summarization [5], and Belebele reading comprehension [4]. Pairwise judging
 covers 64 prompts, eight per language in each of QA, summarization, translation and open chat. The judge is gpt-oss-120b, chosen because it is not from the Qwen family. It sees each pair in both orders, and
 we check it against blind human ratings from the three of us. As a check on the harness, we reproduced Qwen's published Base scores [1]: MMLU 47.8 (published 47.5), HellaSwag 51.3 (52.1), ARC-C 35.8 (35.6).</p>
@@ -136,7 +155,14 @@ ends with rising English loss.</p></figure>
 
 <h3>4.2 Q2: CPT→SFT against direct SFT</h3>
 {q2_fig}{q2_tab}{q2_judge}
-{PEND("SFT loss curves; table of BPB, perplexity, FLORES, XL-Sum and language consistency for (a), (b), (c), Instruct; judge win rate of (b) over (a) by language and category with CIs; human ratings and kappa; 2–3 side-by-side answers.")}
+<p><b>Pretraining first helps Urdu on every automatic metric.</b> After SFT, (b) models unseen Urdu news far better than (a): {M('sft_cpt_s42','bpb_ur')} against {M('sft_base_s42','bpb_ur')} BPB. It also ends with a lower validation loss on the chat data ({val('sft_cpt_s42'):.2f} against {val('sft_base_s42'):.2f}).
+On generated text the gains are real but smaller: {ci(BA,'chrf++ en-ur')} chrF++ into Urdu, {ci(BA,'chrf++ ur-en')} into English and {ci(BA,'rougeL')} ROUGE-L on summaries (95% paired bootstrap over test items). COMET agrees in both directions. (b) also stops properly more often: {m2['sft_cpt_s42']['cap64']} of its 64 judge
+answers ran to the length limit, against {m2['sft_base_s42']['cap64']} for (a). The price is slightly worse English likelihood, {M('sft_cpt_s42','bpb_en')} against {M('sft_base_s42','bpb_en')} BPB.</p>
+<p><b>SFT keeps the CPT gain.</b> Only {q2.forgetting(m2):.0f}% of the Urdu BPB improvement from CPT is lost during SFT. English is different: both stages cost some, and (b) ends {100*(m2['sft_cpt_s42']['bpb_en']/m2['base']['bpb_en']-1):.0f}% above Base.</p>
+<p><b>The 70% Urdu arm does at least as well.</b> (b′), whose 30% replay is inside the assignment's range, beats (b) into Urdu by {ci(B70,'chrf++ en-ur')} chrF++ and matches it on translation into English and on summaries. Its English BPB after SFT is {M('sft_cpt70_s42','bpb_en')}, almost the same as (b)'s. The extra English replay that
+our Q1 rule chose therefore bought little once the models were instruction-tuned.</p>
+<p><b>The chat vector is not a free substitute for SFT.</b> (c) has the highest chrF++ into Urdu ({M('chatvec','enur',1)}) but a lower COMET than (b), and it rarely knows when to stop: {m2['chatvec']['xl_cap']} of 300 summaries and {m2['chatvec']['cap64']} of 64 judge answers hit the length limit.</p>
+{PEND("judge result; human ratings and kappa.")}
 
 <h2>5. Predictions against outcomes</h2>
 <div class="tab">{table(["Prediction (fixed before training)", "Outcome", ""], [
@@ -146,14 +172,22 @@ ends with rising English loss.</p></figure>
  ["English rise at 100% Urdu: +0.06", f"+{pe['ur100']['delta']:.3f}", "too high"],
  ["English limit first crossed at 90%; pick 80%", "Crossed by 70%, borderline at 50%; picked 50%", "wrong"]])}
 <p class="cap"><b>Table 8.</b> Q1 predictions. We underestimated how fast Urdu improves and how early English suffers.</p></div>
-{PEND("the six Q2 predictions.")}
+{t_pred2}
 
 <h2>6. Failure cases</h2>
 <p><b>Wrong language.</b> Asked to translate into Urdu, Instruct answers in Urdu only 61.3% of the time, against 88.6% for few-shot Base. Its translations still score higher overall (chrF++ 11.8 against 6.0).
 <b>Not stopping.</b> Instruct hit the length limit on 280 of 300 Urdu summaries, writing long text where one sentence was asked for; Base ran to the limit on all 1,009 FLORES items.
 <b>Degenerate classification.</b> On Urdu XNLI, Instruct gives the same label to 2,487 of 2,490 items, so its 33% accuracy carries no information.
-<b>Forgetting.</b> English likelihood drops in every CPT arm, even with half the tokens in English.</p>
-{PEND("hallucination, code-switching and forgetting examples from our own SFT models, with the prompts.")}
+<b>Forgetting.</b> English gets less likely in every CPT arm, even with half the tokens in English, and SFT adds to it.</p>
+<p>Our SFT models write Urdu that looks fluent but is often wrong. Table 10 shows typical cases from the 64 judge prompts. Two of them trace directly to the training data.</p>
+<div class="tab">{table(["Prompt", "Answer", "What went wrong"], [
+ ["(b) Who was Abdul Sattar Edhi and why is he remembered?", "“…a prominent Urdu poet and philosopher of the 19th century…”", "<b>Hallucination.</b> Edhi was a 20th-century humanitarian. (a) makes the same mistake."],
+ ["(b) What do the kidneys do? (asked in Urdu)", UR("انسانی جسم میں گردوں کا کام گھریلو کھانا ہے۔"), "<b>Hallucination</b> in fluent Urdu: “the job of the kidneys is household food.”"],
+ ["(b) Suggest a simple menu for ten guests (asked in Urdu)", "Reasoning: " + UR("دس لوگوں کی تعداد") + ": 10 … Answer: 2400 " + UR("سال"), "<b>Code-switching, copied template.</b> Ends with “2400 years”. The “Reasoning: … Answer:” pattern is in 934 SFT rows, all from urdu-instruct."],
+ ["(b) Science or arts after matric? (asked in Urdu)", UR("…کن باتوں پر غور کرنا غیر اخلاقی اور غیر قانونی ہے۔"), "<b>False refusal.</b> Calls the question “immoral and illegal”. 594 of the 7,825 urdu-instruct rows contain the word for “immoral”."],
+ ["(a) What did Iqbal propose in 1930? (asked in Urdu)", UR("…میں ہمیں ہمیں ہمیں ہمیں ہمیں ہمیں…"), "<b>Repetition</b> up to the length limit. (b) only repeats the question."],
+ ["(b) Translate: “My grandfather planted this mango tree the year my father was born.”", UR("میرے والد کی بنا پر ہم نے ایک مزدلفہ بنا کر اسے گھر پہنچایا۔"), "<b>Wrong translation.</b> Only “my father” survives. None of the eight judge translations into Urdu is usable, for (a) or (b)."]], "fail")}
+<p class="cap"><b>Table 10.</b> Failures of (a) and (b), greedy decoding.</p></div>
 
 <h2>7. Limitations</h2>
 <ul><li><b>One seed.</b> Time allowed one training run per arm. Our intervals cover the choice of test documents, not run-to-run variation, so small differences between arms could partly be training noise.</li>
@@ -165,7 +199,7 @@ ends with rising English loss.</p></figure>
 <p>At this scale, a short CPT run makes a 0.5B model far better at modelling Urdu text, and an even split with English captures most of that gain. The cost to English is small but consistent, and it grows with the Urdu share.</p>
 {PEND("conclusion for Q2.")}
 
-<p><b>Artifacts and disclosure.</b> Code, logs, predictions and decisions are in the project repository; <code>demo/app.py</code> is the Gradio chat demo. The corpus contains copyrighted news text and is not redistributed. Claude
+<p><b>Artifacts and disclosure.</b> Code, logs, predictions and decisions are in the project repository; <code>demo/app.py</code> is the Gradio chat demo. The five trained models are public at <code>huggingface.co/hammad911</code> (main model: <code>qwen2.5-0.5b-urdu-cpt-sft</code>). The corpus contains copyrighted news text and is not redistributed. Claude
 (Anthropic) was used to write code, draft the judge prompts and seed data, and draft this report; the group is responsible for its contents.</p>
 <div class="refs"><h3>References</h3>
 <p>[1] Qwen Team. Qwen2.5 Technical Report. arXiv:2412.15115. &nbsp;[2] Penedo et al. The FineWeb Datasets. arXiv:2406.17557. &nbsp;[3] NLLB Team. No Language Left Behind (FLORES-200). arXiv:2207.04672.
