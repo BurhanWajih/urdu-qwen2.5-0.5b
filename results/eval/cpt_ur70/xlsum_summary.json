@@ -1,0 +1,10 @@
+{
+  "model": "runs/cpt_full_ur70_10000000/final",
+  "mode": "base",
+  "n": 300,
+  "rouge1": 7.6,
+  "rouge2": 1.12,
+  "rougeL": 6.49,
+  "chrf": 9.58,
+  "hit_max_tokens": 300
+}

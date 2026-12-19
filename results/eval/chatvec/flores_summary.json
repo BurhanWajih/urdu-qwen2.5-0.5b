@@ -1,0 +1,20 @@
+{
+  "model": "runs/chatvec",
+  "mode": "chat",
+  "en-ur": {
+    "n": 1009,
+    "chrf++": 14.33,
+    "spbleu_or_bleu": 0.48,
+    "output_in_target_language": 0.994,
+    "hit_max_tokens": 668,
+    "comet22": 0.3571
+  },
+  "ur-en": {
+    "n": 1009,
+    "chrf++": 22.21,
+    "spbleu_or_bleu": 1.99,
+    "output_in_target_language": 0.971,
+    "hit_max_tokens": 11,
+    "comet22": 0.5534
+  }
+}

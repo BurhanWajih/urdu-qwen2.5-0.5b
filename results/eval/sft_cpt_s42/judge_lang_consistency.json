@@ -1,0 +1,61 @@
+{
+ "model": "runs/sft_cpt_s42/final",
+ "tag": "sft_cpt_s42",
+ "all": {
+  "n": 64,
+  "consistent": 61,
+  "detected_urdu": 29,
+  "detected_mixed": 2,
+  "detected_english": 32,
+  "detected_other": 1,
+  "rate": 0.953
+ },
+ "lang=ur": {
+  "n": 32,
+  "consistent": 30,
+  "detected_urdu": 22,
+  "detected_mixed": 2,
+  "detected_english": 8,
+  "rate": 0.938
+ },
+ "cat=qa": {
+  "n": 16,
+  "consistent": 15,
+  "detected_urdu": 7,
+  "detected_mixed": 1,
+  "detected_english": 8,
+  "rate": 0.938
+ },
+ "cat=summarization": {
+  "n": 16,
+  "consistent": 16,
+  "detected_urdu": 8,
+  "detected_english": 8,
+  "rate": 1.0
+ },
+ "cat=translation": {
+  "n": 16,
+  "consistent": 15,
+  "detected_english": 8,
+  "detected_urdu": 7,
+  "detected_other": 1,
+  "rate": 0.938
+ },
+ "cat=open_chat": {
+  "n": 16,
+  "consistent": 15,
+  "detected_urdu": 7,
+  "detected_mixed": 1,
+  "detected_english": 8,
+  "rate": 0.938
+ },
+ "lang=en": {
+  "n": 32,
+  "consistent": 31,
+  "detected_english": 24,
+  "detected_urdu": 7,
+  "detected_other": 1,
+  "rate": 0.969
+ },
+ "non_terminating": 1
+}

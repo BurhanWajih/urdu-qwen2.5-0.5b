@@ -1,0 +1,62 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "tag": "instruct",
+ "all": {
+  "n": 64,
+  "consistent": 59,
+  "detected_mixed": 1,
+  "detected_urdu": 31,
+  "detected_other": 2,
+  "detected_english": 30,
+  "rate": 0.922
+ },
+ "lang=ur": {
+  "n": 32,
+  "consistent": 28,
+  "detected_mixed": 1,
+  "detected_urdu": 24,
+  "detected_other": 1,
+  "detected_english": 6,
+  "rate": 0.875
+ },
+ "cat=qa": {
+  "n": 16,
+  "consistent": 14,
+  "detected_mixed": 1,
+  "detected_urdu": 6,
+  "detected_other": 1,
+  "detected_english": 8,
+  "rate": 0.875
+ },
+ "cat=summarization": {
+  "n": 16,
+  "consistent": 16,
+  "detected_urdu": 8,
+  "detected_english": 8,
+  "rate": 1.0
+ },
+ "cat=translation": {
+  "n": 16,
+  "consistent": 13,
+  "detected_english": 6,
+  "detected_urdu": 9,
+  "detected_other": 1,
+  "rate": 0.812
+ },
+ "cat=open_chat": {
+  "n": 16,
+  "consistent": 16,
+  "detected_urdu": 8,
+  "detected_english": 8,
+  "rate": 1.0
+ },
+ "lang=en": {
+  "n": 32,
+  "consistent": 31,
+  "detected_english": 24,
+  "detected_urdu": 7,
+  "detected_other": 1,
+  "rate": 0.969
+ },
+ "non_terminating": 19
+}

@@ -1,0 +1,10 @@
+{
+  "model": "runs/sft_base_s42/final",
+  "mode": "chat",
+  "n": 300,
+  "rouge1": 24.38,
+  "rouge2": 6.05,
+  "rougeL": 18.55,
+  "chrf": 23.96,
+  "hit_max_tokens": 100
+}

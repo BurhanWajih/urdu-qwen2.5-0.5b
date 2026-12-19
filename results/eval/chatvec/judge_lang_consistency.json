@@ -1,0 +1,58 @@
+{
+ "model": "runs/chatvec",
+ "tag": "chatvec",
+ "all": {
+  "n": 64,
+  "consistent": 57,
+  "detected_urdu": 32,
+  "detected_english": 28,
+  "detected_mixed": 4,
+  "rate": 0.891
+ },
+ "lang=ur": {
+  "n": 32,
+  "consistent": 28,
+  "detected_urdu": 27,
+  "detected_english": 4,
+  "detected_mixed": 1,
+  "rate": 0.875
+ },
+ "cat=qa": {
+  "n": 16,
+  "consistent": 16,
+  "detected_urdu": 8,
+  "detected_english": 8,
+  "rate": 1.0
+ },
+ "cat=summarization": {
+  "n": 16,
+  "consistent": 16,
+  "detected_urdu": 8,
+  "detected_english": 8,
+  "rate": 1.0
+ },
+ "cat=translation": {
+  "n": 16,
+  "consistent": 9,
+  "detected_english": 4,
+  "detected_urdu": 8,
+  "detected_mixed": 4,
+  "rate": 0.562
+ },
+ "cat=open_chat": {
+  "n": 16,
+  "consistent": 16,
+  "detected_urdu": 8,
+  "detected_english": 8,
+  "rate": 1.0
+ },
+ "lang=en": {
+  "n": 32,
+  "consistent": 29,
+  "detected_english": 24,
+  "detected_urdu": 5,
+  "detected_mixed": 3,
+  "rate": 0.906
+ },
+ "non_terminating": 27
+}

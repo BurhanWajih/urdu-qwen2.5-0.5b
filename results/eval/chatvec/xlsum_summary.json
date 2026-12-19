@@ -1,0 +1,10 @@
+{
+  "model": "runs/chatvec",
+  "mode": "chat",
+  "n": 300,
+  "rouge1": 12.96,
+  "rouge2": 2.23,
+  "rougeL": 9.57,
+  "chrf": 14.1,
+  "hit_max_tokens": 298
+}

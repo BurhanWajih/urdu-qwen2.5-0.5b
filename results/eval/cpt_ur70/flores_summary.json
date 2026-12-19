@@ -1,0 +1,20 @@
+{
+  "model": "runs/cpt_full_ur70_10000000/final",
+  "mode": "base",
+  "en-ur": {
+    "n": 1009,
+    "chrf++": 8.77,
+    "spbleu_or_bleu": 0.34,
+    "output_in_target_language": 0.964,
+    "hit_max_tokens": 1007,
+    "comet22": 0.2986
+  },
+  "ur-en": {
+    "n": 1009,
+    "chrf++": 12.08,
+    "spbleu_or_bleu": 0.27,
+    "output_in_target_language": 0.874,
+    "hit_max_tokens": 962,
+    "comet22": 0.4265
+  }
+}
