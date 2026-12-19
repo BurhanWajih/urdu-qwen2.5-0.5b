@@ -69,8 +69,9 @@ val = lambda t: [float(x["eval_loss"]) for x in R(f"results/q2/run_info_{t}.json
 UR = lambda t: f'<span class="ur" dir="rtl" lang="ur">{t}</span>'
 
 jw = lambda k: f"{100*jd[k]['score']:.0f}%" if jd else "PENDING"
+jci = lambda k: f"[{100*jd[k]['score_95ci'][0]:.0f}, {100*jd[k]['score_95ci'][1]:.0f}]" if jd else ""
 t_pred2 = '<div class="tab">' + table(["Q2 prediction (fixed before training)", "Outcome", ""], [
- ["(b) beats (a) on Urdu prompts, 62% win rate", jw("lang=ur"), "JUDGE"], ["No detectable difference on English prompts, 48%", jw("lang=en"), "JUDGE"],
+ ["(b) beats (a) on Urdu prompts, 62% win rate", jw("lang=ur") + " " + jci("lang=ur"), "not confirmed"], ["No detectable difference on English prompts, 48%", jw("lang=en") + " " + jci("lang=en"), "right"],
  ["FLORES en→ur: (b) ahead by 3 chrF++", ci(BA, "chrf++ en-ur"), "right direction, too high"],
  ["Urdu answers to Urdu prompts: (a) 85%, (b) 93%", f"(a) {M('sft_base_s42','ur_in_ur',0)}%, (b) {M('sft_cpt_s42','ur_in_ur',0)}% (24 prompts)", "about right"],
  ["(c) loses to (b) on Urdu, about 40% win rate", "Not judged. Summaries far worse, chrF++ into Urdu higher, COMET lower", "untested"],
@@ -98,7 +99,9 @@ figure, .tab {{ margin:6pt 0 8pt; break-inside:avoid; }} figure img {{ width:100
 <div class="abs"><p><b>Summary.</b> We continued the pretraining of Qwen2.5-0.5B on Urdu with English replay, then instruction-tuned it. <b>Q1:</b> in a
 five-arm sweep with 10M tokens per arm, every mix cut Urdu bits per byte on unseen 2026 news by {100*d('ur50')/u0:.0f}–{100*d('ur100')/u0:.0f}%, and every step towards more Urdu
 cost more English. Half the tokens as Urdu already bought {share:.0f}% of the gain of an all-Urdu mix at {100*pe['ur50']['delta']/pe['ur100']['delta']:.0f}% of its English cost.
-The 50% mix was the only one compatible with the English limit we had fixed in advance.</p>{PEND("one or two sentences with the Q2 answer.")}</div>
+The 50% mix was the only one compatible with the English limit we had fixed in advance. <b>Q2:</b> pretraining before instruction tuning beat direct
+instruction tuning on every automatic Urdu metric (unseen news {M('sft_cpt_s42','bpb_ur')} against {M('sft_base_s42','bpb_ur')} bits per byte; {ci(BA,'chrf++ ur-en')} chrF++ from Urdu into English), but an LLM judge comparing the
+answers found no difference: {jd['all']['win']} wins, {jd['all']['loss']} losses and {jd['all']['tie']} ties on 64 prompts.</p></div>
 
 <h2>1. Questions and approach</h2>
 <p>Qwen2.5-0.5B handles English reasonably and Urdu poorly. Its tokenizer spends 3.13 tokens on an Urdu word against 1.35 on an English one, and only 4.6% of Urdu
@@ -162,7 +165,10 @@ answers ran to the length limit, against {m2['sft_base_s42']['cap64']} for (a). 
 <p><b>The 70% Urdu arm does at least as well.</b> (b′), whose 30% replay is inside the assignment's range, beats (b) into Urdu by {ci(B70,'chrf++ en-ur')} chrF++ and matches it on translation into English and on summaries. Its English BPB after SFT is {M('sft_cpt70_s42','bpb_en')}, almost the same as (b)'s. The extra English replay that
 our Q1 rule chose therefore bought little once the models were instruction-tuned.</p>
 <p><b>The chat vector is not a free substitute for SFT.</b> (c) has the highest chrF++ into Urdu ({M('chatvec','enur',1)}) but a lower COMET than (b), and it rarely knows when to stop: {m2['chatvec']['xl_cap']} of 300 summaries and {m2['chatvec']['cap64']} of 64 judge answers hit the length limit.</p>
-{PEND("judge result; human ratings and kappa.")}
+<p><b>The judge does not see the difference.</b> Over all 64 prompts (b) wins {jd['all']['win']}, loses {jd['all']['loss']} and ties {jd['all']['tie']}, a win rate of {jw('all')} {jci('all')}. No language or task split has an interval that excludes 50%.
+Summaries ({jw('cat=summarization')}) and Urdu prompts ({jw('lang=ur')}) lean towards (b), open chat and QA ({jw('cat=open_chat')} each) towards (a). With 64 prompts only a gap of about 10 points or more would show. Ties dominate in translation
+({jd['cat=translation']['tie']} of {jd['cat=translation']['n']}), mostly because both answers are poor. The verdict changed with the order of the two answers on {100*jd['position_inconsistency']:.0f}% of prompts, so single verdicts are noisy.</p>
+{PEND("human ratings and kappa.")}
 
 <h2>5. Predictions against outcomes</h2>
 <div class="tab">{table(["Prediction (fixed before training)", "Outcome", ""], [
@@ -197,7 +203,8 @@ our Q1 rule chose therefore bought little once the models were instruction-tuned
 
 <h2>8. Conclusion</h2>
 <p>At this scale, a short CPT run makes a 0.5B model far better at modelling Urdu text, and an even split with English captures most of that gain. The cost to English is small but consistent, and it grows with the Urdu share.</p>
-{PEND("conclusion for Q2.")}
+<p>CPT before SFT is worth doing for Urdu likelihood, translation and summarization, and SFT keeps almost all of what CPT added. It did not make the chat answers better in the eyes of the judge. At this size, and with mostly synthetic Urdu instruction
+data, both models still get facts and instructions wrong too often for better Urdu to decide the comparison.</p>
 
 <p><b>Artifacts and disclosure.</b> Code, logs, predictions and decisions are in the project repository; <code>demo/app.py</code> is the Gradio chat demo. The five trained models are public at <code>huggingface.co/hammad911</code> (main model: <code>qwen2.5-0.5b-urdu-cpt-sft</code>). The corpus contains copyrighted news text and is not redistributed. Claude
 (Anthropic) was used to write code, draft the judge prompts and seed data, and draft this report; the group is responsible for its contents.</p>

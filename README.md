@@ -13,9 +13,9 @@ buffer, then instruction-tune it in ChatML. Two research questions get controlle
 | 2 | Q1: five CPT mixes, 50–100% Urdu, 10M tokens each | done: `results/q1/`; 50% Urdu picked (D13) |
 | 3 | Q2: SFT of Base and of the CPT model, a chat vector, and SFT of the 70% Urdu model (D16) | done, one seed (D15): `results/eval/`, `results/q2/` |
 | 4 | Base and Instruct baselines; published scores reproduced | done: `results/eval/`, `docs/reproduction.md` |
-| 4 | LLM judge and blind human ratings | in progress: `results/judge/`, `results/human/` |
+| 4 | LLM judge and blind human ratings | judge done (64 prompts, 19 wins / 27 ties / 18 losses): `results/judge/`; human ratings in progress |
 | – | Model weights | public: [huggingface.co/hammad911](https://huggingface.co/hammad911) (main model `qwen2.5-0.5b-urdu-cpt-sft`) |
-| – | Report | `report/report.pdf` (judge and human ratings pending) |
+| – | Report | `report/report.pdf` (human ratings and final model pending) |
 | – | Demo | `demo/app.py` |
 
 ## Layout
