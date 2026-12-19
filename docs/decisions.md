@@ -159,3 +159,9 @@ Decided 2026-12-19, before any SFT run. The deadline is about one day away, so Q
 ## Open
 - KenLM perplexity filter: not run yet (needs `lmplz`, not installable on this Mac without Homebrew boost/cmake;
   plan: run on Colab). Until then quality filtering is heuristic only.
+
+## D16 - Extra arm: CPT->SFT from the 70% Urdu checkpoint
+Decided by the group 2026-12-19, before any Q2 result was seen. The assignment asks for a 20-30% English replay buffer; the
+pre-registered rule picked 50% (D13). So the 70% Urdu / 30% English checkpoint from Q1 gets the same SFT (seed 42, same data
+and settings) as a second Kaggle run. It is scored with the automatic metrics and answers the judge prompts; the judge compares it only if
+the free tier allows. It was not pre-registered, so the report presents it as an additional result. Q2's main comparison stays (b) vs (a).
