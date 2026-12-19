@@ -19,3 +19,4 @@ wandb/
 *.safetensors
 .env
 *.env
+report/report.html

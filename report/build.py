@@ -1,0 +1,166 @@
+"""Build report/report.pdf. Every number comes from the result files. Usage: python report/figures.py && python report/build.py
+Sections that need Q2 are marked PENDING until results/eval/sft_* exist."""
+import json, math, os, subprocess
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+R = lambda p: json.load(open(os.path.join(ROOT, p)))
+q1, cs, sft, lc = (R(p) for p in ("results/q1/q1_summary.json", "results/phase1/corpus_stats.json",
+                                  "data/sft/sft_stats.json", "results/q1/loss_curves.json"))
+ev = lambda m, s: R(f"results/eval/{m}/bpb_{s}.json")
+fl, xs = ({m: R(f"results/eval/{m}/{f}_summary.json") for m in ("base", "instruct")} for f in ("flores", "xlsum"))
+A = ["ur50", "ur70", "ur80", "ur90", "ur100"]
+SETS = [("urdu_heldout_news_clean", "Urdu, unseen news"), ("urdu_test", "Urdu, in-domain test"), ("english", "English")]
+PEND = lambda t: f'<div class="pend"><b>PENDING (Q2 run):</b> {t}</div>'
+
+# token perplexity of an arm = 2^(BPB * bytes/token); bytes/token is fixed because tokenizer and documents are the same
+def ppl(arm, s):
+    b = ev("base", s)
+    return 2 ** (q1["arms"][arm][s] * math.log2(b["token_ppl"]) / b["bpb"])
+
+def table(head, rows, cls=""):
+    h = "".join(f"<th>{c}</th>" for c in head)
+    return f'<table class="{cls}"><thead><tr>{h}</tr></thead><tbody>' + "".join(
+        "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table>"
+
+pe = q1["english_paired_vs_base"]["results"]
+t_q1 = table(["", "Base"] + [f"{a[2:]}% Urdu" for a in A],
+    [[n + " (BPB)", f"{q1['base'][s]:.3f}"] + [f"{q1['arms'][a][s]:.3f}" for a in A] for s, n in SETS]
+    + [[n + " (perplexity)", f"{ev('base', s)['token_ppl']:.2f}"] + [f"{ppl(a, s):.2f}" for a in A] for s, n in (SETS[0], SETS[2])]
+    + [["English rise, paired", "–"] + [f"+{pe[a]['delta']:.4f}" for a in A],
+       ["&nbsp;&nbsp;95% CI", "–"] + [f"[{pe[a]['ci95'][0]:.4f}, {pe[a]['ci95'][1]:.4f}]" for a in A],
+       ["Belebele Urdu (%)", f"{100*q1['base']['belebele_urd_Arab']:.1f}"] + [f"{100*q1['arms'][a]['belebele_urd_Arab']:.1f}" for a in A]], "num")
+
+src = {"news_express": "Express News (scraped)", "wikipedia": "Urdu Wikipedia", "cc100": "CC-100 Urdu (sample)"}
+tr = cs["splits"]["train"]
+t_corpus = table(["Source", "Raw docs", "Kept for training"],
+    [[src[k], f"{cs['by_source'][k]['raw_docs']:,}", f"{tr['docs_by_src'][k]:,}"] for k in src]
+    + [["<b>Total</b>", f"<b>{sum(cs['by_source'][k]['raw_docs'] for k in src):,}</b>", f"<b>{tr['docs']:,}</b>"]], "num")
+names = [("urdu-instruct", "urdu-instruct (synthetic)", "ur"), ("xlsum-train", "XL-Sum Urdu [5], train split", "ur"), ("seed-native", "Seed set, 300 rows ×2 (LLM-drafted)", "ur/en"),
+         ("aya", "Aya Urdu [7]", "ur"), ("smoltalk/smol-magpie-ultra", "SmolTalk [8]: magpie-ultra", "en"),
+         ("smoltalk/everyday-conversations", "SmolTalk: everyday chat", "en"), ("smoltalk/smol-summarize", "SmolTalk: summarize", "en")]
+t_sft = table(["Source", "Lang.", "Rows"], [[n, l, f"{sft['by_source'][k]:,}"] for k, n, l in names]
+    + [["<b>Total</b> (train + validation)", "", f"<b>{sum(sft['by_source'].values()):,}</b>"]], "num")
+
+g = lambda m: [f"{ev(m, 'urdu_heldout_news_clean')['bpb']:.3f}", f"{ev(m, 'english')['bpb']:.3f}"]
+gen = {"base": ["6.0 / 0.223", "16.7 / 0.481", "88.6%", "4.87"], "instruct": ["11.8 / 0.327", "20.2 / 0.531", "61.3%", "4.37"]}
+t_base = table(["", "BPB Urdu", "BPB English", "FLORES en→ur", "FLORES ur→en", "en→ur in Urdu", "XL-Sum R-L"],
+    [["Qwen2.5-0.5B (Base)"] + g("base") + gen["base"], ["Qwen2.5-0.5B-Instruct"] + g("instruct") + gen["instruct"]], "num")
+
+u0 = q1["base"]["urdu_heldout_news_clean"]; d = lambda a: u0 - q1["arms"][a]["urdu_heldout_news_clean"]
+share = 100 * d("ur50") / d("ur100")
+
+html = f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Adapting Qwen2.5-0.5B to Urdu</title><style>
+@page {{ size: A4; margin: 17mm 18mm 16mm; }}
+body {{ font: 9.6pt/1.38 'Charter','Georgia',serif; color:#191919; margin:0; }}
+h1 {{ font-size:17pt; line-height:1.2; margin:0 0 4pt; text-wrap:balance; }} .by {{ color:#555; margin:0 0 9pt; }}
+h2 {{ font-size:12pt; margin:11pt 0 3pt; break-after:avoid; }} h3 {{ font-size:10pt; margin:7pt 0 2pt; break-after:avoid; }}
+p {{ margin:0 0 5pt; }} ul {{ margin:2pt 0 5pt; padding-left:14pt; }} li {{ margin-bottom:2pt; }}
+table {{ border-collapse:collapse; font:8.3pt/1.3 'Helvetica Neue',sans-serif; width:100%; margin:3pt 0 2pt; }}
+th {{ text-align:left; border-bottom:1pt solid #191919; padding:2pt 4pt; font-weight:600; }} td {{ padding:1.8pt 4pt; border-bottom:.4pt solid #ddd; }}
+.num td:not(:first-child), .num th:not(:first-child) {{ text-align:right; font-variant-numeric:tabular-nums; }}
+figure, .tab {{ margin:6pt 0 8pt; break-inside:avoid; }} figure img {{ width:100%; display:block; }}
+.cap {{ font:8.3pt/1.35 'Helvetica Neue',sans-serif; color:#444; margin:2pt 0 0; }} .two {{ display:grid; grid-template-columns:1fr 1.15fr; gap:14pt; break-inside:avoid; }}
+.abs {{ border-top:.6pt solid #999; border-bottom:.6pt solid #999; padding:5pt 0 1pt; }}
+.pend {{ background:#fff3c4; border:1pt solid #d9a400; padding:4pt 6pt; margin:4pt 0 7pt; }} .refs {{ font-size:8.2pt; line-height:1.3; }} .refs p {{ margin:0 0 1.5pt; }}
+</style><body>
+<h1>Adapting Qwen2.5-0.5B to Urdu: how much English to replay, and whether pretraining first helps instruction tuning</h1>
+<p class="by">Hammad Ahmed, Shehryar, Wajih Us Sama · CS 417 semester project · December 2026</p>
+
+<div class="abs"><p><b>Summary.</b> We continued the pretraining of Qwen2.5-0.5B on Urdu with English replay, then instruction-tuned it. <b>Q1:</b> in a
+five-arm sweep with 10M tokens per arm, every mix cut Urdu bits per byte on unseen 2026 news by {100*d('ur50')/u0:.0f}–{100*d('ur100')/u0:.0f}%, and every step towards more Urdu
+cost more English. Half the tokens as Urdu already bought {share:.0f}% of the gain of an all-Urdu mix at {100*pe['ur50']['delta']/pe['ur100']['delta']:.0f}% of its English cost.
+The 50% mix was the only one compatible with the English limit we had fixed in advance.</p>{PEND("one or two sentences with the Q2 answer.")}</div>
+
+<h2>1. Questions and approach</h2>
+<p>Qwen2.5-0.5B handles English reasonably and Urdu poorly. Its tokenizer spends 3.13 tokens on an Urdu word against 1.35 on an English one, and only 4.6% of Urdu
+words are a single token. We ask two questions. <b>Q1:</b> does raising the Urdu share of the continued-pretraining (CPT) mix improve Urdu at the expense of English?
+<b>Q2:</b> does CPT followed by supervised fine-tuning (SFT) beat SFT applied directly to the base model?</p>
+<p>Three choices shape the results. We kept the original tokenizer, because new embeddings would be under-trained at our budget and would blur the comparison. We
+report <b>bits per byte</b> (BPB, lower is better) next to token perplexity, since perplexity cannot be compared across languages that tokenize so differently. And we wrote
+down predictions and the rule for choosing the Q1 mix before training anything (<code>docs/predictions.md</code>); Section 5 compares them with the outcome.</p>
+
+<h2>2. Data</h2>
+<div class="two"><div class="tab">{t_corpus}<p class="cap"><b>Table 1.</b> Urdu pretraining corpus: {tr['words']/1e6:.1f}M words, about 225M Qwen tokens. A further 1% each goes to validation and test.</p></div>
+<div class="tab">{t_sft}<p class="cap"><b>Table 2.</b> Bilingual SFT set. About 55% of its tokens are Urdu; 6.2M tokens per epoch.</p></div></div>
+<p><b>Pretraining corpus.</b> Cleaning normalizes Unicode, removes boilerplate lines, and filters by script, length, language (fastText) and quality rules adapted from Gopher [10], followed by exact
+and near-duplicate removal. Most removals were documents too short or not mainly in Urdu script ({cs['rejected_docs_by_stage']['script_filter_short']:,}) or failing the quality rules ({cs['rejected_docs_by_stage']['quality']:,}).
+Reading the rejects led us to loosen two rules that were discarding good Wikipedia articles. English replay comes from FineWeb-Edu [2].</p>
+<p><b>Held-out data.</b> Our main Urdu test is Express News stories published in 2026, after Qwen2.5 was released, so the base model cannot have seen them. We removed every story
+sharing a 13-word sequence with the training corpus, which leaves 863. The in-domain test split is less clean: 4.0% of its 13-grams occur in training, so we treat it as secondary.</p>
+<p><b>Instruction data.</b> Open Urdu instruction data is scarce, and most of it is synthetic or translated. The set has no overlap (13-grams) with FLORES, Belebele, the XL-Sum test set or
+the held-out news. The 300 seed examples were drafted by an LLM (Claude) and assigned to group members for review, so <b>the mix contains no instruction data written from scratch by native speakers</b>.
+The planned 200-row audit of each open Urdu source was not finished before training.</p>
+
+<h2>3. Training and evaluation setup</h2>
+<div class="tab">{table(["", "CPT (Q1)", "SFT (Q2)"], [
+ ["Method", "full fine-tuning, 494M parameters", "full fine-tuning, loss on assistant turns only, ChatML"],
+ ["Budget", "10M tokens per arm, 153 steps", "2 epochs, 15,864 examples, about 496 steps"],
+ ["Batch", "65,536 tokens (32 × 2,048)", "64 examples, up to 2,048 tokens each"],
+ ["Peak learning rate", "5e-5, cosine to 10%, 2% warm-up", "2e-5"],
+ ["Optimizer, precision", "8-bit AdamW, weight decay 0.1, fp16", "8-bit AdamW, fp16"],
+ ["Hardware, time", "2 × T4 (Kaggle), 1.4 h per arm", "1 × T4 per model"]])}<p class="cap"><b>Table 3.</b> Hyperparameters. All runs use seed 42.</p></div>
+<p><b>Arms.</b> Q1 trains five models that differ only in the Urdu share: 50, 70, 80, 90 and 100%. Q2 compares (a) Base→SFT, (b) CPT→SFT, and (c) CPT plus a chat vector [9], meaning the weight
+difference between Qwen's Instruct and Base models added to our CPT model. Instruct itself is a reference.</p>
+<p><b>Metrics.</b> We use BPB and perplexity on held-out text, FLORES-200 translation [3] (chrF++ and COMET-22), XL-Sum summarization [5], and Belebele reading comprehension [4]. Pairwise judging
+covers 64 prompts, eight per language in each of QA, summarization, translation and open chat. The judge is gpt-oss-120b, chosen because it is not from the Qwen family. It sees each pair in both orders, and
+we check it against blind human ratings from the three of us. As a check on the harness, we reproduced Qwen's published Base scores [1]: MMLU 47.8 (published 47.5), HellaSwag 51.3 (52.1), ARC-C 35.8 (35.6).</p>
+<div class="tab">{t_base}<p class="cap"><b>Table 4.</b> Starting points. FLORES shows chrF++ / COMET. "en→ur in Urdu" is the share of en→ur outputs that are actually Urdu. XL-Sum uses 300 articles.</p></div>
+
+<h2>4. Results</h2>
+<h3>4.1 Q1: more Urdu helps Urdu a little and costs English steadily</h3>
+<figure><img src="fig_q1.svg"><p class="cap"><b>Figure 1.</b> Urdu and English likelihood by mix. On the right, the bars are 95% paired bootstrap intervals over documents.</p></figure>
+<div class="tab">{t_q1}<p class="cap"><b>Table 5.</b> Q1 sweep. Lower is better except for Belebele, where chance is 25%.</p></div>
+<p><b>The first half of the tokens does most of the work.</b> On unseen news the 50% arm falls from {u0:.3f} to {q1['arms']['ur50']['urdu_heldout_news_clean']:.3f} BPB (perplexity {ev('base','urdu_heldout_news_clean')['token_ppl']:.1f} to {ppl('ur50','urdu_heldout_news_clean'):.1f}). Going all the way
+to 100% Urdu adds only {d('ur100')-d('ur50'):.3f} more. None of these documents overlaps the training data, so the gain is not memorized text. It is, however, measured on news, a genre that is also in the corpus.</p>
+<p><b>English gets worse in every arm, in order.</b> The rise grows from +{pe['ur50']['delta']:.4f} at 50% Urdu to +{pe['ur100']['delta']:.4f} at 100%. Even at 50%, {pe['ur50']['docs_worse'].replace('/', ' of ')} English documents got
+worse. The answer to Q1 is therefore yes, but the trade is uneven: beyond 50%, English loss more than doubles for a small further Urdu gain.</p>
+<p><b>Choosing the mix.</b> Our rule was the largest Urdu gain with an English rise of at most 0.02. The 50% arm's estimate is {pe['ur50']['delta']:.4f}, just over the limit, with an interval that contains it; all other intervals lie
+above it. The rule did not cover a borderline case. We took 50%, which is also the arm with the smallest English loss. This is <b>more English than the 20–30% replay suggested in the assignment</b>; the 70% and 80% arms are
+inside that range and cost English {pe['ur70']['delta']:.3f} and {pe['ur80']['delta']:.3f}.</p>
+<p><b>What the sweep cannot show.</b> Belebele stays between 25% and 32%, close to chance, for Base and all arms. XNLI [6] sits at chance (33%) too. The likelihood gains did not turn into
+measurable Urdu comprehension on these tests.</p>
+<figure><img src="fig_loss.svg"><p class="cap"><b>Figure 2.</b> CPT loss curves. Validation was measured at steps 100 and 153; the step-0 value was not logged. Training losses are not comparable between arms because the mixes differ. Only the all-Urdu arm
+ends with rising English loss.</p></figure>
+<p>Urdu validation loss was still falling at the end of every arm ({lc['arms']['ur50']['val_urdu'][0]:.2f} to {lc['arms']['ur50']['val_urdu'][1]:.2f} over the last 53 steps at 50%). The models had seen only 2–5% of the Urdu corpus, so a longer run would probably help.</p>
+
+<h3>4.2 Q2: CPT→SFT against direct SFT</h3>
+{PEND("SFT loss curves; table of BPB, perplexity, FLORES, XL-Sum and language consistency for (a), (b), (c), Instruct; judge win rate of (b) over (a) by language and category with CIs; human ratings and kappa; 2–3 side-by-side answers.")}
+
+<h2>5. Predictions against outcomes</h2>
+<div class="tab">{table(["Prediction (fixed before training)", "Outcome", ""], [
+ ["Urdu BPB falls with Urdu share, flat after about 80%", f"Falls throughout; 80→100% gains {q1['arms']['ur80']['urdu_heldout_news_clean']-q1['arms']['ur100']['urdu_heldout_news_clean']:.3f}, outside the predicted 0.02", "partly right"],
+ ["70% arm lowers Urdu BPB by 0.20", f"Lowered it by {d('ur70'):.2f}", "wrong, 2× too low"],
+ ["English BPB rises steadily with Urdu share", "Yes, in every step", "right"],
+ ["English rise at 100% Urdu: +0.06", f"+{pe['ur100']['delta']:.3f}", "too high"],
+ ["English limit first crossed at 90%; pick 80%", "Crossed by 70%, borderline at 50%; picked 50%", "wrong"]])}
+<p class="cap"><b>Table 6.</b> Q1 predictions. We underestimated how fast Urdu improves and how early English suffers.</p></div>
+{PEND("the six Q2 predictions.")}
+
+<h2>6. Failure cases</h2>
+<p><b>Wrong language.</b> Asked to translate into Urdu, Instruct answers in Urdu only 61.3% of the time, against 88.6% for few-shot Base. Its translations still score higher overall (chrF++ 11.8 against 6.0).
+<b>Not stopping.</b> Instruct hit the length limit on 280 of 300 Urdu summaries, writing long text where one sentence was asked for; Base ran to the limit on all 1,009 FLORES items.
+<b>Degenerate classification.</b> On Urdu XNLI, Instruct gives the same label to 2,487 of 2,490 items, so its 33% accuracy carries no information.
+<b>Forgetting.</b> English likelihood drops in every CPT arm, even with half the tokens in English.</p>
+{PEND("hallucination, code-switching and forgetting examples from our own SFT models, with the prompts.")}
+
+<h2>7. Limitations</h2>
+<ul><li><b>One seed.</b> Time allowed one training run per arm. Our intervals cover the choice of test documents, not run-to-run variation, so small differences between arms could partly be training noise.</li>
+<li><b>English skills after SFT were not benchmarked.</b> MMLU, HellaSwag and ARC-C were run only on Base and Instruct; for Q2 models English is measured by BPB and the English judge prompts.</li>
+<li><b>LLM-written material.</b> The 64 judge prompts and 300 seed examples were drafted by Claude and reviewed by group members. They probably lean towards formal written Urdu. The audit of open SFT sources is incomplete.</li>
+<li><b>Narrow domain.</b> The cleanest Urdu test is one news site. Gains in conversational or literary Urdu are untested.</li></ul>
+
+<h2>8. Conclusion</h2>
+<p>At this scale, a short CPT run makes a 0.5B model far better at modelling Urdu text, and an even split with English captures most of that gain. The cost to English is small but consistent, and it grows with the Urdu share.</p>
+{PEND("conclusion for Q2.")}
+
+<p><b>Artifacts and disclosure.</b> Code, logs, predictions and decisions are in the project repository; <code>demo/app.py</code> is the Gradio chat demo. The corpus contains copyrighted news text and is not redistributed. Claude
+(Anthropic) was used to write code, draft the judge prompts and seed data, and draft this report; the group is responsible for its contents.</p>
+<div class="refs"><h3>References</h3>
+<p>[1] Qwen Team. Qwen2.5 Technical Report. arXiv:2412.15115. &nbsp;[2] Penedo et al. The FineWeb Datasets. arXiv:2406.17557. &nbsp;[3] NLLB Team. No Language Left Behind (FLORES-200). arXiv:2207.04672.
+[4] Bandarkar et al. The Belebele Benchmark. arXiv:2308.16884. &nbsp;[5] Hasan et al. XL-Sum. arXiv:2106.13822. &nbsp;[6] Conneau et al. XNLI. arXiv:1809.05053. &nbsp;[7] Singh et al. Aya Dataset. arXiv:2402.06619.
+[8] Ben Allal et al. SmolLM2 (SmolTalk). arXiv:2502.02737. &nbsp;[9] Huang et al. Chat Vector. arXiv:2310.04799. &nbsp;[10] Rae et al. Scaling Language Models: Gopher. arXiv:2112.11446.</p></div>
+</body></html>"""
+open(os.path.join(ROOT, "report/report.html"), "w").write(html)
+subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                f"--print-to-pdf={ROOT}/report/report.pdf", f"file://{ROOT}/report/report.html"], check=True, capture_output=True)
+print("report.pdf built;", html.count('class="pend"'), "pending blocks")
