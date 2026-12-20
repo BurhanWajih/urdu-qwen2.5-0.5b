@@ -68,6 +68,17 @@ M = lambda t, k, n=3: f"{m2[t][k]:.{n}f}"
 val = lambda t: [float(x["eval_loss"]) for x in R(f"results/q2/run_info_{t}.json")["log_history"] if "eval_loss" in x][-1]
 UR = lambda t: f'<span class="ur" dir="rtl" lang="ur">{t}</span>'
 
+# ---- 4.3 the final model (docs/decisions.md D17), shown only once its results exist
+def final_metrics(t):                   # CPT checkpoints have only the BPB files
+    if (m_ := q2.metrics(t)): return m_
+    u, e = q2.R("results/eval", t, "bpb_urdu_heldout_news_clean.json"), q2.R("results/eval", t, "bpb_english.json")
+    return dict.fromkeys(("enur", "enur_comet", "uren", "uren_comet", "enur_lang", "rougeL", "ur_in_ur", "en_in_en", "cap64")) | {
+        "bpb_ur": u["bpb"], "ppl_ur": u["token_ppl"], "bpb_en": e["bpb"], "ppl_en": e["token_ppl"]} if u and e else None
+mf = {t: r for t, _ in [("base", "Base")] + q2.FINAL if (r := final_metrics(t))}
+has_final = "sft_final_s42" in mf
+t_final = ('<div class="tab">' + table(q2.HEAD, [[c.replace("– / –", "–") for c in r] for r in q2.result_rows(mf, [("base", "Base")] + q2.FINAL)], "num wide")
+           + '<p class="cap"><b>Table 8.</b> The final model next to the Q2 models. Same tests and settings as Table 6.</p></div>') if has_final else ""
+
 jw = lambda k: f"{100*jd[k]['score']:.0f}%" if jd else "PENDING"
 jci = lambda k: f"[{100*jd[k]['score_95ci'][0]:.0f}, {100*jd[k]['score_95ci'][1]:.0f}]" if jd else ""
 t_pred2 = '<div class="tab">' + table(["Q2 prediction (fixed before training)", "Outcome", ""], [
