@@ -11,7 +11,15 @@ ev = lambda m, s: R(f"results/eval/{m}/bpb_{s}.json")
 fl, xs = ({m: R(f"results/eval/{m}/{f}_summary.json") for m in ("base", "instruct")} for f in ("flores", "xlsum"))
 A = ["ur50", "ur70", "ur80", "ur90", "ur100"]
 SETS = [("urdu_heldout_news_clean", "Urdu, unseen news"), ("urdu_test", "Urdu, in-domain test"), ("english", "English")]
-PEND = lambda t: f'<div class="pend"><b>PENDING (Q2 run):</b> {t}</div>'
+PEND = lambda t: f'<div class="pend"><b>PLACEHOLDER, fill before submitting:</b> {t}</div>'
+# Human ratings (section 4.2). Fill from results/human/.../agreement.json once each rater has rated independently,
+# then rerun this script. While any value is None the report shows a marked placeholder.
+HUMAN = {"raters": None, "x_better": None, "tie": None, "y_better": None, "fleiss": None, "judge_agree_pct": None, "judge_kappa": None}
+def human_text():
+    h = {k: "[ __ ]" if v is None else v for k, v in HUMAN.items()}
+    t = (f"<b>Human ratings.</b> {h['raters']} of the three of us independently rated 40 answer pairs, without seeing which model wrote which. By majority, (b) was better on {h['x_better']}, "
+         f"(a) on {h['y_better']}, and {h['tie']} were ties. Agreement between raters was {h['fleiss']} (Fleiss' kappa). The judge matched the human label on {h['judge_agree_pct']}% of pairs (Cohen's kappa {h['judge_kappa']}).")
+    return PEND(t) if None in HUMAN.values() else f"<p>{t}</p>"
 
 # token perplexity of an arm = 2^(BPB * bytes/token); bytes/token is fixed because tokenizer and documents are the same
 def ppl(arm, s):
@@ -157,7 +165,7 @@ difference between Qwen's Instruct and Base models added to our CPT model. Instr
 any Q2 result, but it was not in our written predictions, so we report it as an additional result.</p>
 <p><b>Metrics.</b> We use BPB and perplexity on held-out text, FLORES-200 translation [3] (chrF++ and COMET-22), XL-Sum summarization [5], and Belebele reading comprehension [4]. Pairwise judging
 covers 64 prompts, eight per language in each of QA, summarization, translation and open chat. The judge is gpt-oss-120b, chosen because it is not from the Qwen family. It sees each pair in both orders, and
-we check it against blind human ratings from the three of us. As a check on the harness, we reproduced Qwen's published Base scores [1]: MMLU 47.8 (published 47.5), HellaSwag 51.3 (52.1), ARC-C 35.8 (35.6).</p>
+we check it against blind human ratings by group members (Section 4.2). As a check on the harness, we reproduced Qwen's published Base scores [1]: MMLU 47.8 (published 47.5), HellaSwag 51.3 (52.1), ARC-C 35.8 (35.6).</p>
 <div class="tab">{t_base}<p class="cap"><b>Table 4.</b> Starting points. FLORES shows chrF++ / COMET. "en→ur in Urdu" is the share of en→ur outputs that are actually Urdu. XL-Sum uses 300 articles.</p></div>
 
 <h2>4. Results</h2>
@@ -189,7 +197,7 @@ our Q1 rule chose therefore bought little once the models were instruction-tuned
 <p><b>The judge does not see the difference.</b> Over all 64 prompts (b) wins {jd['all']['win']}, loses {jd['all']['loss']} and ties {jd['all']['tie']}, a win rate of {jw('all')} {jci('all')}. No language or task split has an interval that excludes 50%.
 Summaries ({jw('cat=summarization')}) and Urdu prompts ({jw('lang=ur')}) lean towards (b), open chat and QA ({jw('cat=open_chat')} each) towards (a). With 64 prompts only a gap of about 10 points or more would show. Ties dominate in translation
 ({jd['cat=translation']['tie']} of {jd['cat=translation']['n']}), mostly because both answers are poor. The verdict changed with the order of the two answers on {100*jd['position_inconsistency']:.0f}% of prompts, so single verdicts are noisy.</p>
-{PEND("human ratings and kappa.")}
+{human_text()}
 
 <h3>4.3 The final model: longer pretraining and better instruction data</h3>
 <p>The Q2 answers were weak, and we saw two likely causes: little pretraining, and SFT data with few real Urdu questions but many refusals and templates. After seeing the Q2 automatic
