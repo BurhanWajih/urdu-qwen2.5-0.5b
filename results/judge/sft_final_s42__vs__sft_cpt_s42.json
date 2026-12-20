@@ -1,87 +1,88 @@
 {
  "x": "sft_final_s42",
  "y": "sft_cpt_s42",
- "judged_prompts": 26,
+ "judged_prompts": 34,
  "total_prompts": 64,
  "all": {
-  "n": 26,
-  "win": 13,
+  "n": 34,
+  "win": 18,
   "tie": 6,
-  "loss": 7,
-  "score": 0.615,
+  "loss": 10,
+  "score": 0.618,
   "score_95ci": [
-   0.442,
-   0.769
+   0.471,
+   0.765
   ]
  },
  "lang=ur": {
-  "n": 12,
-  "win": 7,
+  "n": 16,
+  "win": 10,
   "tie": 3,
-  "loss": 2,
-  "score": 0.708,
+  "loss": 3,
+  "score": 0.719,
   "score_95ci": [
-   0.5,
-   0.917
+   0.531,
+   0.906
   ]
  },
  "lang=en": {
-  "n": 14,
-  "win": 6,
+  "n": 18,
+  "win": 8,
   "tie": 3,
-  "loss": 5,
-  "score": 0.536,
+  "loss": 7,
+  "score": 0.528,
   "score_95ci": [
-   0.286,
-   0.75
+   0.306,
+   0.723
   ]
  },
  "cat=open_chat": {
-  "n": 7,
-  "win": 4,
+  "n": 9,
+  "win": 5,
   "tie": 0,
-  "loss": 3,
-  "score": 0.571,
+  "loss": 4,
+  "score": 0.556,
   "score_95ci": [
-   0.143,
-   0.857
+   0.222,
+   0.889
   ]
  },
  "cat=qa": {
-  "n": 7,
-  "win": 1,
+  "n": 9,
+  "win": 3,
   "tie": 4,
   "loss": 2,
-  "score": 0.429,
+  "score": 0.556,
   "score_95ci": [
-   0.214,
-   0.643
+   0.333,
+   0.778
   ]
  },
  "cat=summarization": {
-  "n": 6,
+  "n": 8,
   "win": 3,
   "tie": 1,
-  "loss": 2,
-  "score": 0.583,
+  "loss": 4,
+  "score": 0.438,
   "score_95ci": [
-   0.25,
-   0.917
+   0.125,
+   0.75
   ]
  },
  "cat=translation": {
-  "n": 6,
-  "win": 5,
+  "n": 8,
+  "win": 7,
   "tie": 1,
   "loss": 0,
-  "score": 0.917,
+  "score": 0.938,
   "score_95ci": [
-   0.75,
+   0.812,
    1.0
   ]
  },
- "position_inconsistency": 0.308,
+ "position_inconsistency": 0.265,
  "invalid_verdicts": 0,
+ "judge": "openai/gpt-oss-120b",
  "rows": [
   {
    "id": "en-chat-01",
@@ -120,6 +121,15 @@
    "v_x_second": "B"
   },
   {
+   "id": "en-chat-05",
+   "lang": "en",
+   "category": "open_chat",
+   "outcome": "loss",
+   "orders_agree": true,
+   "v_x_first": "B",
+   "v_x_second": "A"
+  },
+  {
    "id": "en-qa-01",
    "lang": "en",
    "category": "qa",
@@ -156,6 +166,15 @@
    "v_x_second": "tie"
   },
   {
+   "id": "en-qa-05",
+   "lang": "en",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "A",
+   "v_x_second": "tie"
+  },
+  {
    "id": "en-sum-01",
    "lang": "en",
    "category": "summarization",
@@ -181,6 +200,15 @@
    "orders_agree": true,
    "v_x_first": "A",
    "v_x_second": "B"
+  },
+  {
+   "id": "en-sum-04",
+   "lang": "en",
+   "category": "summarization",
+   "outcome": "loss",
+   "orders_agree": true,
+   "v_x_first": "B",
+   "v_x_second": "A"
   },
   {
    "id": "en-trans-01",
@@ -210,6 +238,15 @@
    "v_x_second": "tie"
   },
   {
+   "id": "en-trans-04",
+   "lang": "en",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
    "id": "ur-chat-01",
    "lang": "ur",
    "category": "open_chat",
@@ -229,6 +266,15 @@
   },
   {
    "id": "ur-chat-03",
+   "lang": "ur",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-chat-04",
    "lang": "ur",
    "category": "open_chat",
    "outcome": "win",
@@ -264,6 +310,15 @@
    "v_x_second": "tie"
   },
   {
+   "id": "ur-qa-04",
+   "lang": "ur",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
    "id": "ur-sum-01",
    "lang": "ur",
    "category": "summarization",
@@ -291,6 +346,15 @@
    "v_x_second": "B"
   },
   {
+   "id": "ur-sum-04",
+   "lang": "ur",
+   "category": "summarization",
+   "outcome": "loss",
+   "orders_agree": true,
+   "v_x_first": "B",
+   "v_x_second": "A"
+  },
+  {
    "id": "ur-trans-01",
    "lang": "ur",
    "category": "translation",
@@ -310,6 +374,15 @@
   },
   {
    "id": "ur-trans-03",
+   "lang": "ur",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-trans-04",
    "lang": "ur",
    "category": "translation",
    "outcome": "win",

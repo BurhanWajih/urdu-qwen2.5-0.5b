@@ -186,3 +186,24 @@ English 0.910 against 0.888 bits/byte, and seven Urdu answers loop to the length
 training data in 9 of 1,009 Urdu FLORES references and 0 English ones, all short fragments, so the translation gain is not memorized test data.
 Demo settings for this model, tested on 60 translation and 40 Urdu chat rows of the validation split: penalty 1.1 on the answer only, not on the prompt's words
 (translation chrF++ 50.1 against 49.6, answers at the length limit 16 against 20), and generation stops when a sequence repeats three times.
+
+## D18 - Second improvement of the final model: more pretraining and teacher-written Urdu data
+Decided 2026-12-20, before any result of this run was seen. The final model of D17 still gives weak Urdu answers: wrong facts, loops and stiff, translated-sounding text.
+Two causes: only 60M tokens of CPT, and 9,844 machine-translated Alpaca answers in the SFT data. So we repeat both steps with better inputs. Like D17, this answers neither Q1 nor Q2.
+
+- CPT, stage 2 (`src/data/prepare_cpt_stage2.py`): continues from the 60M-token checkpoint of D17 on Urdu documents from our own corpus that stage 1 never used, mixed with new
+  FineWeb-Edu text at 75% Urdu / 25% English. Wikipedia articles under 150 words are left out (mostly one-line stubs about foreign towns).
+- Trainer (`src/train/fast_train.py`): about four times faster than `cpt.py` on a T4 (3,900 against about 1,000 tokens/s). Its output equals the transformers model's.
+  The first attempt used a learning rate of 8e-5 and was stopped after 16 minutes because the loss stayed above that of a low-rate test on the same blocks; the run uses 4e-5.
+- SFT data v3 (`src/data/teacher_gen.py`, `src/data/build_sft_v3.py`): Gemma 4 26B-A4B (Apache 2.0) writes Urdu questions and answers, short facts, summaries, translations, reading-comprehension
+  items and conversations. The machine-translated Alpaca answers, urdu-instruct and Aya are dropped. The teacher never sees a test set or the judge prompts; overlaps with the test sets and prompts close to
+  a judge prompt are removed.
+- Human translations (`src/data/human_pairs.py`): TED talks, Global Voices and Tatoeba, kept only when LaBSE gives the two sides a similarity of at least 0.8, because many of the published pairs are
+  only loosely aligned. Added after a small pilot (7,400 rows) translated worse than the model of D17.
+- Wikipedia lookup for the demo (`demo/wiki_search.py`): keyword search over 278,470 passages of Urdu Wikipedia. It is a feature of the demo and is not used in any comparison between models. The SFT data
+  holds examples in exactly this form (question, retrieved passage, answer or "not in the text"). `src/eval/facts.py` measures it on 60 tuning and 60 test questions; the test questions are kept out of training.
+- Preference training (`src/train/dpo.py`): DPO in which the teacher's answer is preferred to the model's own sampled answer. It is used only if it helps on the development prompts.
+- Second judge: gpt-oss-20b on our own GPU (`judge.py --url`), because the free quota of gpt-oss-120b (100 requests a day) cannot cover the final model against Base, Instruct and the model of D17.
+  Its agreement with gpt-oss-120b is measured on the 196 judgments that already exist, and both are reported.
+- Rule for switching, fixed now: the new model replaces the one of D17 only if its test scores and a side-by-side reading of the 64 answers are better. Choices during development are made
+  on held-out teacher prompts and validation loss, never on the 64 judge prompts.

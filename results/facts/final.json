@@ -1,0 +1,1221 @@
+{
+ "model": "hammad911/qwen2.5-0.5b-urdu-final",
+ "tune": {
+  "n": 60,
+  "memory_right": 11,
+  "lookup_right": 28,
+  "found": 60,
+  "passage_has_answer": 39,
+  "rows": [
+   {
+    "question": "کے ٹو کی بلندی کتنی ہے؟",
+    "expected": "8611",
+    "memory": "کے ٹو کی بلندی تقریباً 12,742 میٹر ہے۔",
+    "memory_right": false,
+    "lookup": "کے ٹو کی بلندی 8611 میٹر/28251 فٹ ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "پاکستان کا دارالحکومت کیا ہے؟",
+    "expected": "اسلام آباد",
+    "memory": "پاکستان کا دارالحکومت کراچی ہے۔",
+    "memory_right": false,
+    "lookup": "پاکستان کے دارالحکومت کی تلاش کرنے کے لئے، میرے پاس اس بات کا تعین کرنا ہوگا کہ آیا واقعی پاکستان کا دارالحکومت کراچی ہے یا نہیں۔ اس سوال کا جواب دینے کے لئے، مجھے پاکستان کے دارالحکومتوں ک",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "علامہ اقبال کب پیدا ہوئے؟",
+    "expected": "1877",
+    "memory": "علامہ اقبال 1877 میں پیدا ہوئے۔",
+    "memory_right": true,
+    "lookup": "علامہ اقبال 1877ء میں پیدا ہوئے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "قائد اعظم محمد علی جناح کہاں پیدا ہوئے تھے؟",
+    "expected": "کراچی",
+    "memory": "قائد اعظم محمد علی جناح پاکستان کے قیام میں 1876 میں پیدا ہوئے۔",
+    "memory_right": false,
+    "lookup": "پاکستان سے تعلق رکھنے والے قائد اعظم محمد علی جناح کو 8 مارچ، 1915ء کو نہتاور (یو پی) میں پیدا ہونے والا تھا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "بادشاہی مسجد کس نے بنوائی؟",
+    "expected": "اورنگزیب",
+    "memory": "بادشاہی مسجد محمد بن سلمان دوم نے بنوائی۔",
+    "memory_right": false,
+    "lookup": "بادشاہی مسجد اورنگزیب عالمگیر کے چھٹے بادشاہ تھے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "دریائے سندھ کی لمبائی کتنی ہے؟",
+    "expected": "3200",
+    "memory": "دریائے سندھ کی لمبائی تقریباً 19,154 میل (30,869 کلومیٹر) ہے۔",
+    "memory_right": false,
+    "lookup": "دریائے سندھ کی لمبائی 2000 میل ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "ڈینگی بخار کیسے پھیلتا ہے؟",
+    "expected": "مچھر",
+    "memory": "ڈینگی بخار اس وقت پھیلتا ہے جب دماغ کو سانس لینے والی باریکیوں میں داخل ہوتی ہے۔",
+    "memory_right": false,
+    "lookup": "ڈینگی بخار کیسے پھیلتا ہے اس کا جواب 1979 میں شناخت ہوئی۔ اس بارے میں تحقیق کرنے والے طبیبوں نے اس بیماری کی شناخت کی اور اسے ڈینگو بخار ( Dengue fever) کا نام دیا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "پاکستان نے کرکٹ ورلڈ کپ کب جیتا؟",
+    "expected": "1992",
+    "memory": "پاکستان نے کرکٹ ورلڈ کپ 2014 میں جیتا۔",
+    "memory_right": false,
+    "lookup": "پاکستان نے 2004 اور 2006 کے درمیان دو مرتبہ ورلڈ کپ جیتے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "مرزا غالب کون تھے؟",
+    "expected": "شاعر",
+    "memory": "مرزا غالب ایک مشہور مسلم خاتون تھیں جو 15 ویں صدی کے اوائل میں پاکستان کی آمد سے لے کر 1947ء میں قوم پرستی کے نظام کے تحت رہتی تھیں۔",
+    "memory_right": false,
+    "lookup": "مرزا غالب اردو زبان کے سب سے بڑے شاعروں میں سے ایک تھے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "روشنی کی رفتار کیا ہے؟",
+    "expected": "299",
+    "memory": "روشنی کی رفتار تقریباً 299,792 کلومیٹر فی سیکنڈ (186,000 میل فی سیکنڈ) ہے۔",
+    "memory_right": true,
+    "lookup": "روشنی کی رفتار 299,792,458 میٹر فی ثانیہ (سیکنڈ) ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "انسانی دل کے کتنے خانے ہوتے ہیں؟",
+    "expected": "چار",
+    "memory": "انسانی دل کے چار خانے ہوتے ہیں۔",
+    "memory_right": true,
+    "lookup": "انسانی دل کے چار خانے ہوتے ہیں۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "عبدالسلام کو نوبل انعام کس شعبے میں ملا؟",
+    "expected": "طبیعیات",
+    "memory": "عبدالسلام کو نوبل انعام سائنس میں ملا۔",
+    "memory_right": false,
+    "lookup": "عبدالسلام کو نوبل انعام یونیورسٹی آف سویڈن میں ملا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "تاج محل کہاں واقع ہے؟",
+    "expected": "آگرہ",
+    "memory": "تاج محل پاکستان کے شہر لاہور میں واقع ہے۔",
+    "memory_right": false,
+    "lookup": "تاج محل آگرہ، بھارت میں واقع ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "موئن جو دڑو کہاں ہے؟",
+    "expected": "لاڑکانہ",
+    "memory": "موئن جو دڑو پاکستان کے ضلع چکوال میں واقع ہے۔",
+    "memory_right": false,
+    "lookup": "موئن جو دڑو پاکستان کے صوبہ سندھ کے شہر موئن جو دڑو میں واقع ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "فرانس کا دارالحکومت کیا ہے؟",
+    "expected": "پیرس",
+    "memory": "فرانس کا دارالحکومت لیون ہے۔",
+    "memory_right": false,
+    "lookup": "فرانس کا دارالحکومت نیس ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "وٹامن سی کی کمی سے کون سی بیماری ہوتی ہے؟",
+    "expected": "سکروی",
+    "memory": "وٹامن سی کی کمی سے اسکاروی بیماری ہوتی ہے۔",
+    "memory_right": false,
+    "lookup": "وٹامن سی کی کمی سے ہونے والی بیماریاں شب کوری،اندھا پن،جلد کا خشک ہونا ہوتی ہیں۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "دنیا کا سب سے بڑا سمندر کون سا ہے؟",
+    "expected": "بحر الکاہل",
+    "memory": "دنیا کا سب سے بڑا سمندر جنوبی امریکہ کا سمندر ہے۔",
+    "memory_right": false,
+    "lookup": "بحر الکاہل (Pacific Ocean) دنیا کا سب سے بڑا سمندر ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "فیض احمد فیض کب پیدا ہوئے؟",
+    "expected": "1911",
+    "memory": "فیض احمد فیض 1940 میں پیدا ہوئے۔",
+    "memory_right": false,
+    "lookup": "فیض احمد فیض 13 فروری 1911ء کو سیالکوٹ میں پیدا ہوئے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "مینار پاکستان کہاں واقع ہے؟",
+    "expected": "لاہور",
+    "memory": "مینار پاکستان بلوچستان کے شہر لاہور میں واقع ہے۔",
+    "memory_right": true,
+    "lookup": "مینار پاکستان لاہور، پاکستان کی ایک قومی یادگار عمارت ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "پاکستان کا قومی کھیل کیا ہے؟",
+    "expected": "ہاکی",
+    "memory": "پاکستان کا قومی کھیل ٹینس ہے۔",
+    "memory_right": false,
+    "lookup": "پاکستان کا قومی کھیل پاکستان میں منعقد ہونے والا ایک کثیر کھیل کا ایونٹ ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "فاطمہ جناح کب پیدا ہوئیں؟",
+    "expected": "1893",
+    "memory": "فاطمہ جناح 25 دسمبر 1876 کو پیدا ہوئیں۔",
+    "memory_right": false,
+    "lookup": "فاطمہ جناح 1893ء میں پیدا ہوئیں۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "دنیا کا سب سے اونچا پہاڑ کون سا ہے؟",
+    "expected": "ایورسٹ",
+    "memory": "دنیا کا سب سے اونچا پہاڑ بحر الکاہل میں واقع پہاڑی علاقہ ہے جو تقریباً 6,915 میٹر (22,840 فٹ) کی بلندی پر گھومتا ہے۔",
+    "memory_right": false,
+    "lookup": "کنگچنجنگا (Kangchenjunga) دنیا کا سب سے اونچا پہاڑ ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "جاپان کا دارالحکومت کیا ہے؟",
+    "expected": "ٹوکیو",
+    "memory": "جاپان کا دارالحکومت ٹوکیو ہے۔",
+    "memory_right": true,
+    "lookup": "جواب: جاپان کا دارالحکومت ٹوکیو ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "پاکستان کب آزاد ہوا؟",
+    "expected": "1947",
+    "memory": "پاکستان 1947 میں آزاد ہوا۔",
+    "memory_right": true,
+    "lookup": "پاکستان 1971 میں آزاد ہوا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "تربیلا ڈیم کس دریا پر ہے؟",
+    "expected": "دریائے سندھ",
+    "memory": "تربیلا ڈیم ملکہ بادشاہت کے نام سے جانا جاتا ہے دریائے نیل پر۔",
+    "memory_right": false,
+    "lookup": "تربیلا ڈیم دریائے سندھ پر ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "عبدالستار ایدھی کب پیدا ہوئے؟",
+    "expected": "1928",
+    "memory": "عبدالستار ایدھی 1946 میں پیدا ہوئے۔",
+    "memory_right": false,
+    "lookup": "عبدالستار ایدھی 20 جولائی، 1963 کو پیدا ہوئے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "لاہور کا قلعہ کس نے تعمیر کروایا؟",
+    "expected": "اکبر",
+    "memory": "لاہور کا قلعہ مغل بادشاہ اکبر خان نے تعمیر کروایا۔",
+    "memory_right": true,
+    "lookup": "لاہور کا قلعہ شاہ جہان نے تعمیر کروایا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "نشان حیدر کیا ہے؟",
+    "expected": "فوجی اعزاز",
+    "memory": "نشان حیدر ایک پاکستانی سیاستدان ہیں جو 2013 سے 2018 تک صوبائی اسمبلی کے رکن رہے۔",
+    "memory_right": false,
+    "lookup": "نشانِ حیدر پاکستان کے سب سے بڑے فوجی اعزاز ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "اقوام متحدہ کب قائم ہوئی؟",
+    "expected": "1945",
+    "memory": "اقوام متحدہ 1945 میں قائم ہوئی۔",
+    "memory_right": true,
+    "lookup": "اقوام متحدہ 1945 میں قائم ہوئی۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "لیاقت علی خان کون تھے؟",
+    "expected": "وزیر اعظم",
+    "memory": "لیاقت علی خان پاکستان کے مشہور شاعر تھے۔",
+    "memory_right": false,
+    "lookup": "لیاقت علی خان پاکستان کے پہلے وزیر اعظم تھے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "نیوٹن کون تھا؟",
+    "expected": "طبیعیات",
+    "memory": "نیوٹن امریکی ریاضی دان تھا۔",
+    "memory_right": false,
+    "lookup": "نیوٹن اکائی کے نام پر ایک قوت تھا جسے \"آئزک نیوٹن\" کہا جاتا ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "البرٹ آئن سٹائن کہاں پیدا ہوئے؟",
+    "expected": "جرمنی",
+    "memory": "البرٹ آئن سٹائن پیرس، فرانس میں پیدا ہوئے۔",
+    "memory_right": false,
+    "lookup": "برلن، برطانیہ میں پیدا ہوئے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "چین کی آبادی کتنی ہے؟",
+    "expected": "ارب",
+    "memory": "2019 میں چین کی آبادی تقریبا 1.4 بلین افراد پر مشتمل تھی۔",
+    "memory_right": false,
+    "lookup": "چین کی آبادی تقریباً 1.4 ارب ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "ترکی کا دارالحکومت کون سا شہر ہے؟",
+    "expected": "انقرہ",
+    "memory": "ترکی کا دارالحکومت سیاسی جماعت \"آزاد ترکی\" نے 2017 میں قائم کردہ ریاست کا دارالحکومت شہر اسپینوگو کے نام پر اختیار کر لیا ہے۔",
+    "memory_right": false,
+    "lookup": "دیار بکر (ترکی: Diyar Bakır) جنوب مشرقی ترکی کا ایک بڑا شہر ہے جو دریائے دجلہ کے کنارے واقع ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "سعودی عرب کا دارالحکومت کیا ہے؟",
+    "expected": "ریاض",
+    "memory": "سعودی عرب کا دارالحکومت اسلام آباد ہے۔",
+    "memory_right": false,
+    "lookup": "سعودی عرب کا دارالحکومت ریاض ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "بابر کون تھا؟",
+    "expected": "مغل",
+    "memory": "بابر ایک مسلم خاتون تھیں۔",
+    "memory_right": false,
+    "lookup": "بابر کینیڈا میں فرانسیسی اور ہندوستانی تخلیقی سیریز کے لئے جانا جاتا ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "شاہ جہاں نے کون سی عمارت بنوائی؟",
+    "expected": "تاج محل",
+    "memory": "شاہ جہاں نے بھارت کی سب سے بڑی عمارت، مینڈک گلیڈر بنوائی۔",
+    "memory_right": false,
+    "lookup": "شاہ جہاں نے ایک عمارت بنوائی جس کا نام تالاب ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "سرسید احمد خان نے کون سا ادارہ قائم کیا؟",
+    "expected": "علی گڑھ",
+    "memory": "سرسید احمد خان نے قومی تعلیمی ادارہ قائم کیا۔",
+    "memory_right": false,
+    "lookup": "سرسید احمد خان نے سیاسی ادارہ قائم کیا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "قرآن مجید میں کتنی سورتیں ہیں؟",
+    "expected": "114",
+    "memory": "قرآن مجید میں 106 سورتیں ہیں۔",
+    "memory_right": false,
+    "lookup": "سورۃ، سورت یا سورہ عربی زبان کے لفظ ہونے کے ساتھ ساتھ قرآن مجید میں 114 سورتوں پر مشتمل ہوتی ہیں۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "پہلی جنگ عظیم کب شروع ہوئی؟",
+    "expected": "1914",
+    "memory": "پہلی جنگ عظیم 1939 میں شروع ہوئی۔",
+    "memory_right": false,
+    "lookup": "پہلی جنگ عظیم 28 جولائی ، 1914 کو شروع ہوئی۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "دوسری جنگ عظیم کب ختم ہوئی؟",
+    "expected": "1945",
+    "memory": "دوسری جنگ عظیم 1945 میں ختم ہوئی۔",
+    "memory_right": true,
+    "lookup": "دوسری جنگ عظیم 1945 میں ختم ہوئی۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "ملیریا کیسے پھیلتا ہے؟",
+    "expected": "مچھر",
+    "memory": "ملیریا ایک پھیپھڑوں کے طور پر پیدا ہوتا ہے، جس میں سینٹرلڈ بیگز (ایچ آر بی) شامل ہوتا ہے۔ ایچ آر بی ایک ناقابل تلافی فضائی آلودگی ہے جو زمین کے اندر انسانی سرگرمیوں کے ذریعے پھ",
+    "memory_right": false,
+    "lookup": "ملیریا کو دلدلی زمین سے گرم مقامات پر بہنے والی مچھروں کی وجہ سے پھیلتا ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "ذیابیطس کیا ہے؟",
+    "expected": "انسولین",
+    "memory": "ذیابیطس ایک بڑے پیمانے پر ممکنہ طور پر ہونا شروع ہوتا ہے جب کوئی شخص دل سے نیند نہیں لیتا ہے، جس سے وہ تھک جاتا ہے۔",
+    "memory_right": false,
+    "lookup": "ذیابیطس ایک ایسا حالت ہے جو کسی شخص کے خُون میں اِنسولین کی کمی سے یا جب جسم کو اپنے پیدا کیے ہوئے اِنسولین استعمال کرنے میں دِقّت ہونے پر واقع ہوتی ہو۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "چاند زمین سے کتنی دور ہے؟",
+    "expected": "384",
+    "memory": "چاند زمین سے تقریباً 384,400 کلومیٹر (240,900 میل) دور ہے۔",
+    "memory_right": true,
+    "lookup": "جواب: چاند زمین سے 29 یا 30 دن میں اپنا ایک چکر پورا کرتا ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "مریخ کیا ہے؟",
+    "expected": "سیارہ",
+    "memory": "مریخ ایک ملک ہے جو اپنے سمندر کے نچلے حصے پر واقع ہے۔",
+    "memory_right": false,
+    "lookup": "مریخ ایک چٹانی سیارہ ہے جس کی سطح کو براہ راست مفصل طور پر زمین سے دوربین کی مدد سے دیکھا جا سکتا ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "نظام شمسی کا سب سے بڑا سیارہ کون سا ہے؟",
+    "expected": "مشتری",
+    "memory": "نظام شمسی کا سب سے بڑا سیارہ زمین ہے۔",
+    "memory_right": false,
+    "lookup": "مشتری ہمارے نظام شمسی کا سب سے بڑا سیارہ ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "دریائے نیل کہاں ہے؟",
+    "expected": "افریقہ",
+    "memory": "دریائے نیل پاکستان کے جنوب مغربی حصے میں واقع ہے۔",
+    "memory_right": false,
+    "lookup": "دریائے نیل افریقا میں واقع ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "کراچی کی آبادی کتنی ہے؟",
+    "expected": "کروڑ",
+    "memory": "کراچی کی آبادی تقریبا 12.5 ملین افراد پر مشتمل ہے۔",
+    "memory_right": false,
+    "lookup": "کراچی کی آبادی 2020ء میں تقریباً 16 ملین (16,093,786) ہونے کا اندازہ ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "بلوچستان کا دارالحکومت کیا ہے؟",
+    "expected": "کوئٹہ",
+    "memory": "بلوچستان کا دارالحکومت لاہور ہے۔",
+    "memory_right": false,
+    "lookup": "کوئٹہ بلوچستان کا دارالحکومت ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "خیبر پختونخوا کا دارالحکومت کیا ہے؟",
+    "expected": "پشاور",
+    "memory": "خیبر پختونخوا کا دارالحکومت اسلام آباد ہے۔",
+    "memory_right": false,
+    "lookup": "خیبر پختونخوا کا دارالحکومت اسلام آباد ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "نانگا پربت کی بلندی کتنی ہے؟",
+    "expected": "8126",
+    "memory": "نامگ پربت کی بلندی تقریباً 12,500 فٹ (3800 میٹر) ہے۔",
+    "memory_right": false,
+    "lookup": "نیچے دریا کے قرب میں شدید گرمی اور نانگا پربت کی بلندیوں پر شدید سردی ہوتی ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "ضیائی تالیف کیا ہے؟",
+    "expected": "پود",
+    "memory": "ضیائی تالیف ایک مخصوص قسم کا پودا ہے جو زمین پر پھلتا ہوا ہوتا ہے، جس سے وہ بڑے پودوں کی شکل اختیار کرتے ہیں۔",
+    "memory_right": true,
+    "lookup": "پودوں کی پتیوں میں موجود سبز مادہ گلوکوز (فروکٹوز) اور آکسیجن حاصل کرنے کے لیے سورج کی روشنی کی توانائی کو جذب کرنا۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "جابر بن حیان کون تھے؟",
+    "expected": "کیمیا",
+    "memory": "جابر بن حیان امیر مسعود بن حیان کا بھائی تھے۔",
+    "memory_right": false,
+    "lookup": "جابر بن حیان مسلم کثیر الجامع شخصیت، جغرافیہ نگار، ماہر طبیعیات، ماہر فلکیات اور منجم تھے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "ابن سینا کون تھے؟",
+    "expected": "طب",
+    "memory": "ابن سینا ایک مصنف تھے جو 10 ویں صدی کے اوائل میں مصر میں پیدا ہوئے۔ انہوں نے اپنی شاعری اور فلسفے کی بنیادی عقائد کو اس دور کے مشہور مسلمانوں میں پایا۔ ان کا کلام \"الکیمسٹ\" اور \"الکیمسٹ\" کے ن",
+    "memory_right": false,
+    "lookup": "ابن سینا کی اپنی زندگی میں ہر قسم کے علماء، طبیعیات دانوں اور فلسفیوں نے حصہ لیا۔ ان کا نام ’’الشیخ الرئیس‘‘ تھا جس کا مطلب ہے ’’الفاظ کی بڑی تعداد‘‘۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "صلاح الدین ایوبی کون تھے؟",
+    "expected": "بیت المقدس",
+    "memory": "صلاح الدین ایوبی ایک مغل بادشاہ تھے جو 1206 سے 1227 تک حکومت کی۔",
+    "memory_right": false,
+    "lookup": "نیل صلاح الدین ایوبی تاریخ کے مشہور فاتحین و حکمرانوں میں سے ایک ہیں۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "ٹیلی فون کس نے ایجاد کیا؟",
+    "expected": "بیل",
+    "memory": "ٹیلی فون 1973 میں ایجاد کیا گیا۔",
+    "memory_right": false,
+    "lookup": "ٹیلی فون کو 1876 میں ایجاد کرنے والے انگریز شہری تھامس واٹسن نے کی۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "منٹو کون تھے؟",
+    "expected": "افسانہ",
+    "memory": "منٹو ایک پاکستانی فلمی اداکار تھے۔",
+    "memory_right": false,
+    "lookup": "منٹو نندتا داس اور سعادت حسن منٹو کے بیٹے تھے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "پروین شاکر کون تھیں؟",
+    "expected": "شاعرہ",
+    "memory": "پروین شاکر ایک پاکستانی سیاستدان، نژاد ڈاکٹر تھیں۔",
+    "memory_right": false,
+    "lookup": "پروین شاکر کے والد حسن عسکری تھے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "وسیم اکرم کون ہیں؟",
+    "expected": "کرکٹ",
+    "memory": "وسیم اکرم اردو کے مشہور شاعر ہیں۔",
+    "memory_right": false,
+    "lookup": "وہ پاکستان کے سابق کرکٹ کھلاڑی ہیں۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "ہمالیہ کیا ہے؟",
+    "expected": "پہاڑ",
+    "memory": "ہمالیہ ایک پھل ہے جو بحر الکاہل میں واقع ہے۔",
+    "memory_right": false,
+    "lookup": "ہمالیہ پاکستان کے شمال مغربی حصے میں واقع ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   }
+  ]
+ },
+ "test": {
+  "n": 60,
+  "memory_right": 8,
+  "lookup_right": 25,
+  "found": 59,
+  "passage_has_answer": 31,
+  "rows": [
+   {
+    "question": "پاکستان کی قومی زبان کیا ہے؟",
+    "expected": "اردو",
+    "memory": "پاکستان کی قومی زبان پنجابی ہے۔",
+    "memory_right": false,
+    "lookup": "پاکستان کی قومی زبان 'اردو' ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "پاکستان کا قومی پھول کون سا ہے؟",
+    "expected": "چنبیلی|یاسمین",
+    "memory": "پاکستان کا قومی پھول گلابی پھول ہے۔",
+    "memory_right": false,
+    "lookup": "پاکستان کا قومی پھول چنبیلی ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "پاکستان کا قومی جانور کون سا ہے؟",
+    "expected": "مارخور",
+    "memory": "پاکستان کا قومی جانور بھارتی گاجر کے پندرہ سال بعد بنگلہ دیش میں رونما ہوا۔",
+    "memory_right": false,
+    "lookup": "پاکستان کا قومی جانور وادی سندھ کے مینڈک (Indus Valley toad) ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "پاکستان کا قومی ترانہ کس نے لکھا؟",
+    "expected": "حفیظ",
+    "memory": "پاکستان کا قومی ترانہ میر علی بھٹ نے لکھا ہے۔",
+    "memory_right": false,
+    "lookup": "پاکستان کا قومی ترانہ موسیقار اجیار ہاجبے نے لکھا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "پاکستان کے پہلے وزیر اعظم کون تھے؟",
+    "expected": "لیاقت",
+    "memory": "پاکستان کے پہلے وزیر اعظم نواز شریف تھے۔",
+    "memory_right": false,
+    "lookup": "پاکستان کے پہلے وزیر اعظم راجہ پرویز الٰہی تھے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "پاکستان کے پہلے گورنر جنرل کون تھے؟",
+    "expected": "جناح",
+    "memory": "پاکستان کے پہلے گورنر جنرل اقبال آباد تھے۔",
+    "memory_right": false,
+    "lookup": "پاکستان کے پہلے گورنر جنرل محمد علی جناح تھے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "قرارداد پاکستان کب منظور ہوئی؟",
+    "expected": "1940",
+    "memory": "قرارداد پاکستان 25 اگست 1947 کو منظور ہوئی۔",
+    "memory_right": false,
+    "lookup": "پاکستان کو منظوری دینے والی قرارداد 24 مارچ، 1940ء کو لاہور کے منٹو پارک میں تھی۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "بنگلہ دیش کب آزاد ہوا؟",
+    "expected": "1971",
+    "memory": "بنگلہ دیش 1947 میں آزاد ہوا۔",
+    "memory_right": false,
+    "lookup": "بنگلہ دیش 1947ء میں آزاد ہوا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "قائد اعظم کا انتقال کب ہوا؟",
+    "expected": "1948",
+    "memory": "قائد اعظم محمد علی جناح کا انتقال 15 جون 1948 کو لاہور میں ہوا۔",
+    "memory_right": true,
+    "lookup": "قائد اعظم محمد علی جناح کا انتقال 23 دسمبر، 1948ء کو لاہور میں ہوا۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "علامہ اقبال کا انتقال کب ہوا؟",
+    "expected": "1938",
+    "memory": "علامہ اقبال کا انتقال 25 دسمبر 1938 کو لاہور میں ہوا۔",
+    "memory_right": true,
+    "lookup": "علامہ اقبال کا انتقال 1946ء میں گجرات میں فوت ہوئے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "بے نظیر بھٹو پہلی بار وزیر اعظم کب بنیں؟",
+    "expected": "1988",
+    "memory": "بے نظیر بھٹو پہلی بار وزیر اعظم 1947 میں بنیں۔",
+    "memory_right": false,
+    "lookup": "بے نظیر بھٹو پہلی بار وزیر اعظم 1953 میں بنیں۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "پاکستان نے ایٹمی دھماکے کب کیے؟",
+    "expected": "1998",
+    "memory": "پاکستان نے ایٹمی دھماکے 2014 میں کیے۔",
+    "memory_right": false,
+    "lookup": "پاکستان نے ایٹمی دھماکوں کے جواب میں 28 مئی 1998ء کو صوبہ بلوچستان کے ضلع چاغی کے مقام پر پانچ کامیاب ایٹمی دھماکے کیے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "ملالہ یوسفزئی کو نوبل انعام کب ملا؟",
+    "expected": "2014",
+    "memory": "ملالہ یوسفزئی کو نوبل انعام 1903 ملا۔",
+    "memory_right": false,
+    "lookup": "پاکستان میں پیدا ہونے والی خواتین کی تعلیم کی سرگرم رکن، ملالہ یوسف زئی (ولادت: 12 جنوری، 1997ء) نے اپنے آبائی علاقے سوات اور خیبر پختونخوا میں انسانی حقوق، تعلیم اور حقوق نسواں کے حق میں کام کرنا",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "فیصل مسجد کہاں واقع ہے؟",
+    "expected": "اسلام آباد",
+    "memory": "فیصل مسجد مصر کے شہر قاہرہ میں واقع ہے۔",
+    "memory_right": false,
+    "lookup": "فیصل مسجد پاکستان کے دار الحکومت اسلام آباد میں واقع ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "شالامار باغ کس شہر میں ہے؟",
+    "expected": "لاہور",
+    "memory": "شالامار باغ پاکستان کے شہر لاہور میں ہے۔",
+    "memory_right": true,
+    "lookup": "شالامار باغ لاہور میں ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "ہڑپہ کس صوبے میں واقع ہے؟",
+    "expected": "پنجاب",
+    "memory": "ہڑپہ پنجاب کے صوبے سرحد میں واقع ہے۔",
+    "memory_right": true,
+    "lookup": "ہڑپہ پنجاب کے صوبے سرحد میں واقع ہے۔",
+    "lookup_right": true,
+    "found": false,
+    "passage_has_answer": false
+   },
+   {
+    "question": "پاکستان کا سب سے بڑا شہر کون سا ہے؟",
+    "expected": "کراچی",
+    "memory": "پاکستان کا سب سے بڑا شہر دہلی ہے۔",
+    "memory_right": false,
+    "lookup": "پاکستان کا سب سے بڑا شہر کراچی ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "رقبے کے لحاظ سے پاکستان کا سب سے بڑا صوبہ کون سا ہے؟",
+    "expected": "بلوچستان",
+    "memory": "پاکستان کا سب سے بڑا صوبہ جموں و کشمیر ہے۔",
+    "memory_right": false,
+    "lookup": "پاکستان کا سب سے بڑا صوبہ بلوچستان ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "سندھ کا دارالحکومت کون سا شہر ہے؟",
+    "expected": "کراچی",
+    "memory": "سندھ کا دارالحکومت لاہور ہے۔",
+    "memory_right": false,
+    "lookup": "ٹھٹہ شہر پاکستان کے صوبہ سندھ میں دریائے سندھ کے کنارے آباد ایک قدیمی اور تاریخی شہر ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "گلگت بلتستان کا دارالحکومت کیا ہے؟",
+    "expected": "گلگت (?!بلتستان)|گلگت$|گلگت۔",
+    "memory": "گلگت بلتستان کا دارالحکومت گلگت بلتستان کے ضلع جھنگ میں واقع قصور شریف ہے۔",
+    "memory_right": false,
+    "lookup": "گلگت بلتستان کا دارالحکومت ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "درہ خیبر پاکستان کو کس ملک سے ملاتا ہے؟",
+    "expected": "افغانستان",
+    "memory": "درہ خیبر پاکستان کو بھارت سے ملاتا ہے۔",
+    "memory_right": false,
+    "lookup": "پاکستان کو درہ خیبر سے ملاتا ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "منگلا ڈیم کس دریا پر بنا ہے؟",
+    "expected": "جہلم",
+    "memory": "منگلا ڈیم بحیرہ روم پر بنا ہے۔",
+    "memory_right": false,
+    "lookup": "منگلا ڈیم کو دریائے جہلم پر بنا ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "بھارت کا دارالحکومت کیا ہے؟",
+    "expected": "دہلی|دلی",
+    "memory": "بھارت کا دارالحکومت پنجاب کے شہر لاہور ہے۔",
+    "memory_right": false,
+    "lookup": "بھارت کا دارالحکومت تلنگانہ ریاست کے صوبہ سندھ میں واقع ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "ایران کا دارالحکومت کیا ہے؟",
+    "expected": "تہران",
+    "memory": "ایران کا دارالحکومت ایران کے شہر قاہرہ ہے۔",
+    "memory_right": false,
+    "lookup": "ایران کا دارالحکومت آمل ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "مصر کا دارالحکومت کیا ہے؟",
+    "expected": "قاہرہ",
+    "memory": "مصر کا دارالحکومت نیو میکسیکو ہے۔",
+    "memory_right": false,
+    "lookup": "سینٹ کیتھرین سینٹ کیتھرین کا دارالحکومت ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "روس کا دارالحکومت کیا ہے؟",
+    "expected": "ماسکو",
+    "memory": "روس کا دارالحکومت لوسٹرا ہے۔",
+    "memory_right": false,
+    "lookup": "روس کا دارالحکومت نووسیبرسک ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "برطانیہ کا دارالحکومت کون سا شہر ہے؟",
+    "expected": "لندن",
+    "memory": "برطانیہ کا دارالحکومت لندن ہے۔",
+    "memory_right": true,
+    "lookup": "کارڈف (Cardiff) ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "امریکہ کے پہلے صدر کون تھے؟",
+    "expected": "واشنگٹن",
+    "memory": "امریکہ کے پہلے صدر جارج واشنگٹن تھے۔",
+    "memory_right": true,
+    "lookup": "صدر ڈونلڈ ٹرمپ نے 2018 میں چین پر محصولات اور دیگر تجارتی رکاوٹیں طے کرنے پر مجبور کیا۔ ان تجارتی طریقوں اور ان کے اثرات میں بڑھتا ہوا تجارتی خسارہ ، اور دانشورانہ املاک کی مبینہ طور پر چوری ا",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "دنیا کا سب سے بڑا براعظم کون سا ہے؟",
+    "expected": "ایشیا",
+    "memory": "دنیا کا سب سے بڑا براعظم افریقہ ہے۔",
+    "memory_right": false,
+    "lookup": "برازیل (، ) دنیا کا سب سے بڑا براعظم ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "دنیا کا سب سے بڑا گرم صحرا کون سا ہے؟",
+    "expected": "صحارا|صحرائے اعظم",
+    "memory": "دنیا کا سب سے بڑا گرم صحرا جنوبی افریقہ میں واقع صحرا آرکٹک آرکٹک صحرا ہے۔",
+    "memory_right": false,
+    "lookup": "دشت لوط یا صحرائے لوط (Dasht-e Lut) جنوب مشرقی کرمان، ایران میں ایک بڑا نمک صحرا ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "رقبے کے لحاظ سے دنیا کا سب سے بڑا ملک کون سا ہے؟",
+    "expected": "روس",
+    "memory": "رقبے کے لحاظ سے دنیا کا سب سے بڑا ملک ایران ہے۔",
+    "memory_right": false,
+    "lookup": "روس۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "سورج سے سب سے قریب سیارہ کون سا ہے؟",
+    "expected": "عطارد",
+    "memory": "سورج سے سب سے قریب سیارہ زہرہ ہے۔",
+    "memory_right": false,
+    "lookup": "سورج سے سب سے قریب سیارہ یورینس ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "زمین کے گرد کون سا قدرتی سیارچہ گھومتا ہے؟",
+    "expected": "چاند",
+    "memory": "زمین کے گرد سیارہ زمین گھومتا ہے۔",
+    "memory_right": false,
+    "lookup": "زمین کے گرد قدرتی سیارچہ چاند ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "چاند پر سب سے پہلے کس انسان نے قدم رکھا؟",
+    "expected": "آرمسٹرانگ|آرم سٹرانگ|آرم اسٹرانگ",
+    "memory": "چاند پر سب سے پہلے جیمز کوپن نے قدم رکھا۔",
+    "memory_right": false,
+    "lookup": "اس معلومات کی بنیاد پر، چاند پر سب سے پہلے نیل آرم سٹرانگ نے قدم رکھا۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "پانی کا کیمیائی فارمولا کیا ہے؟",
+    "expected": "H2O|H₂O|H 2 O",
+    "memory": "پانی کا کیمیائی فارمولا ایچ 2 او ہے۔",
+    "memory_right": false,
+    "lookup": "پانی کا کیمیائی فارمولا ایچ 2 او ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "سونے کی کیمیائی علامت کیا ہے؟",
+    "expected": "Au",
+    "memory": "سونے کی کیمیائی علامت سی ہے۔",
+    "memory_right": false,
+    "lookup": "کیمیائی علامت سونے کو اس طرح مل جاتی ہے: او۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "آکسیجن کا ایٹمی نمبر کیا ہے؟",
+    "expected": "\\b8\\b|آٹھ",
+    "memory": "آکسیجن کا ایٹمی نمبر 80 ہے۔",
+    "memory_right": false,
+    "lookup": "ایک ایٹم میں ہر پروٹون کا ایٹمی نمبر 10 ہوتا ہے۔ اس طرح وینیڈیئم کے مرکبات کا ایٹمی نمبر 23 ہے جو ہر پروٹون کا ایٹمی نمبر 10 سے بڑا ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "انسانی جسم میں کتنی ہڈیاں ہوتی ہیں؟",
+    "expected": "206",
+    "memory": "انسانی جسم میں چھ ہڈیاں ہوتی ہیں۔",
+    "memory_right": false,
+    "lookup": "انسانی جسم میں چھ ہڈیاں ہوتی ہیں۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "انسانی جسم کا سب سے بڑا عضو کون سا ہے؟",
+    "expected": "جلد",
+    "memory": "انسانی جسم کا سب سے بڑا عضو ہڈی ہے۔",
+    "memory_right": false,
+    "lookup": "جواب: جگر۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "پینسلین کس نے دریافت کی؟",
+    "expected": "فلیمنگ",
+    "memory": "پینسلین امریکن فلکیات دان جارج برنارڈ پینسلین نے دریافت کی۔",
+    "memory_right": false,
+    "lookup": "پینسلین کینیڈا کے ایک ڈاکٹر، یونیورسٹی کے پروفیسر اور طبی محقق تھے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "کشش ثقل کا قانون کس نے پیش کیا؟",
+    "expected": "نیوٹن",
+    "memory": "کشش ثقل کا قانون لیو ڈارون نے پیش کیا۔",
+    "memory_right": false,
+    "lookup": "نیوٹن کے قانون کا پہلا اجلاس 1687ء میں نیوٹن نے لکھا تھا۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "نظریہ اضافیت کس نے پیش کیا؟",
+    "expected": "آئن ?ا?سٹائن",
+    "memory": "نظریہ اضافیت الیگزینڈر فلکس نے پیش کیا۔",
+    "memory_right": false,
+    "lookup": "آئین سٹائین نے 1905 میں اضافیت پیش کی۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "بجلی کا بلب کس نے ایجاد کیا؟",
+    "expected": "ایڈیسن|ایڈیسون",
+    "memory": "بجلی کا بلب 1800 میں امریکہ کے مشہور ماہرِ فلکیات وائلڈن برگ نے ایجاد کیا۔",
+    "memory_right": false,
+    "lookup": "ابتدائی تحقیق کے مطابق ارونگ لینگمر نے بجلی کا بلب 1879 میں اپنے دوست جارج لینگمر سے ایجاد کیا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "ہوائی جہاز کس نے ایجاد کیا؟",
+    "expected": "رائٹ",
+    "memory": "ہوائی جہاز کا ایجاد 1903 میں رین فلیمنگ نے کیا تھا۔",
+    "memory_right": false,
+    "lookup": "اس معلومات کی بنیاد پر، ہوائی جہاز کا ایجاد انسان نے پرندوں کی اڑان اور ان کی ساخت میں غور و فکر کرنے کے ذریعہ کیا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "ریڈیو کس نے ایجاد کیا؟",
+    "expected": "مارکونی",
+    "memory": "ریڈیو امریکہ نے ایجاد کیا۔",
+    "memory_right": false,
+    "lookup": "ریڈیو جنرل اسسٹنٹ نے 1875 میں ریڈیو کا آغاز کیا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "ٹی بی کی بیماری کس عضو کو زیادہ متاثر کرتی ہے؟",
+    "expected": "پھیپھڑ",
+    "memory": "ٹی بی کی بیماری پھیپھڑوں کو زیادہ متاثر کرتی ہے۔",
+    "memory_right": true,
+    "lookup": "ٹی بی جی کی بیماری انسانوں میں عام طور پر ہوتی ہے، لیکن دوسرے جانوروں میں بھی متاثر ہوسکتی ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "پولیو کی پہلی ویکسین کس نے تیار کی؟",
+    "expected": "سالک|ساک",
+    "memory": "پولیو کی پہلی ویکسین جان مارٹن نے تیار کی۔",
+    "memory_right": false,
+    "lookup": "جواب: جونس ایڈورڈ سالک نے پولیو کی پہلی ویکسین تیار کی۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "قرآن مجید کی سب سے لمبی سورت کون سی ہے؟",
+    "expected": "بقرہ|البقرہ",
+    "memory": "قرآن مجید کی سب سے لمبی سورت \"الکوثر\" ہے۔",
+    "memory_right": false,
+    "lookup": "قرآن مجید کی سب سے لمبی سورت حضرت عبداللہ بن مسعود کی روایت ہے جو اول سورۃ انزلت فیھا سجدۃ النجم (پہلی سورت) ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "اسلام کے پہلے خلیفہ کون تھے؟",
+    "expected": "ابو ?بکر",
+    "memory": "اسلام کے پہلے خلیفہ حضرت ابراہیم علیہ السلام تھے۔",
+    "memory_right": false,
+    "lookup": "ابوبکر صدیق کے بعد سب سے بڑے خلیفہ حضرت عثمان تیمی قرشی (573ء—634ء) تھے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "رمضان اسلامی کیلنڈر کا کون سا مہینہ ہے؟",
+    "expected": "نواں|نویں|\\b9\\b",
+    "memory": "رمضان اسلامی کیلنڈر کا مہینہ رمضان ہے۔",
+    "memory_right": false,
+    "lookup": " رمضان اسلامی کیلنڈر 12 مہینے ہے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "مغلیہ سلطنت کی بنیاد کس نے رکھی؟",
+    "expected": "بابر",
+    "memory": "مغلیہ سلطنت کی بنیاد مغل بادشاہ اورنگزیب نے رکھی۔",
+    "memory_right": false,
+    "lookup": "مغلیہ سلطنت کی بنیاد ظہیر الدین بابر نے رکھی۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "ممتاز محل کس بادشاہ کی بیوی تھیں؟",
+    "expected": "شاہ ?جہاں",
+    "memory": "ممتاز محل مغل بادشاہ اورنگزیب کی بیوی تھیں۔",
+    "memory_right": false,
+    "lookup": "جواب: ممتاز محل کے بادشاہ شاہجہان کی بیوی ممتاز محل کا والد تھا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "ٹیپو سلطان کس ریاست کے حکمران تھے؟",
+    "expected": "میسور",
+    "memory": "ٹیپو سلطان بھارت کے حکمران تھے۔",
+    "memory_right": false,
+    "lookup": "ٹیپو سلطان ریاست میسور کے حکمران تھے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "محمد بن قاسم نے سندھ کب فتح کیا؟",
+    "expected": "71[12]",
+    "memory": "محمد بن قاسم نے سندھ 1526 میں فتح کیا۔",
+    "memory_right": false,
+    "lookup": "محمد بن قاسم نے 17 سال کی عمر میں ہندوستان میں اسلام کو متعارف کرایا۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": false
+   },
+   {
+    "question": "بانگ درا کس کی کتاب ہے؟",
+    "expected": "اقبال",
+    "memory": "بانگ درا ایک کتاب ہے جو مارٹن لینن نے لکھی ہے۔",
+    "memory_right": false,
+    "lookup": "بانگ درا محمد اقبال کی کتاب ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "ناول آگ کا دریا کس نے لکھا؟",
+    "expected": "العین",
+    "memory": "ناول آگ کا دریا احمد فتح علی خان نے لکھا ہے۔",
+    "memory_right": false,
+    "lookup": "نہیں، قرۃالعین حیدر کا شہرہ آفاق ناول آگ کا دریا ہے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "احمد فراز کون تھے؟",
+    "expected": "شاعر",
+    "memory": "احمد فراز اردو کے مشہور شاعر تھے۔",
+    "memory_right": true,
+    "lookup": "پیدائش احمد فراز ( یوم پیدائش 12 جنوری، 1931ء - یوم وفات 25 اگست، 2008ء) میں کوہاٹ پاکستان میں پیدا ہوئے۔ ان کا اصل نام سید احمد شاہ ' تھا۔ احمد فراز نے جب شاعری شروع کی تو اس وقت ان کا نام",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "نصرت فتح علی خان کون تھے؟",
+    "expected": "قوال|گلوکار|موسیقار",
+    "memory": "نصرت فتح علی خان ایک پاکستانی سیاستدان، نوبل انعام یافتہ اور سابق وزیر داخلہ تھے۔",
+    "memory_right": false,
+    "lookup": "نصرت فتح علی خان کے بارے میں سوال کا جواب ہے: نصرت فتح علی خان، فتح علی خان کے پانچ بڑے بھائی اور ایک چھوٹے بھائی تھے۔",
+    "lookup_right": false,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "شوکت خانم ہسپتال کس نے قائم کیا؟",
+    "expected": "عمران خان",
+    "memory": "شوکت خانم ہسپتال مغل بادشاہ شاہ جہان نے قائم کیا تھا۔",
+    "memory_right": false,
+    "lookup": "شوکت خانم ہسپتال پاکستان کے ہسپتال کی قائم کردہ سب سے بڑی اور پہلی کینسر کا مفت علاج کرنے والا ادارہ تھا جو 1994ء میں پاکستانی کرکٹ کھلاڑی عمران خان نے اپنی والدہ شوکت خانم کی یاد میں بنای",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   },
+   {
+    "question": "جہانگیر خان کس کھیل کے کھلاڑی تھے؟",
+    "expected": "ا?سکواش",
+    "memory": "جہانگیر خان کرکٹ کے کھلاڑی تھے۔",
+    "memory_right": false,
+    "lookup": "جہانگیر خان کو ایک عالمی نمبر 1 اسکواش کے کھلاڑی تھے۔",
+    "lookup_right": true,
+    "found": true,
+    "passage_has_answer": true
+   }
+  ]
+ }
+}

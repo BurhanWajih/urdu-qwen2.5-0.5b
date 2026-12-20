@@ -17,3 +17,5 @@ sacrebleu
 lm-eval
 requests
 gradio>=6
+scipy
+bitsandbytes

@@ -15,9 +15,16 @@ data/sft/*
 !data/sft/seed_native.jsonl
 !data/sft/audit/
 data/sft_v2/*.jsonl
+data/sft_v3*/*.jsonl
+data/pilot/
+data/dpo*/
+data/human_pairs.jsonl
 results/**/per_doc*.json
 wandb/
 *.safetensors
 .env
 *.env
 report/report.html
+
+# search index of the demo, built by demo/wiki_search.py
+demo/wiki_index/

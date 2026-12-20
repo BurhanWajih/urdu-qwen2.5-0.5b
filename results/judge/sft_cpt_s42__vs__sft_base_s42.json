@@ -82,6 +82,7 @@
  },
  "position_inconsistency": 0.297,
  "invalid_verdicts": 0,
+ "judge": "openai/gpt-oss-120b",
  "rows": [
   {
    "id": "en-chat-01",

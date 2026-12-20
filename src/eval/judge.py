@@ -16,6 +16,8 @@ Usage:
   python src/eval/judge.py --pairs sft_cpt_s42:sft_base_s42 sft_cpt_s42:instruct
   python src/eval/judge.py --summary-only --pairs ...      # recompute tables from the cache, no API calls
   python src/eval/judge.py --dry-run --pairs ...           # print the first judge prompt, no API calls
+A second judge without a quota, an open model on a local OpenAI-compatible server (llama.cpp):
+  python src/eval/judge.py --pairs x:y --url http://127.0.0.1:8001/v1/chat/completions --judge-model openai/gpt-oss-20b --par 4     -> results/judge/<x>__vs__<y>__gpt-oss-20b.json
 """
 import argparse
 import hashlib
@@ -26,6 +28,8 @@ import re
 import sys
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
 
 import numpy as np
 import requests
@@ -33,6 +37,7 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 URL = "https://api.groq.com/openai/v1/chat/completions"
 CACHE = os.path.join(ROOT, "results", "judge", "cache.jsonl")
+MAIN_JUDGE = "openai/gpt-oss-120b"
 
 RUBRIC = """You are an expert bilingual (Urdu and English) evaluator. Compare two assistant answers to the
 same user prompt and decide which is better. Judge, in this order of importance:
@@ -82,8 +87,8 @@ class QuotaExhausted(Exception):
 
 
 class Groq:
-    def __init__(self, model, key, min_interval):
-        self.model, self.key, self.min_interval = model, key, min_interval
+    def __init__(self, model, key, min_interval, url=URL):
+        self.model, self.key, self.min_interval, self.url = model, key, min_interval, url
         self.last, self.use_schema, self.use_effort = 0.0, True, True
         self.tokens_used = 0
 
@@ -98,7 +103,7 @@ class Groq:
             if wait > 0:
                 time.sleep(wait)
             self.last = time.time()
-            r = requests.post(URL, headers={"Authorization": f"Bearer {self.key}"}, json=body, timeout=120)
+            r = requests.post(self.url, headers={"Authorization": f"Bearer {self.key}"}, json=body, timeout=120 if self.url == URL else 900)
             if r.status_code == 429:
                 retry = float(r.headers.get("retry-after", 30))
                 if retry > 600 or "per day" in r.text.lower() or "tokens per day" in r.text.lower():
@@ -135,6 +140,32 @@ class Groq:
         raise RuntimeError("Groq request failed repeatedly")
 
 
+def prefill(client, pairs, cache, judge, max_chars, par):
+    """Judge everything that is missing with several requests at once (for a local server, which has no quota)."""
+    todo, lock = [], Lock()
+    for pair in pairs:
+        x, y = pair.split(":")
+        ax, ay = load_answers(x), load_answers(y)
+        for pid in sorted(set(ax) & set(ay)):
+            for a_tag, b_tag, a, b in [(x, y, ax[pid]["answer"], ay[pid]["answer"]), (y, x, ay[pid]["answer"], ax[pid]["answer"])]:
+                k = key_of(judge, pid, a_tag, b_tag, a, b)
+                if k not in cache:
+                    todo.append((k, pid, a_tag, b_tag, user_msg(ax[pid]["prompt"], a, b, max_chars)))
+
+    def one(t):
+        k, pid, a_tag, b_tag, content = t
+        v, usage = client.judge(content)
+        with lock:
+            cache[k] = {"key": k, "judge": judge, "id": pid, "A": a_tag, "B": b_tag, "winner": v["winner"], "reasoning": v.get("reasoning", ""),
+                        "usage": usage, "time": time.strftime("%Y-%m-%d %H:%M:%S")}
+            with open(CACHE, "a", encoding="utf-8") as f:
+                f.write(json.dumps(cache[k], ensure_ascii=False) + "\n")
+    with ThreadPoolExecutor(par) as ex:
+        for i, _ in enumerate(ex.map(one, todo), 1):
+            if i % 32 == 0 or i == len(todo):
+                print(f"  {i}/{len(todo)} judged", flush=True)
+
+
 def combine(v1, v2):
     """v1: X shown as A; v2: X shown as B. Return X's outcome and whether the two orders agree."""
     x1 = {"A": 1, "B": -1, "tie": 0}.get(v1, 0)
@@ -156,7 +187,9 @@ def bootstrap(outcomes, iters=5000, seed=0):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pairs", nargs="+", required=True, help="X:Y tags (results/eval/<tag>/judge_answers.jsonl)")
-    ap.add_argument("--judge-model", default="openai/gpt-oss-120b")
+    ap.add_argument("--judge-model", default=MAIN_JUDGE)
+    ap.add_argument("--url", default=URL, help="chat-completions address of a local server")
+    ap.add_argument("--par", type=int, default=4, help="requests at once, local server only")
     ap.add_argument("--min-interval", type=float, default=2.5, help="seconds between requests (30 RPM -> 2s)")
     ap.add_argument("--max-answer-chars", type=int, default=2500)
     ap.add_argument("--max-calls", type=int, default=0, help="stop after this many API calls (0 = no limit)")
@@ -171,7 +204,10 @@ def main():
         for l in open(CACHE, encoding="utf-8"):
             d = json.loads(l)
             cache[d["key"]] = d
-    client = None if (args.summary_only or args.dry_run) else Groq(args.judge_model, api_key(), args.min_interval)
+    local = args.url != URL
+    client = None if (args.summary_only or args.dry_run) else Groq(args.judge_model, "local" if local else api_key(), 0 if local else args.min_interval, args.url)
+    if client and local:
+        prefill(client, args.pairs, cache, args.judge_model, args.max_answer_chars, args.par)
     calls, stopped = 0, None
 
     results = {}
@@ -229,7 +265,9 @@ def main():
         res["position_inconsistency"] = round(sum(not r["orders_agree"] for r in rows) / max(1, len(rows)), 3)
         res["invalid_verdicts"] = sum(r["v_x_first"] == "invalid" or r["v_x_second"] == "invalid" for r in rows)
         results[pair] = res
-        out = os.path.join(ROOT, "results", "judge", f"{x}__vs__{y}.json")
+        other = "" if args.judge_model == MAIN_JUDGE else "__" + args.judge_model.split("/")[-1]
+        res["judge"] = args.judge_model
+        out = os.path.join(ROOT, "results", "judge", f"{x}__vs__{y}{other}.json")
         json.dump(res | {"rows": rows}, open(out, "w"), indent=1, ensure_ascii=False)
         print(f"{x} vs {y}: {res.get('all')}  judged {len(rows)}/{len(ids)}  "
               f"position-inconsistency {res['position_inconsistency']}", flush=True)
