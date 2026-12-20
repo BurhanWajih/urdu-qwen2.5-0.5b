@@ -63,7 +63,7 @@ def loss_figure(out):
     if not runs:
         return False
     import figures as F
-    fig, ax = F.plt.subplots(1, 2, figsize=(6.9, 2.3))
+    fig, ax = F.plt.subplots(1, 2, figsize=(6.9, 1.95))
     for _, n, c, i in runs:
         h = i["log_history"]
         ax[0].plot([r["step"] for r in h if "loss" in r], [float(r["loss"]) for r in h if "loss" in r], color=c, lw=1.7, label=n)

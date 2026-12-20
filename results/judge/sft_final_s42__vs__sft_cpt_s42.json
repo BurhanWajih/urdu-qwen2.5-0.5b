@@ -1,0 +1,195 @@
+{
+ "x": "sft_final_s42",
+ "y": "sft_cpt_s42",
+ "judged_prompts": 12,
+ "total_prompts": 64,
+ "all": {
+  "n": 12,
+  "win": 5,
+  "tie": 2,
+  "loss": 5,
+  "score": 0.5,
+  "score_95ci": [
+   0.25,
+   0.75
+  ]
+ },
+ "lang=ur": {
+  "n": 4,
+  "win": 2,
+  "tie": 0,
+  "loss": 2,
+  "score": 0.5,
+  "score_95ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "lang=en": {
+  "n": 8,
+  "win": 3,
+  "tie": 2,
+  "loss": 3,
+  "score": 0.5,
+  "score_95ci": [
+   0.188,
+   0.812
+  ]
+ },
+ "cat=open_chat": {
+  "n": 3,
+  "win": 1,
+  "tie": 0,
+  "loss": 2,
+  "score": 0.333,
+  "score_95ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "cat=qa": {
+  "n": 3,
+  "win": 1,
+  "tie": 1,
+  "loss": 1,
+  "score": 0.5,
+  "score_95ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "cat=summarization": {
+  "n": 3,
+  "win": 1,
+  "tie": 0,
+  "loss": 2,
+  "score": 0.333,
+  "score_95ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "cat=translation": {
+  "n": 3,
+  "win": 2,
+  "tie": 1,
+  "loss": 0,
+  "score": 0.833,
+  "score_95ci": [
+   0.5,
+   1.0
+  ]
+ },
+ "position_inconsistency": 0.25,
+ "invalid_verdicts": 0,
+ "rows": [
+  {
+   "id": "en-chat-01",
+   "lang": "en",
+   "category": "open_chat",
+   "outcome": "loss",
+   "orders_agree": true,
+   "v_x_first": "B",
+   "v_x_second": "A"
+  },
+  {
+   "id": "en-chat-02",
+   "lang": "en",
+   "category": "open_chat",
+   "outcome": "loss",
+   "orders_agree": true,
+   "v_x_first": "B",
+   "v_x_second": "A"
+  },
+  {
+   "id": "en-qa-01",
+   "lang": "en",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "A",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "en-qa-02",
+   "lang": "en",
+   "category": "qa",
+   "outcome": "tie",
+   "orders_agree": true,
+   "v_x_first": "tie",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "en-sum-01",
+   "lang": "en",
+   "category": "summarization",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "tie",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-sum-02",
+   "lang": "en",
+   "category": "summarization",
+   "outcome": "loss",
+   "orders_agree": true,
+   "v_x_first": "B",
+   "v_x_second": "A"
+  },
+  {
+   "id": "en-trans-01",
+   "lang": "en",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "tie",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-trans-02",
+   "lang": "en",
+   "category": "translation",
+   "outcome": "tie",
+   "orders_agree": true,
+   "v_x_first": "tie",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "ur-chat-01",
+   "lang": "ur",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-qa-01",
+   "lang": "ur",
+   "category": "qa",
+   "outcome": "loss",
+   "orders_agree": true,
+   "v_x_first": "B",
+   "v_x_second": "A"
+  },
+  {
+   "id": "ur-sum-01",
+   "lang": "ur",
+   "category": "summarization",
+   "outcome": "loss",
+   "orders_agree": true,
+   "v_x_first": "B",
+   "v_x_second": "A"
+  },
+  {
+   "id": "ur-trans-01",
+   "lang": "ur",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  }
+ ]
+}

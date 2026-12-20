@@ -30,7 +30,7 @@ for i in (0, 4): b.text(x[i] + (1.5 if i == 0 else -1.5), d[i] + (.0035 if i == 
 b.set(title="English: rise over Base, same 372 documents", ylabel="Δ bits per byte (95% CI)", xlabel="Urdu share of the CPT mix (%)", ylim=(0, .052), xticks=x, xlim=(45, 105))
 fig.tight_layout(w_pad=2.5); fig.savefig(os.path.join(ROOT, "report/fig_q1.svg"), metadata={"Date": None}); plt.close(fig)
 
-fig, ax = plt.subplots(1, 3, figsize=(6.9, 2.3), gridspec_kw={"width_ratios": [1.5, 1, 1]})
+fig, ax = plt.subplots(1, 3, figsize=(6.9, 1.95), gridspec_kw={"width_ratios": [1.5, 1, 1]})
 for k in arms:
     v = lc["arms"][k]; c = RAMP[k]
     ax[0].plot(lc["train_steps"], v["train"], color=c, lw=1.7, label=f"{k[2:]}% Urdu")

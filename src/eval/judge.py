@@ -160,6 +160,7 @@ def main():
     ap.add_argument("--min-interval", type=float, default=2.5, help="seconds between requests (30 RPM -> 2s)")
     ap.add_argument("--max-answer-chars", type=int, default=2500)
     ap.add_argument("--max-calls", type=int, default=0, help="stop after this many API calls (0 = no limit)")
+    ap.add_argument("--interleave", action="store_true", help="judge prompt 01 of every language and task, then 02, ...: a run cut short stays balanced")
     ap.add_argument("--summary-only", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
@@ -178,6 +179,8 @@ def main():
         x, y = pair.split(":")
         ax, ay = load_answers(x), load_answers(y)
         ids = sorted(set(ax) & set(ay))
+        if args.interleave:
+            ids.sort(key=lambda i: (i.rsplit("-", 1)[1], i))
         rows = []
         for pid in ids:
             px, py = ax[pid], ay[pid]
@@ -213,6 +216,7 @@ def main():
             outcome, agree = combine(*verdicts)
             rows.append({"id": pid, "lang": px["lang"], "category": px["category"], "outcome": outcome,
                          "orders_agree": agree, "v_x_first": verdicts[0], "v_x_second": verdicts[1]})
+        rows.sort(key=lambda r: r["id"])
         res = {"x": x, "y": y, "judged_prompts": len(rows), "total_prompts": len(ids)}
         for name, sel in [("all", rows)] + [(f"lang={l}", [r for r in rows if r["lang"] == l]) for l in ("ur", "en")] + \
                 [(f"cat={c}", [r for r in rows if r["category"] == c]) for c in sorted({r["category"] for r in rows})]:

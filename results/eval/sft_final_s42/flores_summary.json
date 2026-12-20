@@ -1,0 +1,20 @@
+{
+  "model": "runs/sft_final_s42/final",
+  "mode": "chat",
+  "en-ur": {
+    "n": 1009,
+    "chrf++": 26.37,
+    "spbleu_or_bleu": 7.84,
+    "output_in_target_language": 0.995,
+    "hit_max_tokens": 25,
+    "comet22": 0.5815
+  },
+  "ur-en": {
+    "n": 1009,
+    "chrf++": 33.64,
+    "spbleu_or_bleu": 9.68,
+    "output_in_target_language": 0.997,
+    "hit_max_tokens": 3,
+    "comet22": 0.7098
+  }
+}

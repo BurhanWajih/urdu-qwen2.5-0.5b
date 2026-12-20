@@ -178,3 +178,11 @@ was cut to 3,600 rows without the ethics category, refusals and the "Reasoning:"
 source states no licence. 13-gram overlap with FLORES, Belebele, XL-Sum test and held-out news: 0 items (`results/phase1/contamination_sft_v2.json`).
 Demo decoding: on 24 validation prompts, stronger repetition settings (penalty 1.2, or no repeated 4-grams) gave fewer loops but no more sensible
 Urdu, so the demo keeps penalty 1.1.
+
+Outcome (2026-12-20): the final model replaces (b) `sft_cpt_s42` in the demo and is public as `hammad911/qwen2.5-0.5b-urdu-final`. The rule, set before its
+results were in, was to switch only if its test scores and a side-by-side reading of the 64 Urdu and English answers were better. Unseen Urdu news 0.727 against
+0.923 bits/byte; FLORES chrF++ +13.9 [13.3, 14.5] into Urdu and +10.9 [10.2, 11.6] into English; ROUGE-L +3.2 [2.2, 4.3]; 64 of 64 answers in the right language (61). Worse:
+English 0.910 against 0.888 bits/byte, and seven Urdu answers loop to the length limit (one answer for (b)). A leakage check stricter than the usual 13-gram one found 8-word overlaps with the
+training data in 9 of 1,009 Urdu FLORES references and 0 English ones, all short fragments, so the translation gain is not memorized test data.
+Demo settings for this model, tested on 60 translation and 40 Urdu chat rows of the validation split: penalty 1.1 on the answer only, not on the prompt's words
+(translation chrF++ 50.1 against 49.6, answers at the length limit 16 against 20), and generation stops when a sequence repeats three times.
