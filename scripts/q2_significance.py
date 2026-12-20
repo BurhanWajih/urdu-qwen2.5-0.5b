@@ -7,7 +7,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "eval"))
 import xlsum
 J = lambda t, f: [json.loads(l) for l in open(f"{ROOT}/results/eval/{t}/{f}.jsonl", encoding="utf-8")]
-PAIRS = [("sft_cpt_s42", "sft_base_s42"), ("sft_cpt70_s42", "sft_base_s42"), ("sft_cpt70_s42", "sft_cpt_s42"), ("sft_cpt_s42", "chatvec")]
+PAIRS = [("sft_cpt_s42", "sft_base_s42"), ("sft_cpt70_s42", "sft_base_s42"), ("sft_cpt70_s42", "sft_cpt_s42"), ("sft_cpt_s42", "chatvec"),
+         ("sft_final_s42", "sft_cpt_s42"), ("sft_final_s42", "sft_cpt70_s42")]      # final model (D17), once its results are there
+PAIRS = [p for p in PAIRS if all(os.path.exists(f"{ROOT}/results/eval/{t}/xlsum_summary.json") for t in p)]
 m = CHRF(word_order=2)
 
 def chrf_stats(t, d):

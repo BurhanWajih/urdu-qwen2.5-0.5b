@@ -9,6 +9,8 @@ def R(*a):
 MODELS = [("base", "Base"), ("cpt_ur50", "CPT only (50% Urdu)"), ("sft_base_s42", "(a) Base → SFT"), ("sft_cpt_s42", "(b) CPT → SFT"),
           ("chatvec", "(c) CPT + chat vector"), ("instruct", "(d) Qwen Instruct"), ("cpt_ur70", "CPT only (70% Urdu)"), ("sft_cpt70_s42", "(b′) CPT 70% → SFT")]
 MAIN = "sft_cpt_s42__vs__sft_base_s42"
+# the improved final model (docs/decisions.md D17) is reported next to (b), outside the Q2 comparison
+FINAL = [("sft_cpt_s42", "(b) CPT 10M → SFT"), ("sft_cpt70_s42", "(b′) CPT 10M, 70% → SFT"), ("cpt_ur70_60M", "CPT 60M, 70%, no SFT"), ("sft_final_s42", "Final: CPT 60M → SFT v2")]
 
 def answers(tag):
     p = P("results", "eval", tag, "judge_answers.jsonl")
@@ -41,11 +43,11 @@ def human():
 def forgetting(m):                  # share of the CPT Urdu BPB gain that SFT removes
     return 100 * (m["sft_cpt_s42"]["bpb_ur"] - m["cpt_ur50"]["bpb_ur"]) / (m["base"]["bpb_ur"] - m["cpt_ur50"]["bpb_ur"])
 
-def result_rows(m):
+def result_rows(m, models=MODELS):
     f = lambda v, d=1: "–" if v is None else f"{v:.{d}f}"
     return [[n, f(r["bpb_ur"], 3), f(r["ppl_ur"], 2), f(r["bpb_en"], 3), f(r["ppl_en"], 2), f"{f(r['enur'])} / {f(r['enur_comet'], 3)}",
              f"{f(r['uren'])} / {f(r['uren_comet'], 3)}", f(r["enur_lang"]), f(r["rougeL"]), f(r["ur_in_ur"], 0), f(r["en_in_en"], 0)]
-            for t, n in MODELS if (r := m.get(t))]
+            for t, n in models if (r := m.get(t))]
 HEAD = ["", "BPB ur", "PPL ur", "BPB en", "PPL en", "FLORES en→ur", "FLORES ur→en", "en→ur in Urdu %", "XL-Sum R-L", "ur→ur %", "en→en %"]
 
 def judge_rows(j):
