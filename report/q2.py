@@ -10,7 +10,8 @@ MODELS = [("base", "Base"), ("cpt_ur50", "CPT only (50% Urdu)"), ("sft_base_s42"
           ("chatvec", "(c) CPT + chat vector"), ("instruct", "(d) Qwen Instruct"), ("cpt_ur70", "CPT only (70% Urdu)"), ("sft_cpt70_s42", "(b′) CPT 70% → SFT")]
 MAIN = "sft_cpt_s42__vs__sft_base_s42"
 # the improved final model (docs/decisions.md D17) is reported next to (b), outside the Q2 comparison
-FINAL = [("sft_cpt_s42", "(b) CPT 10M → SFT"), ("sft_cpt70_s42", "(b′) CPT 10M, 70% → SFT"), ("cpt_ur70_60M", "CPT 60M, 70%, no SFT"), ("sft_final_s42", "Final: CPT 60M → SFT v2")]
+FINAL = [("sft_cpt_s42", "(b) CPT 10M → SFT"), ("sft_cpt70_s42", "(b′) CPT 10M, 70% → SFT"), ("cpt_ur70_60M", "CPT 60M, 70%, no SFT"), ("sft_final_s42", "Final: CPT 60M → SFT v2"),
+         ("cpt_stage2", "CPT stage 2, no SFT"), ("sft_v3_s42", "CPT stage 2 → SFT v3")]      # D18, shown once the results exist
 
 def answers(tag):
     p = P("results", "eval", tag, "judge_answers.jsonl")

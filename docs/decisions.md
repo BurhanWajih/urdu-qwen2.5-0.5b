@@ -203,6 +203,8 @@ Two causes: only 60M tokens of CPT, and 9,844 machine-translated Alpaca answers 
 - Wikipedia lookup for the demo (`demo/wiki_search.py`): keyword search over 278,470 passages of Urdu Wikipedia. It is a feature of the demo and is not used in any comparison between models. The SFT data
   holds examples in exactly this form (question, retrieved passage, answer or "not in the text"). `src/eval/facts.py` measures it on 60 tuning and 60 test questions; the test questions are kept out of training.
 - Preference training (`src/train/dpo.py`): DPO in which the teacher's answer is preferred to the model's own sampled answer. It is used only if it helps on the development prompts.
+  Result (2026-12-20, 22:26): left out. On the 108 development prompts, judged by the teacher, the pilot without it beats the model of D17 (53 wins, 20 ties, 35 losses) and the pilot with it loses
+  (28 wins, 27 ties, 53 losses); it also loses to the pilot it started from.
 - Second judge: gpt-oss-20b on our own GPU (`judge.py --url`), because the free quota of gpt-oss-120b (100 requests a day) cannot cover the final model against Base, Instruct and the model of D17.
   Its agreement with gpt-oss-120b is measured on the 196 judgments that already exist, and both are reported.
 - Rule for switching, fixed now: the new model replaces the one of D17 only if its test scores and a side-by-side reading of the 64 answers are better. Choices during development are made
