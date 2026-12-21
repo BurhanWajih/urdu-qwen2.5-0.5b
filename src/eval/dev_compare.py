@@ -1,6 +1,7 @@
 """Choices during the development of the final model (docs/decisions.md D18), made on held-out teacher prompts, never on the 64 judge prompts.
 
   python src/eval/dev_compare.py prompts --data data/sft_v3p            # draw the development prompts once; build_sft_v3.py keeps them out of the training set
+  python src/eval/dev_compare.py prompts_en                            # 40 English ones from the SmolTalk *test* splits (D19); use with DEV_PROMPTS=data/dev_prompts_en.jsonl
   python src/eval/dev_compare.py gen --model <folder or id> --tag T     # answers of one model (greedy, as in the evaluation; --penalty for other decoding)
   python src/eval/dev_compare.py judge --pairs X:Y --port 8001          # pairwise judge in both orders: the teacher model on a local llama.cpp server
   python src/eval/dev_compare.py show --pairs X:Y --n 6 --source chat   # read the answers side by side
@@ -27,6 +28,26 @@ def prompts(a):
             rows.append({"id": f"{s[8:]}-{len(rows):03d}", "source": s[8:], "prompt": r["messages"][-2]["content"], "reference": r["messages"][-1]["content"]})
     with open(PROMPTS, "w", encoding="utf-8") as f: f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     print(len(rows), dict(Counter(r["source"] for r in rows)))
+
+
+def prompts_en(a):
+    """English development prompts (docs/decisions.md D19), so that choices are measured in English too. They come from the SmolTalk test splits;
+    the training data uses only the train splits. The summary task keeps its instruction (the system message) at the start of the prompt."""
+    from datasets import load_dataset
+    rng, rows = random.Random(2), []
+    for cfg, n in (("smol-magpie-ultra", 28), ("smol-summarize", 12)):
+        ok = []
+        for r in load_dataset("HuggingFaceTB/smoltalk", cfg, split="test"):
+            if sum(len(m["content"]) for m in r["messages"]) > 4000: continue         # the length limit of the training rows
+            sysm = " ".join(m["content"] for m in r["messages"] if m["role"] == "system")
+            m = [x for x in r["messages"] if x["role"] in ("user", "assistant")]
+            if len(m) >= 2 and m[0]["role"] == "user" and m[1]["role"] == "assistant" and 5 <= len(m[0]["content"].split()) < 330:
+                ok.append(((sysm + "\n\n" if sysm else "") + m[0]["content"], m[1]["content"]))
+        for p, ref in rng.sample(ok, n):
+            rows.append({"id": f"en-{cfg.split('-')[-1]}-{len(rows):03d}", "source": "en-" + cfg.split("-")[-1], "prompt": p, "reference": ref})
+    path = os.path.join(ROOT, "data", "dev_prompts_en.jsonl")
+    with open(path, "w", encoding="utf-8") as f: f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    print(len(rows), dict(Counter(r["source"] for r in rows)), "->", path)
 
 
 def gen(a):
@@ -75,7 +96,7 @@ def show(a):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["prompts", "gen", "judge", "show"]); ap.add_argument("--data", default="data/sft_v3p"); ap.add_argument("--model"); ap.add_argument("--tag")
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["prompts", "prompts_en", "gen", "judge", "show"]); ap.add_argument("--data", default="data/sft_v3p"); ap.add_argument("--model"); ap.add_argument("--tag")
     ap.add_argument("--penalty", type=float, default=1.0); ap.add_argument("--max-new", type=int, default=320); ap.add_argument("--pairs", nargs="*", default=[]); ap.add_argument("--port", type=int, default=8001)
     ap.add_argument("--par", type=int, default=3, help="requests at once; they share the server's cache"); ap.add_argument("--n", type=int, default=6); ap.add_argument("--skip", type=int, default=0); ap.add_argument("--chars", type=int, default=700); ap.add_argument("--source", default="")
     a = ap.parse_args(); globals()[a.what](a)

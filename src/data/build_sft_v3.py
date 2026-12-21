@@ -11,6 +11,10 @@ ending. Rows that overlap a test set are removed: the v1 rules, any 13-gram shar
 prompt that is close to one of the 64 judge prompts.
 
 Usage: python src/data/build_sft_v3.py --gen <dir with the teacher's jsonl files>
+
+SFT set v4 (docs/decisions.md D19) is built by the same script with: --core-copies 1 --human-trans 100000 --more-magpie 3000 --more-everyday 260
+--more-summarize 1500 --fix-summarize --more-xlsum 3000 --dev data/dev_prompts.jsonl data/dev_prompts_en.jsonl --out data/sft_v4
+(facts once instead of three times, all human translation pairs, more English chat and summaries, more XL-Sum, and the summary instruction put back).
 """
 import argparse, glob, json, os, random, re, sys
 from collections import Counter
@@ -108,6 +112,52 @@ def searched(core, rng, drop):
             single(RC[0].format(p=p, q=q), rng.choice(UNKNOWN), "ur", "teacher-search", "teacher-gemma4", "searched") for q, p in no]
 
 
+def more_smoltalk(rows, more, fix):
+    """SmolTalk rows after those of v1 (the same shuffled order and length limit as build_sft_data.smoltalk), and, with fix, the instruction of the
+    summary task put back at the start of the user message: it is SmolTalk's system message, which v1 dropped, so those rows held a bare text and its summary."""
+    from datasets import load_dataset
+    from build_sft_data import MAX_EN_CHARS
+    key = lambda ms: norm_key(" ".join(m["content"] for m in ms if m["role"] == "user"))      # all user turns: conversations often open with the same greeting
+    have, out, sys_of = {key(r["messages"]) for r in rows if r["source"].startswith("smoltalk/")}, [], {}
+    for cfg, skip, n in (("smol-magpie-ultra", 3000, more[0]), ("everyday-conversations", 2000, more[1]), ("smol-summarize", 1000, more[2])):
+        if not n and not (fix and cfg == "smol-summarize"): continue
+        short = got = 0
+        for r in load_dataset("HuggingFaceTB/smoltalk", cfg, split="train").shuffle(seed=SEED):
+            if sum(len(m["content"]) for m in r["messages"]) > MAX_EN_CHARS: continue
+            short += 1
+            sysm = " ".join(m["content"] for m in r["messages"] if m["role"] == "system").strip()
+            msgs = [dict(m) for m in r["messages"] if m["role"] in ("user", "assistant")]
+            if sysm and msgs: sys_of[norm_key(msgs[0]["content"])] = sysm
+            if short > skip and got < n and msgs and msgs[0]["role"] == "user" and msgs[-1]["role"] == "assistant" and key(msgs) not in have:
+                if fix and sysm: msgs[0]["content"] = sysm + "\n\n" + msgs[0]["content"]
+                out.append({"messages": msgs, "lang": "en", "source": f"smoltalk/{cfg}", "provenance": "english", "category": cfg}); got += 1
+            if short >= skip and got >= n: break
+        print(f"more SmolTalk {cfg}: {got} rows")
+    if fix:
+        n_fixed = 0
+        for r in rows:
+            k = norm_key(r["messages"][0]["content"])
+            if r["source"] == "smoltalk/smol-summarize" and k in sys_of:
+                r["messages"] = [dict(m) for m in r["messages"]]; r["messages"][0]["content"] = sys_of[k] + "\n\n" + r["messages"][0]["content"]; n_fixed += 1
+        print("summary rows of v1 with their instruction put back:", n_fixed, "of", sum(r["source"] == "smoltalk/smol-summarize" for r in rows))
+    return out
+
+
+def more_xlsum(rows, n):
+    """More XL-Sum train articles in the v1 form (build_sft_data.xlsum_train); articles whose summary is already in the data are skipped."""
+    import io, tarfile, urllib.request
+    from build_sft_data import XLSUM_URL
+    with tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen(XLSUM_URL).read()), mode="r:bz2") as tf:
+        member = next(m for m in tf.getmembers() if m.name.endswith("_train.jsonl"))
+        arts = [json.loads(l) for l in tf.extractfile(member).read().decode("utf-8").splitlines()]
+    have = {norm_key(r["messages"][-1]["content"]) for r in rows if r["source"] == "xlsum-train"}
+    arts = [r for r in arts if norm_key(r["summary"]) not in have]
+    random.Random(SEED + 5).shuffle(arts)
+    print(f"more XL-Sum: {min(n, len(arts))} of {len(arts)} train articles not in the data")
+    return [single(f"درج ذیل خبر کا ایک جملے میں خلاصہ لکھیں۔\n\n{' '.join(r['text'].split()[:500])}", r["summary"], "ur", "xlsum-train", "native-task-derived", "summarization")
+            for r in arts[:n]]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gen", required=True)
@@ -116,7 +166,12 @@ def main():
     ap.add_argument("--max-trans", type=int, default=14000)
     ap.add_argument("--human-trans", type=int, default=6000)
     ap.add_argument("--core-copies", type=int, default=3, help="the short general-knowledge facts appear this often in the training set")
-    ap.add_argument("--dev", default=os.path.join(ROOT, "data", "dev_prompts.jsonl"))
+    ap.add_argument("--dev", nargs="+", default=[os.path.join(ROOT, "data", "dev_prompts.jsonl")], help="development prompt files; neither prompts nor answers are trained on")
+    ap.add_argument("--more-magpie", type=int, default=0, help="SmolTalk rows after those of v1 (D19)")
+    ap.add_argument("--more-everyday", type=int, default=0)
+    ap.add_argument("--more-summarize", type=int, default=0)
+    ap.add_argument("--fix-summarize", action="store_true", help="put the summary instruction (SmolTalk's system message) back into the user message")
+    ap.add_argument("--more-xlsum", type=int, default=0, help="more XL-Sum train articles with their summaries (D19)")
     args = ap.parse_args()
     rng = random.Random(SEED)
     gen = {}
@@ -174,6 +229,9 @@ def main():
         for l in open(f"{ROOT}/data/sft_v2/sft_{s}.jsonl", encoding="utf-8"):
             r = json.loads(l)
             if r["source"] in keep and (keep[r["source"]] is None or n[r["source"]] < keep[r["source"]]): n[r["source"]] += 1; rows.append(r)
+    more = (args.more_magpie, args.more_everyday, args.more_summarize)
+    if any(more) or args.fix_summarize: rows += more_smoltalk(rows, more, args.fix_summarize)
+    if args.more_xlsum: rows += more_xlsum(rows, args.more_xlsum)
 
     # test-set overlap
     from decontaminate import eval_sets, grams as g13
@@ -185,7 +243,8 @@ def main():
     from facts import TEST
     jw = [words(p) for p in judge]; fw = [words(q) for q, _ in TEST]     # the demo's factual test questions are held out as well
     whole = lambda t: re.sub(r"\W+", "", t.lower())     # development prompts (src/eval/dev_compare.py): neither they nor their answers may be trained on
-    dev = [whole(r[k]) for r in map(json.loads, open(args.dev, encoding="utf-8")) for k in ("prompt", "reference")] if os.path.exists(args.dev) else []
+    dev = [whole(r[k]) for d in args.dev if os.path.exists(d) for r in map(json.loads, open(d, encoding="utf-8")) for k in ("prompt", "reference")]
+    print("development prompts kept out:", len(dev) // 2, "| missing files:", [d for d in args.dev if not os.path.exists(d)])
     rng.shuffle(rows)
     seen, kept = set(), []
     for r in rows:
@@ -205,7 +264,7 @@ def main():
     train += [r for r in train if r["source"] == "teacher-core"] * (args.core_copies - 1)
     for s, rs in (("train", train), ("val", val)):
         with open(f"{args.out}/sft_{s}.jsonl", "w", encoding="utf-8") as f: f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rs)
-    stats = {"rows": {"train": len(train), "val": len(val), "different": unique, "copies_of_core_facts": args.core_copies}, "by_source": dict(Counter(r["source"] for r in kept).most_common()), "by_lang": dict(Counter(r["lang"] for r in kept)),
+    stats = {"rows": {"train": len(train), "val": len(val), "different": unique, "copies_of_core_facts": args.core_copies}, "args": vars(args), "by_source": dict(Counter(r["source"] for r in kept).most_common()), "by_lang": dict(Counter(r["lang"] for r in kept)),
              "by_provenance": dict(Counter(r["provenance"] for r in kept)), "dropped": dict(drop.most_common())}
     json.dump(stats, open(f"{args.out}/sft_stats.json", "w"), indent=2); print(json.dumps(stats, indent=2, ensure_ascii=False))
 

@@ -170,6 +170,17 @@ class SFTData:
             random.Random(args.seed + e).shuffle(p)
             order += p[:per * self.bs]
         self.order = order
+        # replay (docs/decisions.md D19): windows of plain pretraining text in every step, with the ordinary next-token loss on all their tokens,
+        # so fine-tuning moves the model less away from what it knows; the validation text of that mix shows how much it still moves
+        self.replay, self.replay_share = None, 0.0
+        if args.replay:
+            x = np.memmap(os.path.join(args.replay, "train.bin"), dtype=np.uint32, mode="r")
+            self.replay, self.rk, self.rl = x, args.replay_blocks, args.replay_len
+            self.rorder = np.random.default_rng(args.seed + 7).permutation(len(x) // self.rl)
+            self.val = {n: np.memmap(os.path.join(args.replay, f"val_{n}.bin"), dtype=np.uint32, mode="r").reshape(-1, SEQ)[:args.val_blocks] for n in ("urdu", "english")}
+            sample = self.rows[:2000]
+            chat = sum(sum(t != -100 for t in r[1][1:]) for r in sample) / max(1, len(sample)) * self.bs     # supervised chat tokens in an average step
+            self.replay_share = round(self.rk * (self.rl - 1) / (self.rk * (self.rl - 1) + chat), 3)
 
     def pad(self, rows):
         n = min(SEQ, -(-max(len(r[0]) for r in rows) // 64) * 64)
@@ -190,10 +201,22 @@ class SFTData:
 
     def step(self, i):
         rows = sorted((self.rows[j] for j in self.order[i * self.bs:(i + 1) * self.bs]), key=lambda r: len(r[0]))
-        return self.split(rows[self.rank::self.world]), sum(sum(x != -100 for x in r[1][1:]) for r in rows)
+        micro, denom = self.split(rows[self.rank::self.world]), sum(sum(x != -100 for x in r[1][1:]) for r in rows)
+        if self.replay is not None:                     # the same windows on every GPU count, each GPU computes its share of them
+            w = [int(self.rorder[(i * self.rk + j) % len(self.rorder)]) for j in range(self.rk)][self.rank::self.world]
+            if w:
+                t = torch.from_numpy(np.stack([self.replay[k * self.rl:(k + 1) * self.rl] for k in w]).astype(np.int64))
+                micro.append((t, t))
+            denom += self.rk * (self.rl - 1)
+        return micro, denom
 
     def evals(self):
         yield "sft", self.split(self.valrows[self.rank::self.world])
+        if self.replay is not None:
+            mb = max(1, self.mt // SEQ)
+            for n, v in self.val.items():
+                v = v[self.rank::self.world]
+                yield n, [(lambda t: (t, t))(torch.from_numpy(v[j:j + mb].astype(np.int64))) for j in range(0, len(v), mb)]
 
 
 # ------------------------------------------------------------------------------------------------------------------------
@@ -237,6 +260,11 @@ def main():
     ap.add_argument("--eval-every", type=float, default=45, help="minutes")
     ap.add_argument("--save-every", type=float, default=30, help="minutes")
     ap.add_argument("--val-blocks", type=int, default=64)
+    ap.add_argument("--replay", default="", help="SFT: folder of a pretraining mix (train.bin, val_urdu.bin, val_english.bin); plain text from it goes into "
+                    "every step, and the loss on its validation text is reported with the chat validation loss")
+    ap.add_argument("--replay-blocks", type=int, default=2, help="SFT with --replay: windows of plain text per optimiser step, all GPUs together")
+    ap.add_argument("--replay-len", type=int, default=1024, help="SFT with --replay: tokens per window")
+    ap.add_argument("--keep-at", default="", help="also keep the model at these shares of training, e.g. 0.5,0.75 -> <out>/ckpt_050, <out>/ckpt_075")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--optim", choices=["bnb", "torch"], default="bnb")
     ap.add_argument("--init-scale", type=float, default=2.0 ** 15, help="first fp16 loss scale; it halves after an overflow and doubles after 500 clean steps")
@@ -324,7 +352,9 @@ def main():
             r["val_" + name] = round(s / n, 4)
         say(r)
 
-    say({"args": vars(args), "steps_available": data.steps, "world": world, "rows_dropped": getattr(data, "dropped", 0), "gpu": torch.cuda.get_device_name(0) if cuda else "cpu"})
+    say({"args": vars(args), "steps_available": data.steps, "world": world, "rows_dropped": getattr(data, "dropped", 0), "replay_share": getattr(data, "replay_share", 0),
+         "gpu": torch.cuda.get_device_name(0) if cuda else "cpu"})
+    keep = sorted(float(x) for x in args.keep_at.split(",") if x.strip())
     evaluate(0)
     t0 = last_eval = last_save = last_log = time.time()
     seen, run, run_n, i = 0, 0.0, 0, 0
@@ -360,6 +390,14 @@ def main():
             say({"step": i, "loss": round(run / run_n, 4), "lr": round(lr, 8), "gnorm": round(float(gn), 2), "scale": scaler.get_scale(), "tok_s": round(seen * world / (now - last_log)), "min": round((now - t0) / 60, 1),
                  "progress": round(p, 3), "mem_gb": round(torch.cuda.max_memory_allocated() / 2 ** 30, 1) if cuda else 0})
             run, run_n, seen, last_log = 0.0, 0, 0, now
+        if keep and i < steps:                          # every GPU must agree on the moment, so the share of training is averaged over them
+            done = i / steps if not args.hours else reduce(max(i / steps, (now - t0) / 3600 / args.hours))[0] / world
+            if done >= keep[0]:
+                f = keep.pop(0)
+                evaluate(i)
+                if rank == 0:
+                    save(hf, args.init, os.path.join(args.out, f"ckpt_{round(f * 100):03d}"), args.task == "sft")
+                say({"kept": i, "share": f})
         due = reduce(float(now - last_eval > args.eval_every * 60), float(now - last_save > args.save_every * 60))
         if due[0] > 0:
             evaluate(i)

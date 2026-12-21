@@ -218,3 +218,26 @@ The side-by-side reading of the 64 answers (`scripts/compare_answers.py`) favour
 Facts (`src/eval/facts.py`, 60 held-out questions): 24 right from memory against 8, 37 against 25 with Wikipedia lookup. But 24 of the 60 resemble a teacher-written training row (all content words in its question and the answer in its reply; `results/facts/test_overlap_sft_v3.json`); on the other 36 the score is 8 against 3 from memory and 17 against 16 with lookup, so most of the gain from memory comes from those near-copies.
 Agreement of the two judges on the 98 earlier prompts that both rated (196 verdicts): the same verdict in 136 (69%), opposite outcomes on 5 prompts. gpt-oss-20b also finds (b) and (a) even: 14 wins, 36 ties, 14 losses (120b: 19, 27, 18).
 These results were computed on Kaggle and copied into `results/` by hand (files marked `"note": "transcribed ..."`); the per-item rows stay in the output of the Kaggle notebook.
+
+## D19 - Third improvement of the final model: the rest of the corpus, and a lighter SFT with replay
+Decided 2026-12-21, before any part of this round was run (the deadline moved to 2026-12-24). The model of D18 is weak in English: 0.984 bits/byte, against 0.890 for its CPT
+checkpoint and 0.831 for Base, and only even with Instruct on English judge prompts. Its SFT costs about 0.09 bits/byte in both languages (D17: 0.04): twice the steps of D17 at
+1.5 times the learning rate, with the short facts three times. Like D17 and D18, this answers neither Q1 nor Q2.
+
+- CPT, stage 3 (`src/data/prepare_cpt_stage3.py`): continues from the stage-2 checkpoint on all 94.6M Urdu tokens of our corpus that stages 1 and 2 did not take (CC-100 44.8M,
+  Wikipedia 39.5M, news 10.3M; counted by replaying their document order), with 30% FineWeb-Edu English, the most replay the brief suggests. 24M tokens of the unseen Wikipedia and
+  news form a closing part that is trained last, while the learning rate is lowest. About 135M tokens in all; learning rate 4e-5 as in stage 2, warmup, then cosine decay. No text is seen twice.
+- SFT data v4 (`src/data/build_sft_v3.py` with the flags in its docstring): the short facts once instead of three times; all human translation pairs instead of 6,000; 3,000 more SmolTalk
+  magpie-ultra rows, the 231 everyday conversations not used yet and 1,500 more summaries; 3,000 more XL-Sum train articles. Fixed: the 1,000 SmolTalk summary rows had lost their
+  instruction (SmolTalk keeps it in a system message, which our builder dropped), so they held a bare text and its summary; the instruction now opens the user message.
+- SFT with replay (`src/train/fast_train.py --replay`): every step also trains on 3 windows of 1,024 tokens from the stage-3 pretraining mix (15-20% of the trained tokens; the run logs the share), with the usual
+  loss on all their tokens. The loss on the Urdu and English validation text of the CPT stages is recorded during SFT: the forgetting curve of the report.
+- Arms, all from the stage-3 checkpoint, seed 42, other settings as in D18: (A) learning rate 2e-5, 1 epoch, with replay; (B) 2e-5, 2 epochs, with replay, also kept after its first
+  epoch; (C) as A without replay, only if there is GPU time, to measure what replay does.
+- Choice among the arms, on development prompts only: answers (greedy) to the 108 Urdu development prompts of D18 and 40 new English ones (`src/eval/dev_compare.py prompts_en`, from the
+  SmolTalk test splits; the SFT data uses only the train splits), judged by the teacher in both orders against the model of D18. Chosen: the highest mean of the Urdu and English scores,
+  among arms whose Urdu score is at least 0.45 (about one standard error below even on 108 prompts). If no arm qualifies, the model of D18 stays.
+- Rule for switching, fixed now: the chosen model replaces the one of D18 only if (1) English is better than 0.984 bits/byte, (2) unseen Urdu news is not worse than 0.691 bits/byte,
+  (3) FLORES chrF++ in both directions and XL-Sum ROUGE-L are each at most 0.5 below those of D18 (29.0, 35.9, 24.8), (4) gpt-oss-20b, in both orders on the 64 judge prompts, gives it
+  at least 50% against the model of D18, and (5) a side-by-side reading of the 64 answers shows no new kind of failure. Otherwise the model of D18 stays, and this round is reported as it is.
+- Judges as in D18: gpt-oss-20b against Base, Instruct and the model of D18; gpt-oss-120b (100 requests a day) against Instruct, over two days.
