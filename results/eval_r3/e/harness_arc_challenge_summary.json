@@ -1,0 +1,12 @@
+{
+  "model": "/vol/runs/sft_e/final",
+  "limit": null,
+  "arc_challenge": {
+    "shots": 25,
+    "sample_len": 1172,
+    "acc,none": 0.3302047781569966,
+    "acc_stderr,none": 0.013743085603760424,
+    "acc_norm,none": 0.3609215017064846,
+    "acc_norm_stderr,none": 0.014034761386175452
+  }
+}

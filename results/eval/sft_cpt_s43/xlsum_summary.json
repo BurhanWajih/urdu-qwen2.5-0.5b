@@ -1,0 +1,10 @@
+{
+  "model": "/vol/runs/q2/sft_cpt_s43/final",
+  "mode": "chat",
+  "n": 300,
+  "rouge1": 25.79,
+  "rouge2": 6.94,
+  "rougeL": 19.36,
+  "chrf": 25.41,
+  "hit_max_tokens": 107
+}

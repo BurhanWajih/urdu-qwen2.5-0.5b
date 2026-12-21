@@ -1,0 +1,12 @@
+{
+  "model": "/vol/kaggle_v2/sft3/final",
+  "limit": null,
+  "arc_challenge": {
+    "shots": 25,
+    "sample_len": 1172,
+    "acc,none": 0.33361774744027306,
+    "acc_stderr,none": 0.013778687054176534,
+    "acc_norm,none": 0.3643344709897611,
+    "acc_norm_stderr,none": 0.014063260279882417
+  }
+}

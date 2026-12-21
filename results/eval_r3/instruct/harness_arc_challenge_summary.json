@@ -1,0 +1,12 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "limit": null,
+  "arc_challenge": {
+    "shots": 25,
+    "sample_len": 1172,
+    "acc,none": 0.33532423208191126,
+    "acc_stderr,none": 0.013796182947785559,
+    "acc_norm,none": 0.35921501706484643,
+    "acc_norm_stderr,none": 0.014020224155839159
+  }
+}

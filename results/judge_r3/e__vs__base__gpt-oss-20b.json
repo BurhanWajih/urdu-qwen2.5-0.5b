@@ -1,0 +1,664 @@
+{
+ "x": "e",
+ "y": "base",
+ "judged_prompts": 64,
+ "total_prompts": 64,
+ "all": {
+  "n": 64,
+  "win": 46,
+  "tie": 14,
+  "loss": 4,
+  "score": 0.828,
+  "score_95ci": [
+   0.75,
+   0.898
+  ]
+ },
+ "lang=ur": {
+  "n": 32,
+  "win": 26,
+  "tie": 6,
+  "loss": 0,
+  "score": 0.906,
+  "score_95ci": [
+   0.828,
+   0.969
+  ]
+ },
+ "lang=en": {
+  "n": 32,
+  "win": 20,
+  "tie": 8,
+  "loss": 4,
+  "score": 0.75,
+  "score_95ci": [
+   0.625,
+   0.859
+  ]
+ },
+ "cat=open_chat": {
+  "n": 16,
+  "win": 13,
+  "tie": 1,
+  "loss": 2,
+  "score": 0.844,
+  "score_95ci": [
+   0.656,
+   1.0
+  ]
+ },
+ "cat=qa": {
+  "n": 16,
+  "win": 12,
+  "tie": 3,
+  "loss": 1,
+  "score": 0.844,
+  "score_95ci": [
+   0.688,
+   0.969
+  ]
+ },
+ "cat=summarization": {
+  "n": 16,
+  "win": 9,
+  "tie": 6,
+  "loss": 1,
+  "score": 0.75,
+  "score_95ci": [
+   0.594,
+   0.875
+  ]
+ },
+ "cat=translation": {
+  "n": 16,
+  "win": 12,
+  "tie": 4,
+  "loss": 0,
+  "score": 0.875,
+  "score_95ci": [
+   0.75,
+   0.969
+  ]
+ },
+ "position_inconsistency": 0.25,
+ "invalid_verdicts": 0,
+ "judge": "openai/gpt-oss-20b",
+ "rows": [
+  {
+   "id": "en-chat-01",
+   "lang": "en",
+   "category": "open_chat",
+   "outcome": "loss",
+   "orders_agree": true,
+   "v_x_first": "B",
+   "v_x_second": "A"
+  },
+  {
+   "id": "en-chat-02",
+   "lang": "en",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-chat-03",
+   "lang": "en",
+   "category": "open_chat",
+   "outcome": "loss",
+   "orders_agree": true,
+   "v_x_first": "B",
+   "v_x_second": "A"
+  },
+  {
+   "id": "en-chat-04",
+   "lang": "en",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-chat-05",
+   "lang": "en",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-chat-06",
+   "lang": "en",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-chat-07",
+   "lang": "en",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-chat-08",
+   "lang": "en",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-qa-01",
+   "lang": "en",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "A",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "en-qa-02",
+   "lang": "en",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-qa-03",
+   "lang": "en",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-qa-04",
+   "lang": "en",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-qa-05",
+   "lang": "en",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "tie",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-qa-06",
+   "lang": "en",
+   "category": "qa",
+   "outcome": "tie",
+   "orders_agree": true,
+   "v_x_first": "tie",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "en-qa-07",
+   "lang": "en",
+   "category": "qa",
+   "outcome": "loss",
+   "orders_agree": false,
+   "v_x_first": "tie",
+   "v_x_second": "A"
+  },
+  {
+   "id": "en-qa-08",
+   "lang": "en",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-sum-01",
+   "lang": "en",
+   "category": "summarization",
+   "outcome": "loss",
+   "orders_agree": true,
+   "v_x_first": "B",
+   "v_x_second": "A"
+  },
+  {
+   "id": "en-sum-02",
+   "lang": "en",
+   "category": "summarization",
+   "outcome": "tie",
+   "orders_agree": false,
+   "v_x_first": "B",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-sum-03",
+   "lang": "en",
+   "category": "summarization",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-sum-04",
+   "lang": "en",
+   "category": "summarization",
+   "outcome": "tie",
+   "orders_agree": false,
+   "v_x_first": "B",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-sum-05",
+   "lang": "en",
+   "category": "summarization",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "A",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "en-sum-06",
+   "lang": "en",
+   "category": "summarization",
+   "outcome": "tie",
+   "orders_agree": false,
+   "v_x_first": "B",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-sum-07",
+   "lang": "en",
+   "category": "summarization",
+   "outcome": "tie",
+   "orders_agree": false,
+   "v_x_first": "B",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-sum-08",
+   "lang": "en",
+   "category": "summarization",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-trans-01",
+   "lang": "en",
+   "category": "translation",
+   "outcome": "tie",
+   "orders_agree": true,
+   "v_x_first": "tie",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "en-trans-02",
+   "lang": "en",
+   "category": "translation",
+   "outcome": "tie",
+   "orders_agree": true,
+   "v_x_first": "tie",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "en-trans-03",
+   "lang": "en",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-trans-04",
+   "lang": "en",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "A",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "en-trans-05",
+   "lang": "en",
+   "category": "translation",
+   "outcome": "tie",
+   "orders_agree": true,
+   "v_x_first": "tie",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "en-trans-06",
+   "lang": "en",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-trans-07",
+   "lang": "en",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-trans-08",
+   "lang": "en",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "A",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "ur-chat-01",
+   "lang": "ur",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-chat-02",
+   "lang": "ur",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-chat-03",
+   "lang": "ur",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-chat-04",
+   "lang": "ur",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-chat-05",
+   "lang": "ur",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "tie",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-chat-06",
+   "lang": "ur",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "A",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "ur-chat-07",
+   "lang": "ur",
+   "category": "open_chat",
+   "outcome": "tie",
+   "orders_agree": true,
+   "v_x_first": "tie",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "ur-chat-08",
+   "lang": "ur",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-qa-01",
+   "lang": "ur",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-qa-02",
+   "lang": "ur",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-qa-03",
+   "lang": "ur",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "A",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "ur-qa-04",
+   "lang": "ur",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-qa-05",
+   "lang": "ur",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "A",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "ur-qa-06",
+   "lang": "ur",
+   "category": "qa",
+   "outcome": "tie",
+   "orders_agree": true,
+   "v_x_first": "tie",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "ur-qa-07",
+   "lang": "ur",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-qa-08",
+   "lang": "ur",
+   "category": "qa",
+   "outcome": "tie",
+   "orders_agree": true,
+   "v_x_first": "tie",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "ur-sum-01",
+   "lang": "ur",
+   "category": "summarization",
+   "outcome": "win",
+   "orders_agree": false,
+   "v_x_first": "A",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "ur-sum-02",
+   "lang": "ur",
+   "category": "summarization",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-sum-03",
+   "lang": "ur",
+   "category": "summarization",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-sum-04",
+   "lang": "ur",
+   "category": "summarization",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-sum-05",
+   "lang": "ur",
+   "category": "summarization",
+   "outcome": "tie",
+   "orders_agree": true,
+   "v_x_first": "tie",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "ur-sum-06",
+   "lang": "ur",
+   "category": "summarization",
+   "outcome": "tie",
+   "orders_agree": true,
+   "v_x_first": "tie",
+   "v_x_second": "tie"
+  },
+  {
+   "id": "ur-sum-07",
+   "lang": "ur",
+   "category": "summarization",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-sum-08",
+   "lang": "ur",
+   "category": "summarization",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-trans-01",
+   "lang": "ur",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-trans-02",
+   "lang": "ur",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-trans-03",
+   "lang": "ur",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-trans-04",
+   "lang": "ur",
+   "category": "translation",
+   "outcome": "tie",
+   "orders_agree": false,
+   "v_x_first": "B",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-trans-05",
+   "lang": "ur",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-trans-06",
+   "lang": "ur",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-trans-07",
+   "lang": "ur",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-trans-08",
+   "lang": "ur",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  }
+ ]
+}

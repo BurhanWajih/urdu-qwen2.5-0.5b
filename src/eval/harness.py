@@ -27,6 +27,7 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--suite", choices=["urdu", "english", "all"], default="all")
+    ap.add_argument("--tasks", default="", help="only these tasks of the suite, e.g. arc_challenge,mmlu; the summary is then harness_<tasks>_summary.json")
     ap.add_argument("--limit", type=int, default=None, help="examples per task (quick runs only)")
     ap.add_argument("--batch-size", default="auto")
     args = ap.parse_args()
@@ -35,6 +36,8 @@ def main():
     dtype = "bfloat16" if torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8 else "float16"
     device = "cuda" if torch.cuda.is_available() else "cpu"
     tasks = SUITES["urdu"] + SUITES["english"] if args.suite == "all" else SUITES[args.suite]
+    if args.tasks:
+        tasks = [t for t in tasks if t[0] in args.tasks.split(",")]
     os.makedirs(args.out, exist_ok=True)
     summary = {"model": args.model, "limit": args.limit}
     for task, shots in tasks:
@@ -56,7 +59,7 @@ def main():
         if n == 0:
             raise RuntimeError(f"{task}: lm-eval returned no per-sample results")
         print(task, summary[task], f"({n} samples logged)", flush=True)
-    with open(os.path.join(args.out, f"harness_{args.suite}_summary.json"), "w") as f:
+    with open(os.path.join(args.out, f"harness_{args.tasks.replace(',', '+') or args.suite}_summary.json"), "w") as f:
         json.dump(summary, f, indent=2)
 
 

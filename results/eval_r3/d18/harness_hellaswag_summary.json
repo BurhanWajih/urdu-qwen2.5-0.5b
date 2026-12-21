@@ -1,0 +1,12 @@
+{
+  "model": "/vol/kaggle_v2/sft3/final",
+  "limit": null,
+  "hellaswag": {
+    "shots": 10,
+    "sample_len": 10042,
+    "acc,none": 0.3951404102768373,
+    "acc_stderr,none": 0.004878816961012045,
+    "acc_norm,none": 0.48595897231627166,
+    "acc_norm_stderr,none": 0.004987813548019077
+  }
+}

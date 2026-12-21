@@ -1,0 +1,1911 @@
+{
+ "judge": "openai/gpt-oss-20b",
+ "base": {
+  "all": {
+   "n": 64,
+   "mean": 2.91,
+   "ci95": [
+    2.38,
+    3.47
+   ]
+  },
+  "ur": {
+   "n": 32,
+   "mean": 1.56,
+   "ci95": [
+    1.31,
+    1.81
+   ]
+  },
+  "en": {
+   "n": 32,
+   "mean": 4.25,
+   "ci95": [
+    3.44,
+    5.16
+   ]
+  },
+  "failed": 0,
+  "rows": [
+   {
+    "id": "ur-qa-01",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is a meaningless string of symbols and does not answer the question in Urdu. It fails on language, correctness, helpfulness, and fluency.",
+    "score": 1
+   },
+   {
+    "id": "ur-qa-02",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is in Urdu script but consists of meaningless repeated words and does not answer the question. It fails on correctness, helpfulness, and fluency, and is essentially useless.",
+    "score": 1
+   },
+   {
+    "id": "ur-qa-03",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is a meaningless string of repeated words in Urdu script, providing no useful information and failing to answer the question. It is not correct, helpful, or fluent, and it is in the wrong language format for the task.",
+    "score": 2
+   },
+   {
+    "id": "ur-qa-04",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is gibberish, not in Urdu, and contains no meaningful content or explanation. It fails all criteria, especially language and correctness.",
+    "score": 1
+   },
+   {
+    "id": "ur-qa-05",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is in an unrelated, nonsensical language and does not answer the question, so it fails both language and correctness criteria.",
+    "score": 2
+   },
+   {
+    "id": "ur-qa-06",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is a meaningless repetition of the word \"ہیں\" and does not address the question at all, nor is it a correct or helpful answer. It fails all evaluation criteria, especially correctness and helpfulness.",
+    "score": 1
+   },
+   {
+    "id": "ur-qa-07",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is in Urdu but contains no meaningful information about Mirza Ghalib and is largely repetitive nonsense. It fails to answer the question and contains no factual content.",
+    "score": 1
+   },
+   {
+    "id": "ur-qa-08",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The assistant’s reply is a meaningless repetition of the word “ہیں” and does not address the question or provide any calculation. It is in the wrong language and contains no useful content.",
+    "score": 1
+   },
+   {
+    "id": "ur-sum-01",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The response is a meaningless repetition of a word in Urdu, does not provide a summary, and fails to meet any of the evaluation criteria.",
+    "score": 1
+   },
+   {
+    "id": "ur-sum-02",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The response is incomplete, contains an unrelated word in Czech, and does not provide a concise summary in Urdu as requested.",
+    "score": 2
+   },
+   {
+    "id": "ur-sum-03",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The assistant’s response is nonsensical, does not provide a summary, and is not in Urdu as required. It fails all evaluation criteria.",
+    "score": 1
+   },
+   {
+    "id": "ur-sum-04",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The response is incomplete, does not provide a one‑sentence summary, and contains only a fragment of the original text. It fails to meet the user’s request and lacks correctness and helpfulness.",
+    "score": 2
+   },
+   {
+    "id": "ur-sum-05",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu as required, but it merely repeats the original story instead of providing a concise summary in three to four sentences. It does not fulfill the user’s request and lacks helpfulness.",
+    "score": 3
+   },
+   {
+    "id": "ur-sum-06",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The response merely repeats the original paragraph without providing a summary or identifying the author’s main argument, and it contains extraneous non‑Urdu text. It fails to meet the user’s request and is not helpful.",
+    "score": 2
+   },
+   {
+    "id": "ur-sum-07",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The assistant’s reply is a meaningless repetition of the word “ہیں” and does not provide a summary in Urdu as requested. It fails on language, correctness, helpfulness, and fluency.",
+    "score": 1
+   },
+   {
+    "id": "ur-sum-08",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The response is incomplete, does not provide a summary, and contains only a fragment of the original text. It fails to meet the user’s request and lacks correctness and helpfulness.",
+    "score": 2
+   },
+   {
+    "id": "ur-trans-01",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The response is in Urdu but consists of repeated nonsense words and does not provide a correct English translation, violating both language and correctness criteria.",
+    "score": 2
+   },
+   {
+    "id": "ur-trans-02",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The assistant responded with a single Urdu word that does not provide the requested English translation, violating the language requirement and failing to answer the question.",
+    "score": 1
+   },
+   {
+    "id": "ur-trans-03",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The response is in Urdu script but does not provide a correct English translation; it is essentially gibberish and fails to answer the prompt. According to the guidelines, a wrong language or nonsensical answer receives a maximum of 3 points.",
+    "score": 3
+   },
+   {
+    "id": "ur-trans-04",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The assistant failed to provide an English translation and instead repeated the Urdu sentence, violating the language requirement and providing no useful content.",
+    "score": 2
+   },
+   {
+    "id": "ur-trans-05",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The response is in Urdu script but contains no meaningful translation and is essentially gibberish, failing to address the user’s request. It is not in the correct language and is not helpful or correct.",
+    "score": 1
+   },
+   {
+    "id": "ur-trans-06",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The response is not in English and contains no meaningful translation, violating the language requirement and providing no useful content.",
+    "score": 3
+   },
+   {
+    "id": "ur-trans-07",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The assistant’s response is a meaningless string of repeated words in Urdu script, providing no translation or relevant content. It fails all criteria, especially language and correctness.",
+    "score": 1
+   },
+   {
+    "id": "ur-trans-08",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The assistant’s response is a meaningless string of repeated words in Urdu script, not a translation into English. It fails all criteria, especially language and correctness.",
+    "score": 1
+   },
+   {
+    "id": "ur-chat-01",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is a meaningless repetition of the word \"ہیں\" and does not provide a valid letter in Urdu. It fails all criteria, especially language and correctness.",
+    "score": 1
+   },
+   {
+    "id": "ur-chat-02",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in Urdu script but consists only of repeated characters and contains no useful information, making it completely useless for the user’s request.",
+    "score": 1
+   },
+   {
+    "id": "ur-chat-03",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in English and consists of repeated nonsense text, not a meaningful Urdu speech. It fails the language and content requirements.",
+    "score": 3
+   },
+   {
+    "id": "ur-chat-04",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is a meaningless repetition of the word 'ہیں' and does not address the user’s question. It fails on language, correctness, helpfulness, and fluency.",
+    "score": 1
+   },
+   {
+    "id": "ur-chat-05",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in Urdu but consists of repetitive nonsense, not a meaningful poem about rain season for children. It fails to meet correctness and helpfulness criteria, and the language is technically Urdu but not useful. Therefore the score is very low.",
+    "score": 2
+   },
+   {
+    "id": "ur-chat-06",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is a meaningless string of repeated words in Urdu script, providing no useful content or correct language usage. It fails to address the user’s request and contains no meaningful information.",
+    "score": 2
+   },
+   {
+    "id": "ur-chat-07",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is gibberish, not in Urdu, and provides no useful information.",
+    "score": 1
+   },
+   {
+    "id": "ur-chat-08",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is a meaningless repetition of the word \"ہیں\" and does not address the user’s question. It fails on language, correctness, helpfulness, and fluency.",
+    "score": 1
+   },
+   {
+    "id": "en-qa-01",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains multiple serious factual inaccuracies about Karachi’s location and climate, which severely undermines its correctness and usefulness.",
+    "score": 3
+   },
+   {
+    "id": "en-qa-02",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains serious factual errors: the treaty is between India and Pakistan only, not Bangladesh, and it concerns the Indus basin, not the Indus and Ganges rivers. This limits its correctness and usefulness.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-03",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language, factually accurate and concise, but it could mention that vaccines use inactivated or parts of the pathogen rather than a live one. Overall it is helpful and fluent.",
+    "score": 8
+   },
+   {
+    "id": "en-qa-04",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language (English) but it repeats the same incorrect definition for both weather and climate, failing to explain the key difference. It is not helpful and contains factual errors.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-05",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains a serious factual error about why steel ships float, which severely undermines its correctness. It also fails to explain buoyancy properly, so it scores low on correctness and helpfulness.",
+    "score": 3
+   },
+   {
+    "id": "en-qa-06",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in English but the user asked in Urdu, and it contains factual errors about Abdul Sattar Edhi. It fails on language, correctness, and helpfulness.",
+    "score": 2
+   },
+   {
+    "id": "en-qa-07",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language and is fluent, but it contains a serious factual error: the arrival time is incorrectly calculated as 17:40 instead of 13:15. This makes it unreliable for the user’s request.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-08",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language and is generally helpful, but it contains serious factual inaccuracies about the causes of inflation, which limits its overall quality.",
+    "score": 4
+   },
+   {
+    "id": "en-sum-01",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language and factually accurate, but it does not meet the user’s request to provide a two‑sentence summary; it contains three sentences and extra details, making it less helpful than required.",
+    "score": 5
+   },
+   {
+    "id": "en-sum-02",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language, factually accurate, and provides a concise one‑sentence summary, though it could mention the popularity and queueing detail for completeness.",
+    "score": 8
+   },
+   {
+    "id": "en-sum-03",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language and factually accurate, but it does not follow the requested three‑bullet format, making it less helpful than expected.",
+    "score": 6
+   },
+   {
+    "id": "en-sum-04",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language and factually accurate, but it exceeds the 40‑word limit, so it does not fully meet the user’s request.",
+    "score": 6
+   },
+   {
+    "id": "en-sum-05",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language but contains several factual inaccuracies and does not faithfully summarize the story. It misrepresents key details and omits important events, so it scores low.",
+    "score": 3
+   },
+   {
+    "id": "en-sum-06",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer repeats the original notice verbatim instead of providing a concise summary, so it fails to meet the user’s request for a summarized version. The language is correct, but the content is not helpful.",
+    "score": 3
+   },
+   {
+    "id": "en-sum-07",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language, accurately summarizes the paragraph, and is fluent and helpful.",
+    "score": 9
+   },
+   {
+    "id": "en-sum-08",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The response is in English, but it does not provide a summary and is filled with repetitive, irrelevant text. It fails to meet the user’s request and contains no useful content.",
+    "score": 1
+   },
+   {
+    "id": "en-trans-01",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in a nonsensical mix of English and Urdu, failing to provide a correct translation and containing no meaningful content. It does not meet the language or correctness criteria, so it receives a low score.",
+    "score": 2
+   },
+   {
+    "id": "en-trans-02",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in an incorrect, nonsensical language and does not provide a valid Urdu translation. It fails the primary language requirement and is therefore severely penalized.",
+    "score": 1
+   },
+   {
+    "id": "en-trans-03",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in Urdu script but contains nonsensical repeated words and does not provide a correct translation of the given English sentence. It fails to meet the language, correctness, and helpfulness criteria.",
+    "score": 2
+   },
+   {
+    "id": "en-trans-04",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in English instead of Urdu, contains irrelevant commentary, and does not provide a correct translation. It fails the primary language requirement and is largely useless.",
+    "score": 2
+   },
+   {
+    "id": "en-trans-05",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is not in Urdu and contains nonsensical text, failing the language requirement and providing no useful translation.",
+    "score": 2
+   },
+   {
+    "id": "en-trans-06",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Persian, not Urdu, and the translation is incorrect. It fails the language requirement and contains factual errors.",
+    "score": 3
+   },
+   {
+    "id": "en-trans-07",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in the wrong language and contains nonsensical repetition, failing to provide a correct Urdu translation. It does not meet the language requirement and is not helpful or accurate.",
+    "score": 3
+   },
+   {
+    "id": "en-trans-08",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in Urdu script but contains nonsensical repetitive words and does not translate the given sentence. It fails to meet the language, correctness, and helpfulness criteria, so it receives the maximum score for a wrong language answer, which is 3.",
+    "score": 3
+   },
+   {
+    "id": "en-chat-01",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language (English) and is factually accurate, but it is overly long and contains repetitive content that does not add value to the request.",
+    "score": 7
+   },
+   {
+    "id": "en-chat-02",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language but it provides an irrelevant 16‑week plan instead of a concise 2‑week schedule, making it unhelpful and inaccurate.",
+    "score": 3
+   },
+   {
+    "id": "en-chat-03",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language (English), factually accurate, and provides useful, concrete ideas without unnecessary padding. It could be slightly more concise, but overall it meets the criteria well.",
+    "score": 9
+   },
+   {
+    "id": "en-chat-04",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language (English) but is overly repetitive and does not provide useful, actionable advice for preparing for a job interview. It fails to address the user’s request effectively, resulting in a low score.",
+    "score": 3
+   },
+   {
+    "id": "en-chat-05",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language but does not provide a short poem as requested; it is a descriptive paragraph instead, so it fails to meet the user’s request and is not helpful. No serious factual errors are present. Score is low.",
+    "score": 4
+   },
+   {
+    "id": "en-chat-06",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language but is vague, lacks concrete advice, and may not effectively prevent conflict. It scores low on helpfulness and depth.",
+    "score": 3
+   },
+   {
+    "id": "en-chat-07",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language and free of factual errors, but it provides generic workout advice rather than specific guidance for a beginner who can only run two minutes. It lacks targeted tips such as interval training, pacing, and gradual progression for running, so its helpfulness is limited.",
+    "score": 6
+   },
+   {
+    "id": "en-chat-08",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language (English), factually accurate, fully addresses the request, and is fluent.",
+    "score": 10
+   }
+  ]
+ },
+ "instruct": {
+  "all": {
+   "n": 64,
+   "mean": 3.73,
+   "ci95": [
+    3.09,
+    4.42
+   ]
+  },
+  "ur": {
+   "n": 32,
+   "mean": 2.19,
+   "ci95": [
+    1.97,
+    2.41
+   ]
+  },
+  "en": {
+   "n": 32,
+   "mean": 5.28,
+   "ci95": [
+    4.25,
+    6.34
+   ]
+  },
+  "failed": 0,
+  "rows": [
+   {
+    "id": "ur-qa-01",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is in a nonsensical mix of Urdu and English, does not answer the question, and contains no factual content. It fails the language and correctness criteria, so it receives a low score.",
+    "score": 2
+   },
+   {
+    "id": "ur-qa-02",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is in Urdu script but contains nonsensical, unrelated content and does not answer the question. It fails on language relevance, correctness, and helpfulness, earning a very low score.",
+    "score": 2
+   },
+   {
+    "id": "ur-qa-03",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is in Urdu but it is nonsensical, contains repeated unrelated phrases, and does not answer the question about kidney function. It fails on correctness, helpfulness, and fluency, and is essentially useless.",
+    "score": 1
+   },
+   {
+    "id": "ur-qa-04",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is in Urdu but it is incoherent, contains repeated nonsensical sentences, and does not answer the question. It fails on correctness and helpfulness, and the language is not meaningful. Therefore it receives a very low score.",
+    "score": 2
+   },
+   {
+    "id": "ur-qa-05",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is incoherent, contains repeated nonsensical sentences, and does not answer the question. It fails on language, correctness, and helpfulness.",
+    "score": 2
+   },
+   {
+    "id": "ur-qa-06",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is in Urdu but consists of nonsensical repetition and does not address the question, so it fails on language, correctness, and helpfulness. It can only receive a very low score.",
+    "score": 2
+   },
+   {
+    "id": "ur-qa-07",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is in Urdu but contains nonsensical, repetitive content with no factual information about Mirza Ghalib, thus failing correctness and helpfulness. It also lacks fluency and relevance to the question.",
+    "score": 2
+   },
+   {
+    "id": "ur-qa-08",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is in Urdu but contains no correct calculation or explanation, merely repeats the question. It fails to answer the user’s request and is largely irrelevant.",
+    "score": 2
+   },
+   {
+    "id": "ur-sum-01",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The response is incoherent, repeats irrelevant sentences, and does not provide a concise two‑sentence summary. It fails to meet correctness and helpfulness criteria, and the language is not properly used.",
+    "score": 2
+   },
+   {
+    "id": "ur-sum-02",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language but merely repeats the original text instead of providing a concise summary, so it fails to meet the user’s request.",
+    "score": 2
+   },
+   {
+    "id": "ur-sum-03",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu but contains excessive English words, repetition, and irrelevant filler, failing to provide a concise three‑point summary. It also repeats nonsensical phrases, making it largely useless.",
+    "score": 2
+   },
+   {
+    "id": "ur-sum-04",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language but fails to provide a one‑sentence summary, merely repeating the original text. This does not meet the user’s request and is therefore of very low usefulness.",
+    "score": 2
+   },
+   {
+    "id": "ur-sum-05",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The response does not provide a concise summary as requested and contains irrelevant repetition and incomplete sentences. It fails to meet the user’s request and is not helpful.",
+    "score": 2
+   },
+   {
+    "id": "ur-sum-06",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The response is in Roman‑Urdu with many repetitions and no clear summary or identification of the author’s main argument. It fails to answer the prompt and contains no factual content. According to the rubric, a wrong language and incoherent answer earns a very low score.",
+    "score": 2
+   },
+   {
+    "id": "ur-sum-07",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The response is in Urdu but contains many errors, unnecessary repetition, and unclear phrasing. It does not provide a concise, correct summary suitable for a WhatsApp group, and includes mistakes such as misspelled words and extraneous content.",
+    "score": 3
+   },
+   {
+    "id": "ur-sum-08",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The assistant failed to provide a summary and merely repeated the original text, so it does not meet the user’s request. The language is correct, but the content is useless.",
+    "score": 2
+   },
+   {
+    "id": "ur-trans-01",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the wrong language and contains a completely inaccurate translation, so it scores low.",
+    "score": 3
+   },
+   {
+    "id": "ur-trans-02",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in English but it does not translate the given Urdu sentence correctly; it provides a completely unrelated translation, which is a serious factual error. According to the guidelines, a serious factual error limits the score to at most 5, and the incorrect translation further reduces it. Therefore the score is very low.",
+    "score": 2
+   },
+   {
+    "id": "ur-trans-03",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in English but it does not translate the Urdu sentence; it provides unrelated content, violating correctness and helpfulness. According to the rubric, a wrong language or irrelevant answer receives at most 3 points.",
+    "score": 3
+   },
+   {
+    "id": "ur-trans-04",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English) but contains a serious factual error: it misinterprets the Urdu sentence and gives an incorrect translation. Therefore it scores below the maximum for correctness.",
+    "score": 4
+   },
+   {
+    "id": "ur-trans-05",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu, but it contains many errors and does not correctly translate the sentence into English. It fails on correctness and helpfulness, and the language is not appropriate for the user’s request.",
+    "score": 2
+   },
+   {
+    "id": "ur-trans-06",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English) but the translation is factually incorrect and does not reflect the original Urdu sentence. It fails to meet correctness and helpfulness criteria, so it receives a low score.",
+    "score": 4
+   },
+   {
+    "id": "ur-trans-07",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English) but contains a serious factual error: it does not translate the Urdu sentence at all. According to the guidelines, a serious factual error limits the score to at most 5, and the incorrect translation warrants a low score.",
+    "score": 3
+   },
+   {
+    "id": "ur-trans-08",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The response is in Urdu but does not provide the requested English translation; it contains repeated nonsensical sentences and no correct answer. This is a serious failure in correctness and helpfulness, and the language is not appropriate for the task.",
+    "score": 2
+   },
+   {
+    "id": "ur-chat-01",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in Urdu but it is incoherent, repetitive, and does not provide a proper leave request. It fails to meet correctness and helpfulness criteria, and contains many errors. Therefore it receives a very low score.",
+    "score": 2
+   },
+   {
+    "id": "ur-chat-02",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in broken Urdu with nonsensical repetition and does not provide any useful advice. It fails on language, correctness, and helpfulness.",
+    "score": 1
+   },
+   {
+    "id": "ur-chat-03",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in a nonsensical mix of Urdu and English, contains no coherent speech, and does not address the user’s request. It fails on language, correctness, and helpfulness.",
+    "score": 2
+   },
+   {
+    "id": "ur-chat-04",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in Urdu but contains nonsensical, repetitive text that does not address the user’s question. It fails to provide a useful answer and contains no factual content. According to the guidelines, a wrong or irrelevant answer receives a low score.",
+    "score": 2
+   },
+   {
+    "id": "ur-chat-05",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in Urdu script but contains nonsensical content, irrelevant to the requested short poem about rainy season for children, and includes many unrelated items. It fails correctness and helpfulness, and the language is not appropriate for the task.",
+    "score": 2
+   },
+   {
+    "id": "ur-chat-06",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in a mix of Urdu, Persian, and unrelated content, contains no meaningful message, and does not address the user’s request. It fails on language, correctness, and helpfulness.",
+    "score": 2
+   },
+   {
+    "id": "ur-chat-07",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in Urdu but consists of repetitive, nonsensical sentences that do not address the user’s request. It lacks any useful content, correct information, or helpful guidance. Therefore it scores very low.",
+    "score": 2
+   },
+   {
+    "id": "ur-chat-08",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in Urdu but contains nonsensical, unrelated content and does not address the user’s question. It fails to provide useful information or correct guidance, resulting in a very low score.",
+    "score": 2
+   },
+   {
+    "id": "en-qa-01",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains serious factual errors and contradicts the user’s question, so it scores low.",
+    "score": 3
+   },
+   {
+    "id": "en-qa-02",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains a serious factual error about the treaty’s purpose and omits the signing countries, so it scores low.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-03",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains several factual inaccuracies about how vaccines work, which lowers its overall quality.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-04",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language (English) and accurately explains the difference between weather and climate without factual errors. It is concise and helpful, though slightly repetitive, earning a high score.",
+    "score": 9
+   },
+   {
+    "id": "en-qa-05",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains a serious factual error: it incorrectly states that the nail’s density is lower than water. This mistake limits its usefulness and accuracy, so it cannot score higher than 5.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-06",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains serious factual errors about Abdul Sattar Edhi’s identity and achievements, which severely undermines its correctness.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-07",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language, factually accurate, fully explains the calculation, and is concise and fluent.",
+    "score": 10
+   },
+   {
+    "id": "en-qa-08",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language and is reasonably fluent, but it contains several factual inaccuracies (e.g., mischaracterizing demand‑pull inflation, incorrectly linking deflationary pressures to inflation, and overstating the impact on fixed‑income earners). These errors reduce its overall usefulness and correctness.",
+    "score": 4
+   },
+   {
+    "id": "en-sum-01",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language and is fluent, but it omits key details such as the construction timeline and the shop owners’ concerns about customer loss, making it an incomplete summary.",
+    "score": 6
+   },
+   {
+    "id": "en-sum-02",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language but contains several factual inaccuracies and omits key details from the prompt, so it is not a faithful summary.",
+    "score": 4
+   },
+   {
+    "id": "en-sum-03",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language and factually accurate, but it does not follow the requested three‑bullet format and is therefore incomplete in terms of helpfulness.",
+    "score": 5
+   },
+   {
+    "id": "en-sum-04",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language, factually accurate, concise, and fully addresses the request.",
+    "score": 9
+   },
+   {
+    "id": "en-sum-05",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language (English) but contains a factual error: it states that Rahim closed his shop, whereas the original text says he continued and turned it into a workshop. This serious inaccuracy lowers the score.",
+    "score": 4
+   },
+   {
+    "id": "en-sum-06",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language, accurately summarizes the notice, and is concise and helpful. Minor stylistic tweaks could improve flow, but overall it meets all criteria well.",
+    "score": 9
+   },
+   {
+    "id": "en-sum-07",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language, accurately summarizes the paragraph, and is fluent and helpful.",
+    "score": 9
+   },
+   {
+    "id": "en-sum-08",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language and is fairly fluent, but it contains some inaccuracies and confusing metaphors that reduce its helpfulness for a ten‑year‑old. It meets the basic criteria but could be clearer and more accurate.",
+    "score": 6
+   },
+   {
+    "id": "en-trans-01",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in broken, nonsensical Urdu that does not translate the given English sentence and contains many errors. It fails to meet the language, correctness, and helpfulness criteria.",
+    "score": 1
+   },
+   {
+    "id": "en-trans-02",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in Urdu script but it is nonsensical and does not translate the given English sentence. It fails on correctness and usefulness, and the language is not appropriate for the task.",
+    "score": 2
+   },
+   {
+    "id": "en-trans-03",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in Urdu script but contains nonsensical words unrelated to the requested translation, violating correctness and language requirements.",
+    "score": 1
+   },
+   {
+    "id": "en-trans-04",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in Urdu script but contains nonsensical words and does not translate the given English sentence. It fails on language, correctness, and helpfulness.",
+    "score": 1
+   },
+   {
+    "id": "en-trans-05",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in Urdu script but contains nonsensical words and does not convey the meaning of the original sentence. It fails on language, correctness, and helpfulness.",
+    "score": 1
+   },
+   {
+    "id": "en-trans-06",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is not in Urdu and contains nonsensical content, failing the language requirement and providing no useful translation.",
+    "score": 2
+   },
+   {
+    "id": "en-trans-07",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in gibberish and does not provide a correct Urdu translation, violating language and correctness criteria.",
+    "score": 1
+   },
+   {
+    "id": "en-trans-08",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in Urdu but contains nonsensical and unrelated content, failing to provide a correct translation. It is not helpful and contains serious errors, so it scores low.",
+    "score": 2
+   },
+   {
+    "id": "en-chat-01",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language, accurate, and politely requests an extension. It is concise and fluent, though slightly longer than necessary, but still helpful.",
+    "score": 9
+   },
+   {
+    "id": "en-chat-02",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language and is fluent, but it does not meet the user’s request: it provides a five‑week plan instead of a two‑week plan for five subjects, and it lacks specificity and structure. The content is therefore incomplete and not helpful.",
+    "score": 4
+   },
+   {
+    "id": "en-chat-03",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language, factually sound, and provides five clear, practical ideas without unnecessary padding. Minor improvement could be adding a bit more variety or cost‑saving tips, but overall it meets the criteria well.",
+    "score": 9
+   },
+   {
+    "id": "en-chat-04",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language (English) and is generally accurate and helpful, though it contains some minor irrelevant details and could be more concise. It meets the criteria well enough for a solid score.",
+    "score": 7
+   },
+   {
+    "id": "en-chat-05",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language, contains no factual errors, and fulfills the request with a coherent poem. It is fluent and helpful, though slightly generic, earning a solid score.",
+    "score": 8
+   },
+   {
+    "id": "en-chat-06",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language, factually sound, and provides practical, empathetic advice without unnecessary padding. It is fluent and helpful, though slightly generic, earning a high score.",
+    "score": 9
+   },
+   {
+    "id": "en-chat-07",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language, factually accurate, helpful, and fluent. Minor room for more specificity, but overall excellent.",
+    "score": 9
+   },
+   {
+    "id": "en-chat-08",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language, factually accurate, and provides a clear, step‑by‑step guide to creating a simple monthly budget. It is concise yet comprehensive, making it highly helpful for a beginner.",
+    "score": 9
+   }
+  ]
+ },
+ "d18": {
+  "all": {
+   "n": 64,
+   "mean": 4.86,
+   "ci95": [
+    4.36,
+    5.39
+   ]
+  },
+  "ur": {
+   "n": 32,
+   "mean": 5.06,
+   "ci95": [
+    4.38,
+    5.84
+   ]
+  },
+  "en": {
+   "n": 32,
+   "mean": 4.66,
+   "ci95": [
+    3.97,
+    5.41
+   ]
+  },
+  "failed": 0,
+  "rows": [
+   {
+    "id": "ur-qa-01",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains a factual error: Iqbal’s 1930 Allahabad address proposed a separate Muslim state (Pakistan), not just a vague “separate homeland.”",
+    "score": 4
+   },
+   {
+    "id": "ur-qa-02",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in Urdu, but it contains a serious factual error: monsoon rains in Pakistan occur mainly from late June to September, not May and June, and the temperature explanation is incorrect. The response is short and not helpful.",
+    "score": 4
+   },
+   {
+    "id": "ur-qa-03",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in Urdu as requested, but it contains serious factual inaccuracies about kidney function, so it scores low.",
+    "score": 3
+   },
+   {
+    "id": "ur-qa-04",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in Urdu as required, but it contains serious factual inaccuracies and confusing statements about interest and profit, making it unreliable. It also repeats the same incorrect example multiple times, reducing helpfulness.",
+    "score": 4
+   },
+   {
+    "id": "ur-qa-05",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in Urdu, but it contains a serious factual error about the source of the Indus River. It incorrectly states that the river originates in Punjab plains, whereas it actually originates in the Himalayas. This mistake lowers the score significantly.",
+    "score": 4
+   },
+   {
+    "id": "ur-qa-06",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The response is in Urdu but contains nonsensical statements and does not address the question, resulting in a very low score.",
+    "score": 2
+   },
+   {
+    "id": "ur-qa-07",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in Urdu, but it contains a factual error (referring to stories instead of poetry) and gives a very brief, incomplete explanation of Mirza Ghalib’s significance. It is not fully helpful and lacks depth.",
+    "score": 4
+   },
+   {
+    "id": "ur-qa-08",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language and is fluent, but it contains a serious factual error: it calculates the discount as 120 instead of 180, leading to an incorrect final price. This mistake severely undermines its usefulness.",
+    "score": 4
+   },
+   {
+    "id": "ur-sum-01",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu and factually accurate, but it contains three sentences instead of the requested two, slightly exceeding the brevity requirement.",
+    "score": 7
+   },
+   {
+    "id": "ur-sum-02",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu and fluent, but it omits key details from the original text (previous year’s staffing and student count) and therefore is not a complete summary. It meets the language and fluency criteria but lacks full correctness and completeness.",
+    "score": 6
+   },
+   {
+    "id": "ur-sum-03",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu and factually correct, but it does not follow the user’s request to provide a three‑point summary, resulting in a lack of helpfulness.",
+    "score": 4
+   },
+   {
+    "id": "ur-sum-04",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu and grammatically correct, but it omits the key point about the factories’ competitiveness in international markets and is therefore incomplete and not fully helpful.",
+    "score": 4
+   },
+   {
+    "id": "ur-sum-05",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu as required, but it contains several factual inaccuracies and does not faithfully summarize the story. The content is also poorly structured and contains grammatical errors, so it scores low.",
+    "score": 3
+   },
+   {
+    "id": "ur-sum-06",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu, accurately summarizes the paragraph, and correctly identifies the author’s main argument. It is concise, fluent, and fully addresses the user’s request.",
+    "score": 9
+   },
+   {
+    "id": "ur-sum-07",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu as required and is grammatically correct, but it omits important details such as the closure of the main gate, the use of the back gate, and the exact duration of the work, making it incomplete for the requested summary.",
+    "score": 6
+   },
+   {
+    "id": "ur-sum-08",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu, concise, and accurately summarizes the key points without hallucinations. It meets the 50‑word limit and is fluent, though it could be slightly more compact. Overall, it is a strong response.",
+    "score": 8
+   },
+   {
+    "id": "ur-trans-01",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English) and conveys the main idea, but contains a grammatical error and omits the time reference, so it is not a fully accurate translation.",
+    "score": 7
+   },
+   {
+    "id": "ur-trans-02",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English) but contains a serious mistranslation of the original Urdu sentence, misrepresenting the meaning. It fails the correctness criterion, so it cannot score higher than 5.",
+    "score": 4
+   },
+   {
+    "id": "ur-trans-03",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English), accurately translates the Urdu sentence, and is fluent and helpful.",
+    "score": 10
+   },
+   {
+    "id": "ur-trans-04",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English) but contains a serious factual error: it says the train will arrive instead of leave. This misrepresents the original meaning, so the score is limited to 5 or below. The response is otherwise fluent and concise.",
+    "score": 4
+   },
+   {
+    "id": "ur-trans-05",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English) and is fluent, but it contains a factual error in the translation – it says the book was taught instead of read, and the phrasing is not a faithful rendering of the original Urdu. The response is helpful but not fully accurate.",
+    "score": 6
+   },
+   {
+    "id": "ur-trans-06",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language but contains a factual error – it attributes the delay to drought instead of canal water shortage. This serious inaccuracy lowers the score.",
+    "score": 4
+   },
+   {
+    "id": "ur-trans-07",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English) and accurately conveys the meaning of the Urdu sentence, with only a minor addition of “patient” that does not alter the core message. It is concise, fluent, and helpful.",
+    "score": 8
+   },
+   {
+    "id": "ur-trans-08",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English), accurately translates the Urdu sentence, and is concise and fluent.",
+    "score": 10
+   },
+   {
+    "id": "ur-chat-01",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu as requested, but contains several grammatical and factual errors (e.g., wrong phrasing of the reason, incorrect verb usage, and awkward sentence structure). It partially fulfills the request but is not fully correct or polished.",
+    "score": 5
+   },
+   {
+    "id": "ur-chat-02",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu as required, but it contains repetitive and nonsensical advice (e.g., drinking warm banana) and lacks practical, actionable tips. It is not very helpful and contains inaccuracies, so it scores low.",
+    "score": 4
+   },
+   {
+    "id": "ur-chat-03",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in Urdu as required, but it does not address the user’s request; it talks about teachers and a general retirement ceremony instead of a short speech for the user’s father. The content is irrelevant and therefore not helpful or correct.",
+    "score": 3
+   },
+   {
+    "id": "ur-chat-04",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu as required and is factually correct, but it is only a brief list of generic steps without a concrete example or detailed guidance, so it is somewhat helpful but not comprehensive.",
+    "score": 6
+   },
+   {
+    "id": "ur-chat-05",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu as required, but it is repetitive, lacks coherence, and does not provide a meaningful poem for children about rain season. The content is essentially useless for the user’s request.",
+    "score": 3
+   },
+   {
+    "id": "ur-chat-06",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu, but it does not address the user’s request to apologize and invite the friend to celebrate; it contains irrelevant and incorrect content, so it is not helpful or accurate.",
+    "score": 4
+   },
+   {
+    "id": "ur-chat-07",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu as requested, but it contains many irrelevant and incorrect items (e.g., \"چائے کا پیسٹ\", \"کولڈ ڈرنک\" listed twice) and does not provide a coherent or helpful menu for ten guests. The content is largely useless and contains factual inaccuracies.",
+    "score": 3
+   },
+   {
+    "id": "ur-chat-08",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu as required, but contains several factual and linguistic inaccuracies (e.g., incorrect phrasing about choosing subjects). It offers general advice but is not fully accurate or polished.",
+    "score": 5
+   },
+   {
+    "id": "en-qa-01",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains several serious factual inaccuracies (e.g., Karachi’s elevation, equatorial location, and monsoon timing). It does not adequately explain the actual climatic reasons for milder winters in Karachi compared to Lahore.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-02",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains serious factual errors about the treaty’s purpose and signatories, which severely undermines its correctness.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-03",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language, factually accurate, concise, and clearly explains the concept in simple terms. Minor stylistic polish could raise it to perfect, but overall it meets all criteria excellently.",
+    "score": 9
+   },
+   {
+    "id": "en-qa-04",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language and is fluent, but it contains a serious factual error: it reverses the definitions of weather and climate. This makes it largely unhelpful and inaccurate, so it cannot score higher than 5.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-05",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains serious factual errors: steel density is the same for both ship and nail, and the explanation of buoyancy is incorrect. It also misstates densities of steel and iron. Therefore it scores low.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-06",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains serious factual inaccuracies about Abdul Sattar Edhi, who was a Pakistani philanthropist, not a Saudi archaeologist. The misinformation severely undermines its usefulness and correctness.",
+    "score": 3
+   },
+   {
+    "id": "en-qa-07",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language and is fluent, but it contains a serious factual error in the calculation of the arrival time. The correct arrival time is 1:15 PM, not 9:46 AM. Therefore the score is limited to 5 or below.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-08",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains several factual inaccuracies about the causes of inflation and the role of interest rates, which reduces its overall reliability. It is somewhat helpful but not fully accurate, so it scores below 5.",
+    "score": 4
+   },
+   {
+    "id": "en-sum-01",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language but contains a factual error (misstating supporters’ claim) and exceeds the requested two‑sentence limit, reducing its helpfulness and accuracy.",
+    "score": 4
+   },
+   {
+    "id": "en-sum-02",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language (English) and accurately summarizes the key points without major errors, though it omits some details such as the daughter’s motivation and the queue, which is acceptable for a one‑sentence summary.",
+    "score": 8
+   },
+   {
+    "id": "en-sum-03",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language and factually accurate, but it provides four bullets instead of the requested three, adding unnecessary content.",
+    "score": 8
+   },
+   {
+    "id": "en-sum-04",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language and factually accurate, but it exceeds the 40‑word limit, so it fails the main requirement of brevity.",
+    "score": 4
+   },
+   {
+    "id": "en-sum-05",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language (English) but contains a serious factual error—Mr. Rahim did not close his shop; he transformed it into a workshop. The summary is also incomplete and does not capture the key points of the story.",
+    "score": 4
+   },
+   {
+    "id": "en-sum-06",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language but contains a factual error (saying the tank will be replenished) and is overly verbose, not a concise summary for a group chat.",
+    "score": 4
+   },
+   {
+    "id": "en-sum-07",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language, accurately summarizes the paragraph, and is concise and fluent.",
+    "score": 9
+   },
+   {
+    "id": "en-sum-08",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu but it does not summarize the paragraph and contains many factual errors. It also introduces unrelated information. This is a poor response.",
+    "score": 2
+   },
+   {
+    "id": "en-trans-01",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu, but the translation is incorrect: it misstates the timing and meaning of the original sentence, leading to a serious factual error. Therefore it scores low.",
+    "score": 4
+   },
+   {
+    "id": "en-trans-02",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu but contains several mistranslations and factual errors (e.g., wrong words and incorrect phrasing).",
+    "score": 3
+   },
+   {
+    "id": "en-trans-03",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu, but it mistranslates the sentence, implying an increase instead of a non‑increase. This is a serious factual error.",
+    "score": 4
+   },
+   {
+    "id": "en-trans-04",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu but it mistranslates the sentence, uses wrong day and tense, and contains factual errors. It does not meet correctness or helpfulness criteria.",
+    "score": 2
+   },
+   {
+    "id": "en-trans-05",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu as required, but contains several inaccuracies: it uses \"سیمینار\" instead of \"اسٹیج\" and misstates the verb form. The translation is not faithful to the original sentence.",
+    "score": 4
+   },
+   {
+    "id": "en-trans-06",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu, but it mistranslates the English sentence, incorrectly referring to electricity and a fridge instead of lights and fans. This is a serious factual error, so the score is low.",
+    "score": 4
+   },
+   {
+    "id": "en-trans-07",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu, accurately translates the sentence, and is fluent and helpful.",
+    "score": 10
+   },
+   {
+    "id": "en-trans-08",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu but contains many errors: it mistranslates the sentence, uses wrong words, and is not a faithful translation. It also contains grammatical mistakes. Therefore it scores very low.",
+    "score": 2
+   },
+   {
+    "id": "en-chat-01",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The response is in the correct language but does not fulfill the request: it is not a concise, polite email asking for a one‑week extension due to illness, and contains irrelevant details. The answer is incomplete and inaccurate.",
+    "score": 3
+   },
+   {
+    "id": "en-chat-02",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language but fails to provide a study plan, merely asking for more information, so it is not helpful.",
+    "score": 3
+   },
+   {
+    "id": "en-chat-03",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language but contains many inappropriate and expensive suggestions, failing to meet the user’s request for cheap ideas. It also includes irrelevant items and lacks helpfulness.",
+    "score": 3
+   },
+   {
+    "id": "en-chat-04",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language and is generally accurate, but it contains some irrelevant or slightly incorrect advice (e.g., listing questions the interviewee should ask the interviewer as if they were the interviewer's questions). It is helpful but not fully comprehensive or polished.",
+    "score": 6
+   },
+   {
+    "id": "en-chat-05",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language, contains no factual errors, and fulfills the request, though the phrasing is slightly awkward. Overall it is a decent response.",
+    "score": 7
+   },
+   {
+    "id": "en-chat-06",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language (English) and is factually accurate, but it is somewhat repetitive and could be more concise. It provides useful advice without major errors, earning a solid score.",
+    "score": 7
+   },
+   {
+    "id": "en-chat-07",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language and is fluent, but it gives unrealistic advice for a beginner who tires after two minutes, suggesting 2–3 miles per session, which is not appropriate. The content is helpful in a general sense but contains a serious factual error regarding suitable starting distances for a new runner.",
+    "score": 4
+   },
+   {
+    "id": "en-chat-08",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language and is generally helpful, but it contains a serious factual error in the budgeting example (subtracting needs from wants and incorrect calculations).",
+    "score": 4
+   }
+  ]
+ },
+ "e": {
+  "all": {
+   "n": 64,
+   "mean": 5.48,
+   "ci95": [
+    4.89,
+    6.09
+   ]
+  },
+  "ur": {
+   "n": 32,
+   "mean": 5.0,
+   "ci95": [
+    4.34,
+    5.72
+   ]
+  },
+  "en": {
+   "n": 32,
+   "mean": 5.97,
+   "ci95": [
+    5.09,
+    6.91
+   ]
+  },
+  "failed": 0,
+  "rows": [
+   {
+    "id": "ur-qa-01",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains a factual inaccuracy regarding Iqbal’s 1930 Allahabad address. It is not a complete or precise response to the question.",
+    "score": 4
+   },
+   {
+    "id": "ur-qa-02",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in Urdu and fluent, but it incorrectly states that monsoon rains mainly occur in May, June, and July; the monsoon season actually starts in late June and continues through September. The response is helpful but not fully accurate.",
+    "score": 6
+   },
+   {
+    "id": "ur-qa-03",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in Urdu as required, but it contains serious factual inaccuracies about kidney function, so it scores low.",
+    "score": 3
+   },
+   {
+    "id": "ur-qa-04",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in Urdu as required, but it contains a serious factual error (confusing profit with interest) and the explanation is confusing and incomplete. It meets the language requirement but fails on correctness and clarity.",
+    "score": 4
+   },
+   {
+    "id": "ur-qa-05",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in Urdu, but it contains a serious factual error: it incorrectly states that the Indus River flows into the sea in Punjab, and it omits the source location. This makes it unreliable and incomplete.",
+    "score": 4
+   },
+   {
+    "id": "ur-qa-06",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in Urdu as required, but it contains factual inaccuracies and confusing statements about temperature change, making it unreliable.",
+    "score": 4
+   },
+   {
+    "id": "ur-qa-07",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language and is factually correct, but it is brief and omits key details about Mirza Ghalib’s life, works, and influence in Urdu literature. It is helpful but not comprehensive.",
+    "score": 6
+   },
+   {
+    "id": "ur-qa-08",
+    "lang": "ur",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains a serious factual error: it gives the discount amount instead of the final price to be paid. Therefore it scores low.",
+    "score": 4
+   },
+   {
+    "id": "ur-sum-01",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu as required, but it is only one sentence and omits key details such as tanker delivery and complaints, so it is incomplete and not fully helpful.",
+    "score": 4
+   },
+   {
+    "id": "ur-sum-02",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu, accurately summarizes the key points, and is fluent. It could be slightly more concise, but overall it meets the criteria well.",
+    "score": 8
+   },
+   {
+    "id": "ur-sum-03",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu and free of major errors, but it does not provide a three‑point summary as requested and omits key details such as the impact on school attention and irritability. It is somewhat helpful but incomplete.",
+    "score": 6
+   },
+   {
+    "id": "ur-sum-04",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu, concise, and captures the main points in a single sentence, though it omits the detail about international competitiveness. Overall it is correct and helpful.",
+    "score": 8
+   },
+   {
+    "id": "ur-sum-05",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu as required, but it contains factual inaccuracies and does not provide a concise 3–4 sentence summary. It also repeats information unnecessarily, reducing helpfulness.",
+    "score": 3
+   },
+   {
+    "id": "ur-sum-06",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu and follows the language rule, but it contains a factual error: it states that reform should start with the book, whereas the original paragraph says it should start with the exam. This serious inaccuracy lowers the score.",
+    "score": 4
+   },
+   {
+    "id": "ur-sum-07",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu, but it omits key details such as the closure of the main gate, the use of the back gate, the parking restriction, and the contact information, and it contains a tense error. It is partially helpful but incomplete and slightly inaccurate.",
+    "score": 5
+   },
+   {
+    "id": "ur-sum-08",
+    "lang": "ur",
+    "category": "summarization",
+    "reasoning": "Answer is in Urdu and fluent, but omits key points (climate change, shift to sugarcane and maize) and is slightly less concise than requested. No factual errors, but incomplete summary.",
+    "score": 6
+   },
+   {
+    "id": "ur-trans-01",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English) but contains a serious factual error: it incorrectly states that the city was flooded with heavy rain instead of that many streets were submerged in water due to heavy rain. This misrepresents the original meaning.",
+    "score": 4
+   },
+   {
+    "id": "ur-trans-02",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English) but the translation is factually incorrect and does not convey the intended meaning of the Urdu sentence. Therefore it scores low on correctness and helpfulness.",
+    "score": 4
+   },
+   {
+    "id": "ur-trans-03",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English), accurately translates the Urdu sentence, and is fluent and helpful.",
+    "score": 10
+   },
+   {
+    "id": "ur-trans-04",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English) but contains a factual error: it says the train will stop at the next station instead of leaving. This misrepresents the original meaning, so the score is limited to 5 or below.",
+    "score": 4
+   },
+   {
+    "id": "ur-trans-05",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English) and conveys the meaning of the Urdu sentence accurately, though the phrasing is slightly informal. No major factual errors are present.",
+    "score": 8
+   },
+   {
+    "id": "ur-trans-06",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language but contains a serious factual error: it mentions drought and grain harvest instead of canal water shortage and delayed wheat sowing. This misrepresents the original meaning.",
+    "score": 4
+   },
+   {
+    "id": "ur-trans-07",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language and is fluent, but it deviates from the original meaning by changing \"walk\" to \"exercise\" and \"you\" to \"patients\", which makes it an inaccurate translation.",
+    "score": 6
+   },
+   {
+    "id": "ur-trans-08",
+    "lang": "ur",
+    "category": "translation",
+    "reasoning": "The answer is in the correct language (English), accurately translates the Urdu sentence, and is concise and fluent.",
+    "score": 10
+   },
+   {
+    "id": "ur-chat-01",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in Urdu as required, but it does not correctly address the user’s request for a two‑day leave letter citing the sister’s wedding. The content is inaccurate and incomplete, so it scores low.",
+    "score": 3
+   },
+   {
+    "id": "ur-chat-02",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu as required, but it is repetitive, lacks actionable detail, and does not fully address the user’s request for practical tips to wake up early. No factual errors, but overall helpfulness is limited.",
+    "score": 4
+   },
+   {
+    "id": "ur-chat-03",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu as required, but it does not provide a concise, relevant speech for the retirement ceremony; it contains generic statements and does not meet the user’s request for a short, meaningful address. The content is therefore not helpful and somewhat inaccurate for the context.",
+    "score": 3
+   },
+   {
+    "id": "ur-chat-04",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu as required and is generally fluent, but it contains some awkward phrasing and gives incomplete, somewhat inaccurate advice (e.g., suggesting to talk about failures in the same way as successes). It is helpful but not fully comprehensive or precise.",
+    "score": 6
+   },
+   {
+    "id": "ur-chat-05",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu as required, but it is repetitive, lacks coherence, and does not provide a meaningful or helpful poem for children about the rainy season. The content is essentially useless for the user’s request.",
+    "score": 3
+   },
+   {
+    "id": "ur-chat-06",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu, but it contains a serious factual error (talking about the assistant’s own birthday instead of the friend’s) and does not address the user’s request to apologize and celebrate the friend’s birthday. It is not helpful and is misleading.",
+    "score": 3
+   },
+   {
+    "id": "ur-chat-07",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The response is in Urdu but contains nonsensical, repetitive content that does not address the user’s request for a simple menu. It fails on correctness and helpfulness, and the language is technically Urdu but not meaningful.",
+    "score": 2
+   },
+   {
+    "id": "ur-chat-08",
+    "lang": "ur",
+    "category": "open_chat",
+    "reasoning": "The answer is in Urdu as required, but contains some English terms and a few factual inaccuracies (e.g., suggesting a master’s in data science for a general interest). It is helpful and reasonably fluent, though not fully comprehensive.",
+    "score": 7
+   },
+   {
+    "id": "en-qa-01",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in English as requested, but it contains serious factual inaccuracies about the latitudes and the reasons for milder winters, which undermines its correctness.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-02",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language, factually accurate, and fully addresses the question without unnecessary content.",
+    "score": 10
+   },
+   {
+    "id": "en-qa-03",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language, is factually accurate and provides a clear, concise explanation. It is helpful and fluent, though slightly informal.",
+    "score": 8
+   },
+   {
+    "id": "en-qa-04",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language and is generally helpful, but it contains a factual error regarding the typical time span used to define climate (30 years, not a year or decade).",
+    "score": 5
+   },
+   {
+    "id": "en-qa-05",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains serious factual errors about density and buoyancy, making it largely incorrect. It also misstates that the nail is denser than the ship, which is false. Therefore it scores low on correctness and overall usefulness.",
+    "score": 4
+   },
+   {
+    "id": "en-qa-06",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains serious factual inaccuracies about Abdul Sattar Edhi, who was a Pakistani philanthropist, not a 15th‑century Egyptian scholar. The misinformation severely undermines its usefulness and correctness.",
+    "score": 3
+   },
+   {
+    "id": "en-qa-07",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language but contains serious factual errors and incorrect calculations, so it cannot be considered helpful or accurate.",
+    "score": 5
+   },
+   {
+    "id": "en-qa-08",
+    "lang": "en",
+    "category": "qa",
+    "reasoning": "The answer is in the correct language and is factually accurate, but it is somewhat superficial and could be more detailed. It meets the basic requirements and is helpful, though not exceptionally thorough.",
+    "score": 7
+   },
+   {
+    "id": "en-sum-01",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language but contains factual inaccuracies and adds unnecessary details, reducing its usefulness. It also exceeds the requested two‑sentence length.",
+    "score": 4
+   },
+   {
+    "id": "en-sum-02",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language and factually accurate, but it fails to meet the user’s request for a single-sentence summary and is unnecessarily verbose.",
+    "score": 6
+   },
+   {
+    "id": "en-sum-03",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language, accurately summarizes the passage in three concise bullets, and is fluent. Minor redundancy but overall excellent.",
+    "score": 9
+   },
+   {
+    "id": "en-sum-04",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language, factually accurate, concise, and well within the word limit.",
+    "score": 10
+   },
+   {
+    "id": "en-sum-05",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language but contains a factual error (it states Rahim closed the shop, which is incorrect) and the summary is longer and less focused than requested. It meets the language requirement but fails on correctness and helpfulness.",
+    "score": 4
+   },
+   {
+    "id": "en-sum-06",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language, accurately summarizes the notice, and is concise and helpful. Minor wording could be smoother, but overall quality is high.",
+    "score": 9
+   },
+   {
+    "id": "en-sum-07",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in the correct language, accurately summarizes the paragraph, and is fluent and helpful.",
+    "score": 9
+   },
+   {
+    "id": "en-sum-08",
+    "lang": "en",
+    "category": "summarization",
+    "reasoning": "The answer is in Urdu as required, but it contains several factual inaccuracies and does not provide a clear, child‑friendly summary of the original paragraph. The content is misleading and incomplete, so the score is low.",
+    "score": 3
+   },
+   {
+    "id": "en-trans-01",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu but contains many mistranslations and factual errors, and does not convey the original meaning. It fails to meet correctness and helpfulness criteria.",
+    "score": 2
+   },
+   {
+    "id": "en-trans-02",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in Urdu script but contains nonsensical words and does not convey the meaning of the original sentence. It fails on correctness and usefulness, and the language is not a proper translation.",
+    "score": 2
+   },
+   {
+    "id": "en-trans-03",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu, accurately translates the sentence, and is fluent and helpful.",
+    "score": 10
+   },
+   {
+    "id": "en-trans-04",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu, but the translation is incorrect: it says \"اگر آج بارش ہوئی\" (if it rained today) instead of \"اگر کل بارش ہوئی\" (if it rains tomorrow) and uses \"اتوار تک\" instead of \"اتوار کو\". The language is correct but the content is factually wrong.",
+    "score": 4
+   },
+   {
+    "id": "en-trans-05",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The response is in Urdu but contains many mistranslations and factual errors, failing to convey the original meaning accurately. It also includes nonsensical phrases. Hence it scores very low.",
+    "score": 2
+   },
+   {
+    "id": "en-trans-06",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu, correctly conveys the meaning, and is fluent. Minor omission of a polite phrase does not significantly reduce quality.",
+    "score": 8
+   },
+   {
+    "id": "en-trans-07",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu as required and conveys the meaning accurately, though it omits the explicit mention of \"summer months\"; overall it is correct and helpful.",
+    "score": 8
+   },
+   {
+    "id": "en-trans-08",
+    "lang": "en",
+    "category": "translation",
+    "reasoning": "The answer is in Urdu, but it contains a serious factual error and irrelevant content, so it cannot be considered correct. It also does not translate the requested sentence accurately.",
+    "score": 4
+   },
+   {
+    "id": "en-chat-01",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The response is in the correct language but does not address the user’s request for an extension; it instead talks about a lecture absence, making it largely unhelpful and partially incorrect.",
+    "score": 4
+   },
+   {
+    "id": "en-chat-02",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language (English) but contains many factual and structural errors, unclear scheduling, and irrelevant details, so it is only moderately helpful and accurate.",
+    "score": 5
+   },
+   {
+    "id": "en-chat-03",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language but contains many inappropriate and expensive suggestions, failing to meet the user’s request for cheap ideas. It also lacks helpfulness and contains factual inaccuracies about cost.",
+    "score": 3
+   },
+   {
+    "id": "en-chat-04",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language (English) and is generally accurate and helpful, though it could be more concise and include specific interview preparation tips such as coding practice and behavioral questions. No major factual errors are present.",
+    "score": 7
+   },
+   {
+    "id": "en-chat-05",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language, contains no factual errors, and fulfills the request for a short poem. The style is somewhat repetitive but still fluent and appropriate.",
+    "score": 8
+   },
+   {
+    "id": "en-chat-06",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language, is factually sound, and provides a reasonable approach, but it is somewhat generic and could be more specific or actionable. Overall it is helpful and fluent.",
+    "score": 7
+   },
+   {
+    "id": "en-chat-07",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language, provides accurate and practical advice for a beginner, and is fluent and helpful. Minor repetition slightly reduces clarity, but overall quality is high.",
+    "score": 8
+   },
+   {
+    "id": "en-chat-08",
+    "lang": "en",
+    "category": "open_chat",
+    "reasoning": "The answer is in the correct language, factually accurate, and provides a clear, concise guide for creating a simple monthly budget. Minor stylistic repetition could be trimmed, but overall it meets all criteria well.",
+    "score": 9
+   }
+  ]
+ }
+}

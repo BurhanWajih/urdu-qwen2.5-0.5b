@@ -1,0 +1,20 @@
+{
+  "model": "/vol/runs/q2/sft_base_s44/final",
+  "mode": "chat",
+  "en-ur": {
+    "n": 1009,
+    "chrf++": 12.48,
+    "spbleu_or_bleu": 0.88,
+    "output_in_target_language": 0.98,
+    "hit_max_tokens": 167,
+    "comet22": 0.3705
+  },
+  "ur-en": {
+    "n": 1009,
+    "chrf++": 21.36,
+    "spbleu_or_bleu": 2.46,
+    "output_in_target_language": 0.996,
+    "hit_max_tokens": 13,
+    "comet22": 0.5654
+  }
+}

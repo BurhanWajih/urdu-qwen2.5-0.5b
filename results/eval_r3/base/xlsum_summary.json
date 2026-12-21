@@ -1,0 +1,10 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "mode": "base",
+  "n": 300,
+  "rouge1": 7.12,
+  "rouge2": 1.72,
+  "rougeL": 4.94,
+  "chrf": 8.9,
+  "hit_max_tokens": 92
+}

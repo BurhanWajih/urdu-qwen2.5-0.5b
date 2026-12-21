@@ -1,0 +1,10 @@
+{
+  "model": "/vol/runs/sft_e/final",
+  "limit": null,
+  "mmlu": {
+    "shots": 5,
+    "sample_len": 14042,
+    "acc,none": 0.35251388691069646,
+    "acc_stderr,none": 0.003977005202322652
+  }
+}

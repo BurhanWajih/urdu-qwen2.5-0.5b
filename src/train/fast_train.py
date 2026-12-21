@@ -6,6 +6,7 @@ cpt.py and sft.py run one sequence at a time with gradient checkpointing and com
   * a compact forward pass over the transformers model's own weights; --check compares its output with transformers
   * the output layer is computed in chunks, and only at positions that have a label (in SFT: the assistant's tokens)
   * the learning-rate schedule follows the clock (--hours), so a run always finishes on time with the rate fully decayed
+  * with --resume, an interrupted run continues where it was: <out>/state.pt holds the full-precision weights, the optimiser, the loss scale and the step
 
   --task cpt   packed 2048-token blocks: <data>/train.bin, val_urdu.bin, val_english.bin (uint32)
   --task sft   <data>/sft_train.jsonl, sft_val.jsonl; ChatML, loss on assistant tokens only, same masking as sft.py
@@ -240,6 +241,12 @@ def save(hf, tok_src, out, sft):
     os.rename(tmp, out)
 
 
+def save_state(path, hf, opt, scaler, **extra):
+    """Everything a restart needs, in one file that is replaced in one operation: a kill while writing leaves the previous state intact."""
+    torch.save({"model": {k: v.detach().cpu() for k, v in hf.named_parameters()}, "opt": opt.state_dict(), "scaler": scaler.state_dict(), **extra}, path + ".tmp")
+    os.replace(path + ".tmp", path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", choices=["cpt", "sft"], required=True)
@@ -265,6 +272,7 @@ def main():
     ap.add_argument("--replay-blocks", type=int, default=2, help="SFT with --replay: windows of plain text per optimiser step, all GPUs together")
     ap.add_argument("--replay-len", type=int, default=1024, help="SFT with --replay: tokens per window")
     ap.add_argument("--keep-at", default="", help="also keep the model at these shares of training, e.g. 0.5,0.75 -> <out>/ckpt_050, <out>/ckpt_075")
+    ap.add_argument("--resume", action="store_true", help="write <out>/state.pt every --save-every minutes and continue from it if it exists; does nothing if <out>/final exists")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--optim", choices=["bnb", "torch"], default="bnb")
     ap.add_argument("--init-scale", type=float, default=2.0 ** 15, help="first fp16 loss scale; it halves after an overflow and doubles after 500 clean steps")
@@ -273,6 +281,9 @@ def main():
     args = ap.parse_args()
 
     world, rank = int(os.environ.get("WORLD_SIZE", 1)), int(os.environ.get("RANK", 0))
+    if args.resume and not args.check and os.path.exists(os.path.join(args.out, "run_info.json")):
+        print("already finished:", args.out, flush=True)
+        return
     cuda = torch.cuda.is_available()
     dev = torch.device("cuda", int(os.environ.get("LOCAL_RANK", 0))) if cuda else torch.device("cpu")
     if cuda:
@@ -327,6 +338,21 @@ def main():
     scaler = torch.amp.GradScaler(dev.type, init_scale=args.init_scale, growth_interval=500, enabled=cuda)
     os.makedirs(args.out, exist_ok=True)
     steps = min(data.steps, args.max_steps or 10 ** 9)
+    state_path, state = os.path.join(args.out, "state.pt"), None
+    same = {k: v for k, v in vars(args).items() if k not in ("eval_every", "save_every", "micro_tokens", "no_compile", "resume")}   # what must not change in a restart
+    if args.resume and os.path.exists(state_path):
+        state = torch.load(state_path, map_location="cpu", weights_only=False)
+        if state["same"] != same or state["steps"] != steps:
+            raise SystemExit(f"{state_path} belongs to a run with other settings: {state['same']}, {state['steps']} steps")
+        with torch.no_grad():
+            for k, p in params:
+                p.copy_(state["model"][k])
+        opt.load_state_dict(state["opt"])
+        scaler.load_state_dict(state["scaler"])
+        if rank == 0:                                   # the steps after the saved one are done again, so their log rows go
+            path = os.path.join(args.out, "log_0.jsonl")
+            rows = [l for l in open(path) if json.loads(l).get("step", json.loads(l).get("kept", 0)) <= state["i"]]
+            open(path, "w").writelines(rows)
     log = open(os.path.join(args.out, f"log_{rank}.jsonl"), "a") if rank == 0 else None
 
     def say(d):
@@ -355,9 +381,14 @@ def main():
     say({"args": vars(args), "steps_available": data.steps, "world": world, "rows_dropped": getattr(data, "dropped", 0), "replay_share": getattr(data, "replay_share", 0),
          "gpu": torch.cuda.get_device_name(0) if cuda else "cpu"})
     keep = sorted(float(x) for x in args.keep_at.split(",") if x.strip())
-    evaluate(0)
+    if state is None:
+        evaluate(0)
     t0 = last_eval = last_save = last_log = time.time()
     seen, run, run_n, i = 0, 0.0, 0, 0
+    if state is not None:
+        i, run, run_n, keep, t0 = state["i"], state["run"], state["run_n"], state["keep"], t0 - state["seconds"]
+        say({"resumed": i})
+        state = None
     while i < steps:
         p = i / steps
         if args.hours:
@@ -403,7 +434,9 @@ def main():
             evaluate(i)
             last_eval = time.time()
         if due[1] > 0:
-            if rank == 0:
+            if rank == 0 and args.resume:
+                save_state(state_path, hf, opt, scaler, i=i, run=run, run_n=run_n, keep=keep, seconds=time.time() - t0, steps=steps, same=same)
+            elif rank == 0:
                 save(hf, args.init, os.path.join(args.out, "ckpt"), args.task == "sft")
             last_save = time.time()
             say({"saved": i})
@@ -412,6 +445,8 @@ def main():
         save(hf, args.init, os.path.join(args.out, "final"), args.task == "sft")
         rows = [json.loads(l) for l in open(os.path.join(args.out, "log_0.jsonl"))]
         json.dump({"args": vars(args), "steps": i, "minutes": round((time.time() - t0) / 60, 1), "world": world, "log": rows}, open(os.path.join(args.out, "run_info.json"), "w"), indent=1)
+        if os.path.exists(state_path):
+            os.remove(state_path)
         print("TRAIN DONE", flush=True)
     if world > 1:
         dist.destroy_process_group()

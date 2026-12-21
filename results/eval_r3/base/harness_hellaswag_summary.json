@@ -1,0 +1,12 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "limit": null,
+  "hellaswag": {
+    "shots": 10,
+    "sample_len": 10042,
+    "acc,none": 0.4004182433778132,
+    "acc_stderr,none": 0.00488981748973968,
+    "acc_norm,none": 0.5137422824138618,
+    "acc_norm_stderr,none": 0.004987896411703671
+  }
+}

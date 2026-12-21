@@ -1,0 +1,20 @@
+{
+  "model": "/vol/runs/cpt3/final",
+  "mode": "base",
+  "en-ur": {
+    "n": 1009,
+    "chrf++": 14.22,
+    "spbleu_or_bleu": 1.51,
+    "output_in_target_language": 0.987,
+    "hit_max_tokens": 914,
+    "comet22": 0.4881
+  },
+  "ur-en": {
+    "n": 1009,
+    "chrf++": 12.28,
+    "spbleu_or_bleu": 0.43,
+    "output_in_target_language": 0.843,
+    "hit_max_tokens": 1009,
+    "comet22": 0.4626
+  }
+}

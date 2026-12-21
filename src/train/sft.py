@@ -105,6 +105,7 @@ def main():
     ap.add_argument("--micro-batch", type=int, default=1,
                     help="per-GPU sequences; 4 x 1024 tokens OOMs a 16 GB T4 (fp32 logits over a 152k vocab)")
     ap.add_argument("--global-batch", type=int, default=64, help="sequences per optimizer step")
+    ap.add_argument("--no-checkpointing", action="store_true", help="keep activations in memory instead of recomputing them: same gradients, faster, needs a 40 GB GPU")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--limit", type=int, default=None, help="smoke test only: train on the N longest rows")
     ap.add_argument("--max-steps", type=int, default=None, help="smoke test only")
@@ -137,7 +138,7 @@ def main():
         output_dir=args.out, per_device_train_batch_size=args.micro_batch, per_device_eval_batch_size=args.micro_batch,
         gradient_accumulation_steps=accum, max_steps=steps, learning_rate=args.lr, weight_decay=0.0,
         max_grad_norm=1.0, optim="adamw_bnb_8bit" if torch.cuda.is_available() else "adamw_torch",
-        bf16=bf16, fp16=torch.cuda.is_available() and not bf16, gradient_checkpointing=True,
+        bf16=bf16, fp16=torch.cuda.is_available() and not bf16, gradient_checkpointing=not args.no_checkpointing,
         eval_strategy="steps", eval_steps=max(1, steps // 10), logging_steps=10, save_strategy="no",
         report_to=["wandb"] if args.wandb else [], seed=args.seed, data_seed=args.seed,
         **by_length, remove_unused_columns=False, ddp_find_unused_parameters=False, run_name=os.path.basename(args.out))

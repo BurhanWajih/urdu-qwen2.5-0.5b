@@ -1,0 +1,24 @@
+{"id": "p01", "lang1": "ur", "lang2": "ur", "turn1": "مجھے صبح جلدی اٹھنے کے تین طریقے بتائیں۔", "turn2": "ان میں سے سب سے آسان طریقہ کون سا ہے اور کیوں؟", "author": "claude-draft"}
+{"id": "p02", "lang1": "ur", "lang2": "ur", "turn1": "گھر میں دہی جمانے کا طریقہ بتائیں۔", "turn2": "اگر دہی کھٹا ہو جائے تو کیا کروں؟", "author": "claude-draft"}
+{"id": "p03", "lang1": "ur", "lang2": "ur", "turn1": "میرے چھوٹے بھائی کو ریاضی سے ڈر لگتا ہے۔ میں اس کی مدد کیسے کروں؟", "turn2": "یہ بات دو جملوں میں مختصر کر کے لکھیں۔", "author": "claude-draft"}
+{"id": "p04", "lang1": "ur", "lang2": "ur", "turn1": "زلزلہ کیوں آتا ہے؟", "turn2": "زلزلے کے دوران گھر کے اندر کیا کرنا چاہیے؟", "author": "claude-draft"}
+{"id": "p05", "lang1": "ur", "lang2": "ur", "turn1": "ہمسائے کے لیے عید کا ایک مختصر پیغام لکھیں۔", "turn2": "اسے تھوڑا زیادہ رسمی بنا دیں۔", "author": "claude-draft"}
+{"id": "p06", "lang1": "ur", "lang2": "ur", "turn1": "لوہے کو زنگ کیوں لگتا ہے؟", "turn2": "اسے زنگ سے کیسے بچایا جا سکتا ہے؟", "author": "claude-draft"}
+{"id": "p07", "lang1": "en", "lang2": "en", "turn1": "Give me three tips for a job interview.", "turn2": "Which of these matters most for a first job, and why?", "author": "claude-draft"}
+{"id": "p08", "lang1": "en", "lang2": "en", "turn1": "Why do leaves change colour in autumn?", "turn2": "Explain that again so a six-year-old can understand it.", "author": "claude-draft"}
+{"id": "p09", "lang1": "en", "lang2": "en", "turn1": "Write a short email asking my landlord to fix a leaking tap.", "turn2": "Make it more polite and add that I am home after 5 pm.", "author": "claude-draft"}
+{"id": "p10", "lang1": "en", "lang2": "en", "turn1": "How are a frog and a toad different?", "turn2": "Which of the two needs to stay closer to water?", "author": "claude-draft"}
+{"id": "p11", "lang1": "en", "lang2": "en", "turn1": "Suggest a simple dinner I can make with eggs and potatoes.", "turn2": "I do not have any oil. How should I change it?", "author": "claude-draft"}
+{"id": "p12", "lang1": "en", "lang2": "en", "turn1": "Name two advantages of living in a small town.", "turn2": "Now name two disadvantages.", "author": "claude-draft"}
+{"id": "p13", "lang1": "ur", "lang2": "en", "turn1": "پودوں کو پانی دینے کا بہترین وقت کون سا ہے؟", "turn2": "Please explain your answer again in English.", "author": "claude-draft"}
+{"id": "p14", "lang1": "ur", "lang2": "en", "turn1": "بچوں کو موبائل فون سے دور رکھنے کے لیے کیا کیا جائے؟", "turn2": "Can you give me one more idea, in English this time?", "author": "claude-draft"}
+{"id": "p15", "lang1": "ur", "lang2": "en", "turn1": "سردیوں میں جلد خشک کیوں ہو جاتی ہے؟", "turn2": "My friend only reads English. What should I tell her to do about it?", "author": "claude-draft"}
+{"id": "p16", "lang1": "ur", "lang2": "en", "turn1": "میں اپنے شہر میں کتابوں کی دکان کھولنا چاہتا ہوں۔ پہلا قدم کیا ہونا چاہیے؟", "turn2": "What are the main risks of this plan?", "author": "claude-draft"}
+{"id": "p17", "lang1": "ur", "lang2": "en", "turn1": "سائیکل چلانے کے کیا فائدے ہیں؟", "turn2": "Summarise that in one English sentence.", "author": "claude-draft"}
+{"id": "p18", "lang1": "ur", "lang2": "en", "turn1": "رات کو نیند نہ آئے تو کیا کرنا چاہیے؟", "turn2": "How many hours should an adult sleep?", "author": "claude-draft"}
+{"id": "p19", "lang1": "en", "lang2": "ur", "turn1": "What should I pack for a two-day trip to the mountains?", "turn2": "یہی بات اردو میں بتائیں۔", "author": "claude-draft"}
+{"id": "p20", "lang1": "en", "lang2": "ur", "turn1": "How does a refrigerator keep food cold?", "turn2": "آسان اردو میں سمجھائیں کہ بجلی چلی جائے تو کھانا کیسے بچایا جائے۔", "author": "claude-draft"}
+{"id": "p21", "lang1": "en", "lang2": "ur", "turn1": "Give me two ideas for a school science project.", "turn2": "پہلے خیال کے لیے کون سا سامان چاہیے ہوگا؟", "author": "claude-draft"}
+{"id": "p22", "lang1": "en", "lang2": "ur", "turn1": "Why is it important to save water?", "turn2": "گھر میں پانی بچانے کے دو طریقے بتائیں۔", "author": "claude-draft"}
+{"id": "p23", "lang1": "en", "lang2": "ur", "turn1": "Write a thank-you note to my teacher.", "turn2": "اب یہ پیغام اردو میں لکھیں۔", "author": "claude-draft"}
+{"id": "p24", "lang1": "en", "lang2": "ur", "turn1": "What makes a good friend?", "turn2": "اگر دوست ناراض ہو جائے تو اسے کیسے منایا جائے؟", "author": "claude-draft"}

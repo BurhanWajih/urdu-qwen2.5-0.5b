@@ -1,0 +1,10 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "mode": "chat",
+  "n": 300,
+  "rouge1": 5.6,
+  "rouge2": 0.85,
+  "rougeL": 3.94,
+  "chrf": 7.32,
+  "hit_max_tokens": 272
+}

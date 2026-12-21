@@ -1,0 +1,12 @@
+{
+  "model": "/vol/runs/cpt3/final",
+  "limit": null,
+  "hellaswag": {
+    "shots": 10,
+    "sample_len": 10042,
+    "acc,none": 0.37353116908982276,
+    "acc_stderr,none": 0.004827526584889683,
+    "acc_norm,none": 0.4642501493726349,
+    "acc_norm_stderr,none": 0.004977010670436553
+  }
+}

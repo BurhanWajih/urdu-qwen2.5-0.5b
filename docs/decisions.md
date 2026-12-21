@@ -212,7 +212,7 @@ Two causes: only 60M tokens of CPT, and 9,844 machine-translated Alpaca answers 
 
 Outcome (2026-12-21): the model of D18 (`sft_v3_s42`) replaces the one of D17 in the demo and is public as `hammad911/qwen2.5-0.5b-urdu-final-v2`; the model of D17 stays public.
 Test scores against D17: unseen Urdu news 0.691 against 0.727 bits/byte; FLORES chrF++ 29.0 against 26.4 into Urdu and 35.9 against 33.6 into English (COMET 0.649 against 0.582 and 0.736
-against 0.710); XL-Sum ROUGE-L 24.8 against 23.4, with 3 against 48 of 300 summaries at the length limit; 0 against 7 judge answers at the length limit. Worse: English 0.984 against 0.910 bits/byte; the stage-2 CPT checkpoint alone is at 0.890, so most of that loss comes from SFT v3.
+against 0.710); XL-Sum ROUGE-L 24.8 against 23.4, with 37 against 48 of 300 summaries at the length limit (first written here as 3, a copying error; all 223 other copied numbers match the raw files); 0 against 7 judge answers at the length limit. Worse: English 0.984 against 0.910 bits/byte; the stage-2 CPT checkpoint alone is at 0.890, so most of that loss comes from SFT v3.
 gpt-oss-20b, both orders, 64 prompts: win rate 62% [52, 72] against D17 (72% on Urdu prompts, 52% on English ones), 75% [65, 84] against Instruct (31 of 32 Urdu prompts won), 82% [74, 89] against Base.
 The side-by-side reading of the 64 answers (`scripts/compare_answers.py`) favoured it too: fewer loops (3 against 10) and more natural Urdu, though facts are still often wrong.
 Facts (`src/eval/facts.py`, 60 held-out questions): 24 right from memory against 8, 37 against 25 with Wikipedia lookup. But 24 of the 60 resemble a teacher-written training row (all content words in its question and the answer in its reply; `results/facts/test_overlap_sft_v3.json`); on the other 36 the score is 8 against 3 from memory and 17 against 16 with lookup, so most of the gain from memory comes from those near-copies.
@@ -241,6 +241,39 @@ checkpoint and 0.831 for Base, and only even with Instruct on English judge prom
   (3) FLORES chrF++ in both directions and XL-Sum ROUGE-L are each at most 0.5 below those of D18 (29.0, 35.9, 24.8), (4) gpt-oss-20b, in both orders on the 64 judge prompts, gives it
   at least 50% against the model of D18, and (5) a side-by-side reading of the 64 answers shows no new kind of failure. Otherwise the model of D18 stays, and this round is reported as it is.
 - Judges as in D18: gpt-oss-20b against Base, Instruct and the model of D18; gpt-oss-120b (100 requests a day) against Instruct, over two days.
+
+Correction (2026-12-21, 20:30 PKT, before any training of round 3). The count above assumed that stage 2 was prepared with 100M tokens. It was prepared with 120M (its log lists 3,662 steps
+of 32,768 tokens) and stopped by the clock after 1,763 steps, so it trained on 57.8M of them. With 100M, stage 3 would have trained again on text that stage 2 had seen. We rebuilt the
+stage-2 mix with 120M: it has exactly 3,662 steps, and the loss on its blocks follows the Kaggle training log (correlation 0.65 over 60 windows, 0.02 for control blocks;
+`tests/check_stage2_order.py`). Stage 3 now takes everything that was never trained on: the documents after those of stage 2 (about 80M Urdu tokens) and the blocks of the stage-2 mix that
+were never reached (about 47M Urdu and 16M English tokens), about 180M tokens in all at 70% Urdu. The rest is unchanged: 30% English, 24M closing tokens, learning rate 4e-5, 32,768 tokens
+per step, warmup 20 steps, final rate 6% of the peak. The run uses an H100, which is cheaper per token than the A100 (89,700 against 36,600 tokens/s at 1.96 times the price); all evaluations stay on one A100 (D20).
+
+Result of the choice among the arms (2026-12-21, 21:33 PKT): no arm qualifies. Scores against D18 on the development prompts, Urdu (108) / English (40): A 0.34 / 0.38, B after one epoch 0.38 / 0.36,
+B after two 0.38 / 0.56, C 0.38 / 0.36; the Urdu score had to be at least 0.45. Under the rule above, the model of D18 stays. The answers show no bug: the arms write correct Urdu but follow
+instructions less well than D18 (generic lists, letters that make no sense); they win on summaries. Setup note: the replay share came out at 23% of the trained tokens, above the 15-20% planned.
+One English development prompt (the snail riddle, 248 copies in SmolTalk) was in the training data of D18 but is filtered from v4, which favours D18 slightly. The teacher as a judge on this
+machine agrees with its Kaggle verdicts on 98 of 108 prompts, none reversed.
+
+Added after seeing these results (2026-12-21, 21:34 PKT), so not part of the plan above: arm E, the stage-3 checkpoint with the fine-tuning of D18 unchanged (SFT v3, learning rate 3e-5, 2 epochs) plus
+the replay of arm A. Reason: every arm changed the pretraining and the fine-tuning together, and the lighter fine-tuning is the likely cause of the losses. E is judged once on the same development
+prompts with the same threshold, and then has to pass the same rule for switching on the test sets, which no arm has been scored on. No further arm will be tried, whatever the result. Because E was
+added after looking at development results, its development score is a little optimistic; its test scores are not affected.
+
+Result of arm E (2026-12-21, 21:57 PKT, written before any arm was scored on a test set): Urdu 0.52 (41 wins, 30 ties, 37 losses), English 0.39 (7, 17, 16) against D18. Its Urdu score is above
+0.45 and it is the only arm that qualifies, so it is the candidate. It replaces D18 only if it meets all five conditions of the rule for switching. Next: its test scores, and those of A and C for
+the effect of replay (D20).
+
+Outcome (2026-12-21, 22:13 PKT): arm E meets all five conditions and replaces the model of D18. (1) English 0.953 bits/byte (D18 0.984). (2) Unseen Urdu news 0.566 (0.690). (3) FLORES chrF++ 29.5
+into Urdu and 37.6 into English (28.9, 35.6), XL-Sum ROUGE-L 25.1 (24.7). (4) gpt-oss-20b: 28 wins, 21 ties, 15 losses, 60% [50, 70]; the gain is on English prompts (67% [53, 80]), Urdu prompts are
+even (53% [39, 67]). (5) All 64 pairs of answers were read side by side by Claude, not by a native speaker: no new kind of failure. E loops on one prompt (a menu) and reverses the meaning in two Urdu
+summaries (ur-sum-03, ur-sum-06); D18 also loops (ur-chat-02, ur-chat-05) and also reverses a meaning (en-trans-03). Facts did not improve: 22 of 60 from memory (D18 21), 34 with lookup (D18 37).
+Replay (A against C) lowers English by 0.012 bits/byte and Urdu news by 0.016, both with intervals that exclude 0, and changes neither translation nor summaries detectably.
+Predictions: Urdu 0.57-0.58 (0.566, slightly better), English about 0.92 (0.953, worse than predicted), replay at least 0.01 on English (0.012, right).
+
+Added 2026-12-21, 22:21 PKT, after the switch: the benchmarks, which are not part of the rule, are worse for E than for D18: MMLU 35.3 (D18 40.6, Base 47.4), HellaSwag 46.8 (48.6, 51.4),
+Belebele 25.6 (34.3, 28.7), ARC-C 36.1 (36.4, 35.5). On Belebele E answers "A" almost every time, as the stage-3 checkpoint does on all 900 questions, and MMLU shows part of the same bias. The rule
+stands as it was fixed, but the report states this loss next to the gains. A better rule would have included one benchmark.
 
 ## D20 - What the report may call better in round 3, and the measurements added for the brief
 Decided 2026-12-21 (19:30 PKT), before any part of round 3 was run. D19 still decides which model is shipped. D20 decides what the report may call an improvement, and adds
@@ -289,3 +322,23 @@ measurements that the brief asks for and we lack. Numbers below come from files 
   - the stage-3 checkpoint reaches 0.54-0.56 bits/byte on unseen Urdu news;
   - the final model reaches 0.57-0.58 on Urdu and about 0.92 on English;
   - replay (A against C) lowers English bits per byte by 0.01 or more.
+
+## D21 - Q2 with seeds 43 and 44 on Modal, and how the three seeds are pooled
+Written 2026-12-21 23:53 PKT, after seed 43 had trained and its bits per byte had been printed, and before any translation, summary or judge-prompt result of seed 43 or any result of seed 44 was seen.
+
+- Seeds 43 and 44 run on a Modal A100 and not on Kaggle. Same script (`src/train/sft.py`), same data (sha256 of both files checked), same 496 steps of 64 sequences, same tests.
+  Different from seed 42: an A100 with bf16 instead of a T4 with fp16, 4 sequences at a time instead of 1, and activations kept in memory instead of recomputed. Within a seed, both arms use the same
+  hardware and settings, so every comparison of (b) with (a) is like for like. The CPT checkpoint is the public one; it scored 0.9050 bits per byte on unseen Urdu news here (0.9046 on Kaggle).
+- Pooling (`scripts/q2_seeds.py`): the mean of the three differences, with a 95% interval from resampling the test items, the same resample for every seed. Better or worse needs the same sign in all three
+  seeds, an interval that excludes 0 (both from D20) and a mean change above the D20 margin. The interval covers the choice of test items; the spread between seeds is reported next to it.
+- The judge is not run on seeds 43 and 44: the free quota of the judge used for Q2 (gpt-oss-120b) is 100 requests a day and one pair needs 128. The judge result of Q2 stays a one-seed result, and the report says so.
+- Budget: Hammad raised the limit from $25 to $29 of the $30 monthly credit for this.
+- Interruption: at 23:59 on 2026-12-21 Modal stopped all jobs, because the workspace had reached its own spending limit. Complete at that point: training of seed 43 (both arms) and the tests of (a) with seed 43.
+  Not complete: translation, summary and judge-prompt outputs of (b) with seed 43, and all of seed 44 (stopped at step 190 of 496, to be trained again from the start). Until all three seeds are complete,
+  the report uses seed 42 only and says so; no partial result of seeds 43 or 44 is reported.
+- Update, 2026-12-22 00:45: after Hammad raised the limit the jobs were restarted, and our own cost guard stopped them at $28.70. Seed 43 is complete. Seed 44 is trained and has bits per byte for both arms, but no
+  complete translation or summary scores. This changes the line above, after seeing the results: seed 43's summaries go the other way (-0.2 ROUGE-L against +1.6 for seed 42), so leaving seed 43 out would hide a result
+  that contradicts our own claim. Each metric is therefore reported for all the seeds that are complete for it. By the rule of D20 the summary gain is "no detectable difference", whatever seed 44 shows.
+- Update, 2026-12-22 01:00: the missing translation and summary tests of seed 44 were run (Hammad approved the cost; total $29.11). All three seeds are complete. By the rule of D20: Urdu BPB better (-0.123 [-0.127, -0.119]),
+  English BPB worse (+0.011 [0.010, 0.013]), chrF++ into Urdu better (+0.9 [0.6, 1.1]) and into English better (+2.4 [2.1, 2.8]), ROUGE-L no detectable difference (+1.6, -0.2, +1.1; mean +0.8, below the 1.0 margin and
+  not the same sign in every seed, although its interval [0.1, 1.5] excludes 0).

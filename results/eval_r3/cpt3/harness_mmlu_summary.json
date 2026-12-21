@@ -1,0 +1,10 @@
+{
+  "model": "/vol/runs/cpt3/final",
+  "limit": null,
+  "mmlu": {
+    "shots": 5,
+    "sample_len": 14042,
+    "acc,none": 0.3246688505910839,
+    "acc_stderr,none": 0.003904144253218062
+  }
+}

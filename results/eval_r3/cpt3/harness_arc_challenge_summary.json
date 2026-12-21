@@ -1,0 +1,12 @@
+{
+  "model": "/vol/runs/cpt3/final",
+  "limit": null,
+  "arc_challenge": {
+    "shots": 25,
+    "sample_len": 1172,
+    "acc,none": 0.3046075085324232,
+    "acc_stderr,none": 0.013449522109932485,
+    "acc_norm,none": 0.3387372013651877,
+    "acc_norm_stderr,none": 0.013830568927974334
+  }
+}

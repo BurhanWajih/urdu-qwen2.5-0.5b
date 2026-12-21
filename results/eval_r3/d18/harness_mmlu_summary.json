@@ -1,0 +1,10 @@
+{
+  "model": "/vol/kaggle_v2/sft3/final",
+  "limit": null,
+  "mmlu": {
+    "shots": 5,
+    "sample_len": 14042,
+    "acc,none": 0.40649480131035465,
+    "acc_stderr,none": 0.004066793816676401
+  }
+}

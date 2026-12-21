@@ -1,0 +1,65 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B",
+ "tag": "base",
+ "all": {
+  "n": 64,
+  "consistent": 41,
+  "detected_other": 8,
+  "detected_english": 28,
+  "detected_urdu": 22,
+  "detected_mixed": 6,
+  "rate": 0.641
+ },
+ "lang=ur": {
+  "n": 32,
+  "consistent": 16,
+  "detected_other": 6,
+  "detected_english": 3,
+  "detected_urdu": 21,
+  "detected_mixed": 2,
+  "rate": 0.5
+ },
+ "cat=qa": {
+  "n": 16,
+  "consistent": 11,
+  "detected_other": 3,
+  "detected_english": 10,
+  "detected_urdu": 3,
+  "rate": 0.688
+ },
+ "cat=summarization": {
+  "n": 16,
+  "consistent": 15,
+  "detected_urdu": 7,
+  "detected_mixed": 1,
+  "detected_english": 8,
+  "rate": 0.938
+ },
+ "cat=translation": {
+  "n": 16,
+  "consistent": 1,
+  "detected_urdu": 6,
+  "detected_other": 4,
+  "detected_mixed": 5,
+  "detected_english": 1,
+  "rate": 0.062
+ },
+ "cat=open_chat": {
+  "n": 16,
+  "consistent": 14,
+  "detected_urdu": 6,
+  "detected_english": 9,
+  "detected_other": 1,
+  "rate": 0.875
+ },
+ "lang=en": {
+  "n": 32,
+  "consistent": 25,
+  "detected_english": 25,
+  "detected_mixed": 4,
+  "detected_other": 2,
+  "detected_urdu": 1,
+  "rate": 0.781
+ },
+ "non_terminating": 45
+}

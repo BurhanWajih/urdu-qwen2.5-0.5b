@@ -1,0 +1,10 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "limit": null,
+  "mmlu": {
+    "shots": 5,
+    "sample_len": 14042,
+    "acc,none": 0.4698048711009828,
+    "acc_stderr,none": 0.004097616407977631
+  }
+}

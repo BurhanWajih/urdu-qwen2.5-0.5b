@@ -20,10 +20,11 @@ from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LABELS = ["X", "Y", "tie"]
+EVAL = "eval"                           # folder under results/ with the answers (--eval-dir)
 
 
 def answers(tag):
-    p = os.path.join(ROOT, "results", "eval", tag, "judge_answers.jsonl")
+    p = os.path.join(ROOT, "results", EVAL, tag, "judge_answers.jsonl")
     return {r["id"]: r for r in (json.loads(l) for l in open(p, encoding="utf-8"))}
 
 
@@ -33,17 +34,23 @@ def folder(x, y):
     return d
 
 
-def export(x, y, n, seed):
+def export(x, y, n, seed, urdu=None):
     ax, ay = answers(x), answers(y)
     ids = sorted(set(ax) & set(ay))
     rng = random.Random(seed)
-    ids = rng.sample(ids, min(n, len(ids)))
+    if urdu is None:
+        ids = rng.sample(ids, min(n, len(ids)))
+    else:                                         # a fixed number of Urdu prompts, the rest English (docs/decisions.md D20: 30 and 10)
+        ur, en = ([i for i in ids if ax[i]["lang"] == l] for l in ("ur", "en"))
+        ids = rng.sample(ur, urdu) + rng.sample(en, n - urdu)
+        rng.shuffle(ids)
+    sides = None if urdu is None else rng.sample([True, False] * ((len(ids) + 1) // 2), len(ids))     # each model is answer A in half of the rows
     key = {}
     with open(os.path.join(folder(x, y), "sheet.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["row", "prompt", "answer_A", "answer_B", "better (A/B/tie)", "notes"])
         for i, pid in enumerate(ids):
-            x_is_a = rng.random() < 0.5
+            x_is_a = rng.random() < 0.5 if sides is None else sides[i]
             a, b = (ax[pid], ay[pid]) if x_is_a else (ay[pid], ax[pid])
             w.writerow([i, ax[pid]["prompt"], a["answer"], b["answer"], "", ""])
             key[str(i)] = {"id": pid, "A": x if x_is_a else y, "B": y if x_is_a else x}
@@ -78,7 +85,7 @@ def cohen(a, b):
     return (po - pe) / (1 - pe) if pe < 1 else 1.0
 
 
-def agreement(x, y):
+def agreement(x, y, judge=""):
     d = folder(x, y)
     key = json.load(open(os.path.join(d, "key.json")))["rows"]
     raters = {}
@@ -94,7 +101,7 @@ def agreement(x, y):
         mc = t.most_common()
         return mc[0][0] if len(mc) == 1 or mc[0][1] > mc[1][1] else "tie"
     majority = {r: vote(t) for r, t in zip(rows, table)}
-    jpath = os.path.join(ROOT, "results", "judge", f"{x}__vs__{y}.json")
+    jpath = os.path.join(ROOT, "results", EVAL.replace("eval", "judge"), f"{x}__vs__{y}{'__' + judge if judge else ''}.json")
     jrows = {r["id"]: r["outcome"] for r in json.load(open(jpath))["rows"]} if os.path.exists(jpath) else {}
     jmap = {"win": "X", "loss": "Y", "tie": "tie"}
     both = [r for r in rows if key[r]["id"] in jrows]
@@ -109,7 +116,7 @@ def agreement(x, y):
     if both:
         res["judge_vs_human_accuracy"] = round(sum(h == j for h, j in zip(human_lab, judge_lab)) / len(both), 3)
         res["judge_vs_human_cohen_kappa"] = round(cohen(human_lab, judge_lab), 3)
-    json.dump(res, open(os.path.join(d, "agreement.json"), "w"), indent=1)
+    json.dump(res, open(os.path.join(d, f"agreement{'__' + judge if judge else ''}.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))
 
 
@@ -119,9 +126,14 @@ def main():
     ap.add_argument("--pair", required=True)
     ap.add_argument("--n", type=int, default=40)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--urdu", type=int, default=None, help="export: exactly this many Urdu prompts among the --n")
+    ap.add_argument("--eval-dir", default="eval", help="folder under results/ that holds the answers")
+    ap.add_argument("--judge", default="", help="agreement: suffix of the judge file, e.g. gpt-oss-20b (default: the main judge)")
     args = ap.parse_args()
+    global EVAL
+    EVAL = args.eval_dir
     x, y = args.pair.split(":")
-    export(x, y, args.n, args.seed) if args.cmd == "export" else agreement(x, y)
+    export(x, y, args.n, args.seed, args.urdu) if args.cmd == "export" else agreement(x, y, args.judge)
 
 
 if __name__ == "__main__":

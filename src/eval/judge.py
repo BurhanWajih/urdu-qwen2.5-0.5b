@@ -35,8 +35,9 @@ import numpy as np
 import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROUND = os.environ.get("JUDGE_ROUND", "")       # "_r3": read results/eval_r3 and write results/judge_r3 (docs/decisions.md D20)
 URL = "https://api.groq.com/openai/v1/chat/completions"
-CACHE = os.path.join(ROOT, "results", "judge", "cache.jsonl")
+CACHE = os.path.join(ROOT, "results", "judge" + ROUND, "cache.jsonl")
 MAIN_JUDGE = "openai/gpt-oss-120b"
 
 RUBRIC = """You are an expert bilingual (Urdu and English) evaluator. Compare two assistant answers to the
@@ -68,7 +69,7 @@ def api_key():
 
 
 def load_answers(tag):
-    path = os.path.join(ROOT, "results", "eval", tag, "judge_answers.jsonl")
+    path = os.path.join(ROOT, "results", "eval" + ROUND, tag, "judge_answers.jsonl")
     return {r["id"]: r for r in (json.loads(l) for l in open(path, encoding="utf-8"))}
 
 
@@ -267,7 +268,7 @@ def main():
         results[pair] = res
         other = "" if args.judge_model == MAIN_JUDGE else "__" + args.judge_model.split("/")[-1]
         res["judge"] = args.judge_model
-        out = os.path.join(ROOT, "results", "judge", f"{x}__vs__{y}{other}.json")
+        out = os.path.join(ROOT, "results", "judge" + ROUND, f"{x}__vs__{y}{other}.json")
         json.dump(res | {"rows": rows}, open(out, "w"), indent=1, ensure_ascii=False)
         print(f"{x} vs {y}: {res.get('all')}  judged {len(rows)}/{len(ids)}  "
               f"position-inconsistency {res['position_inconsistency']}", flush=True)

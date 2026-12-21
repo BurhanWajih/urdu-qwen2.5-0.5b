@@ -1,0 +1,12 @@
+{
+  "model": "/vol/runs/sft_e/final",
+  "limit": null,
+  "belebele_urd_Arab": {
+    "shots": 5,
+    "sample_len": 900,
+    "acc,none": 0.25555555555555554,
+    "acc_stderr,none": 0.014547185072254271,
+    "acc_norm,none": 0.25555555555555554,
+    "acc_norm_stderr,none": 0.014547185072254271
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "model": "/vol/runs/cpt3/final",
+  "mode": "base",
+  "n": 300,
+  "rouge1": 23.23,
+  "rouge2": 6.11,
+  "rougeL": 17.64,
+  "chrf": 22.86,
+  "hit_max_tokens": 259
+}

@@ -1,0 +1,12 @@
+{
+  "model": "/vol/runs/sft_e/final",
+  "limit": null,
+  "hellaswag": {
+    "shots": 10,
+    "sample_len": 10042,
+    "acc,none": 0.38488348934475203,
+    "acc_stderr,none": 0.0048557335685402575,
+    "acc_norm,none": 0.4684325831507668,
+    "acc_norm_stderr,none": 0.004979826829400765
+  }
+}

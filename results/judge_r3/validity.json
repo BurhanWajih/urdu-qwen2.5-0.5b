@@ -1,0 +1,314 @@
+{
+ "judge": "gpt-oss-20b",
+ "d18:instruct": {
+  "median_words": {
+   "d18": 54.0,
+   "instruct": 139.5
+  },
+  "longer_answer_won": "11 of 54 decided",
+  "all": {
+   "n": 64,
+   "raw": 0.688,
+   "raw_ci95": [
+    0.586,
+    0.789
+   ],
+   "equal_length": 0.584,
+   "equal_length_ci95": [
+    0.443,
+    0.743
+   ],
+   "log_odds_per_sd_of_words": -0.59,
+   "log_odds_ci95": [
+    -1.146,
+    -0.049
+   ]
+  },
+  "ur": {
+   "n": 32,
+   "raw": 0.922,
+   "raw_ci95": [
+    0.859,
+    0.984
+   ],
+   "equal_length": 0.946,
+   "equal_length_ci95": [
+    0.846,
+    0.992
+   ],
+   "log_odds_per_sd_of_words": 0.24,
+   "log_odds_ci95": [
+    -0.481,
+    0.942
+   ]
+  },
+  "en": {
+   "n": 32,
+   "raw": 0.453,
+   "raw_ci95": [
+    0.281,
+    0.609
+   ],
+   "equal_length": 0.424,
+   "equal_length_ci95": [
+    0.243,
+    0.613
+   ],
+   "log_odds_per_sd_of_words": -0.26,
+   "log_odds_ci95": [
+    -0.989,
+    0.474
+   ]
+  }
+ },
+ "d18:base": {
+  "median_words": {
+   "d18": 54.0,
+   "base": 129.0
+  },
+  "longer_answer_won": "11 of 50 decided",
+  "all": {
+   "n": 64,
+   "raw": 0.812,
+   "raw_ci95": [
+    0.734,
+    0.891
+   ],
+   "equal_length": 0.766,
+   "equal_length_ci95": [
+    0.634,
+    0.883
+   ],
+   "log_odds_per_sd_of_words": -0.32,
+   "log_odds_ci95": [
+    -0.918,
+    0.163
+   ]
+  },
+  "ur": {
+   "n": 32,
+   "raw": 0.953,
+   "raw_ci95": [
+    0.891,
+    1.0
+   ],
+   "equal_length": 0.956,
+   "equal_length_ci95": [
+    0.892,
+    0.996
+   ],
+   "log_odds_per_sd_of_words": 0.08,
+   "log_odds_ci95": [
+    -1.301,
+    1.042
+   ]
+  },
+  "en": {
+   "n": 32,
+   "raw": 0.672,
+   "raw_ci95": [
+    0.547,
+    0.797
+   ],
+   "equal_length": 0.6,
+   "equal_length_ci95": [
+    0.391,
+    0.791
+   ],
+   "log_odds_per_sd_of_words": -0.37,
+   "log_odds_ci95": [
+    -0.959,
+    0.2
+   ]
+  }
+ },
+ "e:d18": {
+  "median_words": {
+   "e": 59.5,
+   "d18": 54.0
+  },
+  "longer_answer_won": "18 of 40 decided",
+  "all": {
+   "n": 64,
+   "raw": 0.602,
+   "raw_ci95": [
+    0.5,
+    0.695
+   ],
+   "equal_length": 0.6,
+   "equal_length_ci95": [
+    0.495,
+    0.695
+   ],
+   "log_odds_per_sd_of_words": 0.04,
+   "log_odds_ci95": [
+    -0.844,
+    0.402
+   ]
+  },
+  "ur": {
+   "n": 32,
+   "raw": 0.531,
+   "raw_ci95": [
+    0.391,
+    0.672
+   ],
+   "equal_length": 0.533,
+   "equal_length_ci95": [
+    0.404,
+    0.686
+   ],
+   "log_odds_per_sd_of_words": -0.14,
+   "log_odds_ci95": [
+    -0.603,
+    0.679
+   ]
+  },
+  "en": {
+   "n": 32,
+   "raw": 0.672,
+   "raw_ci95": [
+    0.531,
+    0.797
+   ],
+   "equal_length": 0.669,
+   "equal_length_ci95": [
+    0.529,
+    0.799
+   ],
+   "log_odds_per_sd_of_words": 0.05,
+   "log_odds_ci95": [
+    -1.425,
+    0.503
+   ]
+  }
+ },
+ "e:instruct": {
+  "median_words": {
+   "e": 59.5,
+   "instruct": 139.5
+  },
+  "longer_answer_won": "14 of 53 decided",
+  "all": {
+   "n": 64,
+   "raw": 0.695,
+   "raw_ci95": [
+    0.586,
+    0.789
+   ],
+   "equal_length": 0.589,
+   "equal_length_ci95": [
+    0.445,
+    0.714
+   ],
+   "log_odds_per_sd_of_words": -0.85,
+   "log_odds_ci95": [
+    -1.575,
+    -0.378
+   ]
+  },
+  "ur": {
+   "n": 32,
+   "raw": 0.906,
+   "raw_ci95": [
+    0.797,
+    0.984
+   ],
+   "equal_length": 0.809,
+   "equal_length_ci95": [
+    0.429,
+    0.983
+   ],
+   "log_odds_per_sd_of_words": -0.64,
+   "log_odds_ci95": [
+    -5.145,
+    0.467
+   ]
+  },
+  "en": {
+   "n": 32,
+   "raw": 0.484,
+   "raw_ci95": [
+    0.344,
+    0.641
+   ],
+   "equal_length": 0.465,
+   "equal_length_ci95": [
+    0.312,
+    0.642
+   ],
+   "log_odds_per_sd_of_words": -0.37,
+   "log_odds_ci95": [
+    -1.005,
+    0.473
+   ]
+  },
+  "kappa_with_gpt-oss-120b": {
+   "n": 50,
+   "same": 0.82,
+   "opposite": 2,
+   "kappa": 0.661
+  }
+ },
+ "e:base": {
+  "median_words": {
+   "e": 59.5,
+   "base": 129.0
+  },
+  "longer_answer_won": "9 of 50 decided",
+  "all": {
+   "n": 64,
+   "raw": 0.828,
+   "raw_ci95": [
+    0.75,
+    0.898
+   ],
+   "equal_length": 0.769,
+   "equal_length_ci95": [
+    0.646,
+    0.88
+   ],
+   "log_odds_per_sd_of_words": -0.48,
+   "log_odds_ci95": [
+    -1.275,
+    0.09
+   ]
+  },
+  "ur": {
+   "n": 32,
+   "raw": 0.906,
+   "raw_ci95": [
+    0.828,
+    0.969
+   ],
+   "equal_length": 0.894,
+   "equal_length_ci95": [
+    0.78,
+    0.966
+   ],
+   "log_odds_per_sd_of_words": -0.14,
+   "log_odds_ci95": [
+    -0.715,
+    0.58
+   ]
+  },
+  "en": {
+   "n": 32,
+   "raw": 0.75,
+   "raw_ci95": [
+    0.625,
+    0.859
+   ],
+   "equal_length": 0.668,
+   "equal_length_ci95": [
+    0.48,
+    0.845
+   ],
+   "log_odds_per_sd_of_words": -0.53,
+   "log_odds_ci95": [
+    -2.055,
+    0.199
+   ]
+  }
+ }
+}

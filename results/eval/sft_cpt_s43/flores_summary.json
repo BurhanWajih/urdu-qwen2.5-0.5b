@@ -1,0 +1,20 @@
+{
+  "model": "/vol/runs/q2/sft_cpt_s43/final",
+  "mode": "chat",
+  "en-ur": {
+    "n": 1009,
+    "chrf++": 13.13,
+    "spbleu_or_bleu": 1.21,
+    "output_in_target_language": 0.979,
+    "hit_max_tokens": 153,
+    "comet22": 0.383
+  },
+  "ur-en": {
+    "n": 1009,
+    "chrf++": 23.44,
+    "spbleu_or_bleu": 2.69,
+    "output_in_target_language": 0.995,
+    "hit_max_tokens": 28,
+    "comet22": 0.5923
+  }
+}

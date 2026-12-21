@@ -1,8 +1,8 @@
-"""Upload trained models to the Hugging Face Hub (run on Kaggle, where the weights are; HF_TOKEN from Kaggle Secrets).
+"""Upload trained models to the Hugging Face Hub (run where the weights are: Kaggle, or Modal for the final model; HF_TOKEN from the environment).
 Each repo is created PRIVATE unless --public is given. Only the model folder and the model card are uploaded, never the corpus.
 Usage: python scripts/push_hf.py --user <hf-username> --models runs/sft_cpt_s42/final:qwen2.5-0.5b-urdu-cpt-sft ... [--public] [--dry-run]
 """
-import argparse, glob, json, os, shutil, tempfile
+import argparse, functools, glob, json, os, shutil, tempfile
 
 ALLOWED = {"config.json", "generation_config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json", "chat_template.jinja",
            "vocab.json", "merges.txt", "special_tokens_map.json", "added_tokens.json"}
@@ -13,10 +13,13 @@ ABOUT = {"cpt_full": "Qwen2.5-0.5B after continued pretraining on {mix}. A base 
                       "The first final model of the project.",
          "sft_v3": "Qwen2.5-0.5B after two stages of continued pretraining (60M tokens at 70% Urdu, then 58M more tokens at 75% Urdu), "
                    "then supervised fine-tuning on 51,600 bilingual ChatML examples, most of them written in Urdu by an open teacher model. "
-                   "The final model of the project, used in its demo."}
+                   "The second final model of the project; `qwen2.5-0.5b-urdu-final-v3` replaces it.",
+         "sft_e": "Qwen2.5-0.5B after three stages of continued pretraining (about 298M tokens, roughly 70% Urdu), then supervised fine-tuning on 51,600 bilingual "
+                  "ChatML examples with pretraining text mixed in (replay, 25% of the tokens). The final model of the project, used in its demo."}
 
 def card(path, repo, kind):
-    share = "70% Urdu / 30% English" if ("ur70" in path or "cpt70" in path or kind in ("sft_final", "sft_v3")) else "50% Urdu / 50% English"
+    share = "70% Urdu / 30% English" if ("ur70" in path or "cpt70" in path or kind in ("sft_final", "sft_v3", "sft_e")) else "50% Urdu / 50% English"
+    if kind == "sft_e": return card_e(repo)
     scores = ""
     tag = path.split("/")[1]
     tag = {"cpt_full_ur50_10000000": "cpt_ur50", "cpt_full_ur70_10000000": "cpt_ur70", "cpt_full_ur70_60000000": "cpt_ur70_60M"}.get(tag, tag)
@@ -71,6 +74,54 @@ A 0.5B research model trained with one seed. It states wrong facts confidently a
 medical, legal, religious or other important questions.{english}
 """
 
+def card_e(repo):
+    """The final model (docs/decisions.md D19): scores are read from results/eval_r3 and results/judge_r3, one A100 for every model."""
+    R = lambda *p: json.load(open(os.path.join("results", *p), encoding="utf-8"))
+    cols = (("base", "Base"), ("instruct", "Instruct"), ("d18", "v2"), ("e", "This model (v3)"))
+    ev = lambda f, *k: [functools.reduce(lambda d, x: d[x], k, R("eval_r3", t, f)) for t, _ in cols]
+    rows = [("Urdu, unseen 2026 news, bits per byte (lower is better)", ev("bpb_urdu_heldout_news_clean.json", "bpb"), "{:.3f}"), ("Urdu perplexity (lower is better)", ev("bpb_urdu_heldout_news_clean.json", "token_ppl"), "{:.2f}"),
+            ("English web text, bits per byte (lower is better)", ev("bpb_english.json", "bpb"), "{:.3f}"), ("FLORES English to Urdu, chrF++", ev("flores_summary.json", "en-ur", "chrf++"), "{:.1f}"),
+            ("FLORES Urdu to English, chrF++", ev("flores_summary.json", "ur-en", "chrf++"), "{:.1f}"), ("XL-Sum Urdu, ROUGE-L", ev("xlsum_summary.json", "rougeL"), "{:.1f}"),
+            ("MMLU, %", [100 * v for v in ev("harness_mmlu_summary.json", "mmlu", "acc,none")], "{:.1f}"), ("HellaSwag, %", [100 * v for v in ev("harness_hellaswag_summary.json", "hellaswag", "acc_norm,none")], "{:.1f}")]
+    t = "| |" + "".join(f" {n} |" for _, n in cols) + "\n|---|" + "---|" * len(cols) + "\n" + "".join(f"| {n} |" + "".join(f" {f.format(x)} |" for x in v) + "\n" for n, v, f in rows)
+    j = R("judge_r3", "e__vs__instruct__gpt-oss-20b.json"); g = lambda k: f"{j[k]['win']} wins, {j[k]['tie']} ties, {j[k]['loss']} losses"
+    return f"""---
+base_model: Qwen/Qwen2.5-0.5B
+language: [ur, en]
+library_name: transformers
+pipeline_tag: text-generation
+---
+# {repo.split('/')[-1]}
+
+{ABOUT['sft_e']} Made for a university course project (CS 417).
+
+## Results
+{t}
+An LLM judge (gpt-oss-20b, both answer orders) on our 64 prompts, against Qwen2.5-0.5B-Instruct: {g('lang=ur')} on the 32 Urdu prompts, {g('lang=en')} on the 32 English ones.
+
+## Use
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+tok = AutoTokenizer.from_pretrained("{repo}"); model = AutoModelForCausalLM.from_pretrained("{repo}")
+msgs = [{{"role": "system", "content": "You are a helpful assistant."}}, {{"role": "user", "content": "ورزش کے تین فائدے بتائیں۔"}}]
+ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True)
+print(tok.decode(model.generate(**ids, max_new_tokens=300, repetition_penalty=1.1)[0][ids["input_ids"].shape[1]:], skip_special_tokens=True))
+```
+
+## Training data
+Pretraining text: Express News, Urdu Wikipedia, CC-100 Urdu and FineWeb-Edu (about 298M tokens over three stages). The corpus is not redistributed.
+
+Instruction data (51,600 rows, about 70% Urdu): Urdu questions and answers, facts, summaries, translations, reading-comprehension items and conversations written by Gemma 4 26B-A4B (Apache 2.0); sentence pairs
+translated by people (TED talks, Global Voices, Tatoeba), kept only when LaBSE similarity is at least 0.8; XL-Sum Urdu train summaries (CC-BY-NC-SA-4.0); SmolTalk for English; 300 seed examples drafted by an LLM (Claude).
+Rows overlapping our test sets or close to our judge prompts were removed.
+
+## Limitations
+- A 0.5B research model trained with one seed. It states wrong facts confidently: without a lookup it answered 38 of 60 short factual questions wrongly. Do not rely on it for medical, legal, religious or other important questions.
+- **English got worse.** MMLU, HellaSwag and English bits per byte are all below Qwen2.5-0.5B (table above).
+- **Multiple choice.** It answers "A" to almost every Urdu reading-comprehension question (Belebele), so it should not be used for tests of that kind.
+- When the user changed language in the second turn, it answered in the wrong language in 5 of 12 tests.
+"""
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", required=True)
@@ -81,7 +132,7 @@ def main():
     for m in a.models:
         path, name = m.rsplit(":", 1)
         path = path.rstrip("/")
-        kind = next(k for k in ("cpt_full", "sft_base", "sft_cpt", "sft_final", "sft_v3") if path.split("/")[1].startswith(k))
+        kind = next(k for k in ("cpt_full", "sft_base", "sft_cpt", "sft_final", "sft_v3", "sft_e") if path.split("/")[1].startswith(k))
         assert os.path.exists(f"{path}/config.json") and glob.glob(f"{path}/*.safetensors"), f"no model in {path}"
         repo = f"{a.user}/{name}"
         with tempfile.TemporaryDirectory() as d:      # not beside the model: a Kaggle input folder is read-only

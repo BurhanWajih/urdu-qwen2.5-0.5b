@@ -1,0 +1,10 @@
+{
+  "model": "/vol/kaggle_v2/sft3/final",
+  "mode": "chat",
+  "n": 300,
+  "rouge1": 31.75,
+  "rouge2": 10.5,
+  "rougeL": 24.67,
+  "chrf": 28.7,
+  "hit_max_tokens": 42
+}

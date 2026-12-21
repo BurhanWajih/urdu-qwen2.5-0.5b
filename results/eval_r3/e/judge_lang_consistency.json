@@ -1,0 +1,57 @@
+{
+ "model": "/vol/runs/sft_e/final",
+ "tag": "e",
+ "all": {
+  "n": 64,
+  "consistent": 62,
+  "detected_urdu": 32,
+  "detected_english": 31,
+  "detected_other": 1,
+  "rate": 0.969
+ },
+ "lang=ur": {
+  "n": 32,
+  "consistent": 32,
+  "detected_urdu": 24,
+  "detected_english": 8,
+  "rate": 1.0
+ },
+ "cat=qa": {
+  "n": 16,
+  "consistent": 16,
+  "detected_urdu": 8,
+  "detected_english": 8,
+  "rate": 1.0
+ },
+ "cat=summarization": {
+  "n": 16,
+  "consistent": 15,
+  "detected_urdu": 9,
+  "detected_english": 7,
+  "rate": 0.938
+ },
+ "cat=translation": {
+  "n": 16,
+  "consistent": 15,
+  "detected_english": 8,
+  "detected_urdu": 7,
+  "detected_other": 1,
+  "rate": 0.938
+ },
+ "cat=open_chat": {
+  "n": 16,
+  "consistent": 16,
+  "detected_urdu": 8,
+  "detected_english": 8,
+  "rate": 1.0
+ },
+ "lang=en": {
+  "n": 32,
+  "consistent": 30,
+  "detected_english": 23,
+  "detected_urdu": 8,
+  "detected_other": 1,
+  "rate": 0.938
+ },
+ "non_terminating": 1
+}

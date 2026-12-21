@@ -11,6 +11,7 @@ data/upload/
 data/smoke/
 data/eval/*.jsonl
 !data/eval/judge_prompts.jsonl
+!data/eval/two_turn_probes.jsonl
 data/sft/*
 !data/sft/seed_native.jsonl
 !data/sft/audit/

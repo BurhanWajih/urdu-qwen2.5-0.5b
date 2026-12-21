@@ -1,0 +1,20 @@
+{
+  "model": "/vol/kaggle_v2/sft3/final",
+  "mode": "chat",
+  "en-ur": {
+    "n": 1009,
+    "chrf++": 28.86,
+    "spbleu_or_bleu": 9.93,
+    "output_in_target_language": 0.998,
+    "hit_max_tokens": 15,
+    "comet22": 0.6481
+  },
+  "ur-en": {
+    "n": 1009,
+    "chrf++": 35.63,
+    "spbleu_or_bleu": 11.18,
+    "output_in_target_language": 0.996,
+    "hit_max_tokens": 5,
+    "comet22": 0.7355
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "model": "/vol/runs/sft_a/final",
+  "mode": "chat",
+  "n": 300,
+  "rouge1": 33.69,
+  "rouge2": 12.38,
+  "rougeL": 26.93,
+  "chrf": 29.76,
+  "hit_max_tokens": 37
+}

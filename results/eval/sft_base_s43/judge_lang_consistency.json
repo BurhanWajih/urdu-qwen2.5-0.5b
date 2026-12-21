@@ -1,0 +1,57 @@
+{
+ "model": "/vol/runs/q2/sft_base_s43/final",
+ "tag": "sft_base_s43",
+ "all": {
+  "n": 64,
+  "consistent": 62,
+  "detected_urdu": 30,
+  "detected_mixed": 2,
+  "detected_english": 32,
+  "rate": 0.969
+ },
+ "lang=ur": {
+  "n": 32,
+  "consistent": 30,
+  "detected_urdu": 22,
+  "detected_mixed": 2,
+  "detected_english": 8,
+  "rate": 0.938
+ },
+ "cat=qa": {
+  "n": 16,
+  "consistent": 14,
+  "detected_urdu": 6,
+  "detected_mixed": 2,
+  "detected_english": 8,
+  "rate": 0.875
+ },
+ "cat=summarization": {
+  "n": 16,
+  "consistent": 16,
+  "detected_urdu": 8,
+  "detected_english": 8,
+  "rate": 1.0
+ },
+ "cat=translation": {
+  "n": 16,
+  "consistent": 16,
+  "detected_english": 8,
+  "detected_urdu": 8,
+  "rate": 1.0
+ },
+ "cat=open_chat": {
+  "n": 16,
+  "consistent": 16,
+  "detected_urdu": 8,
+  "detected_english": 8,
+  "rate": 1.0
+ },
+ "lang=en": {
+  "n": 32,
+  "consistent": 32,
+  "detected_english": 24,
+  "detected_urdu": 8,
+  "rate": 1.0
+ },
+ "non_terminating": 4
+}

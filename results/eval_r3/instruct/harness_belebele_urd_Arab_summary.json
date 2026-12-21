@@ -1,0 +1,12 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "limit": null,
+  "belebele_urd_Arab": {
+    "shots": 5,
+    "sample_len": 900,
+    "acc,none": 0.31333333333333335,
+    "acc_stderr,none": 0.015470218098137973,
+    "acc_norm,none": 0.31333333333333335,
+    "acc_norm_stderr,none": 0.015470218098137973
+  }
+}
