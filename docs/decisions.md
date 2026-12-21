@@ -241,3 +241,51 @@ checkpoint and 0.831 for Base, and only even with Instruct on English judge prom
   (3) FLORES chrF++ in both directions and XL-Sum ROUGE-L are each at most 0.5 below those of D18 (29.0, 35.9, 24.8), (4) gpt-oss-20b, in both orders on the 64 judge prompts, gives it
   at least 50% against the model of D18, and (5) a side-by-side reading of the 64 answers shows no new kind of failure. Otherwise the model of D18 stays, and this round is reported as it is.
 - Judges as in D18: gpt-oss-20b against Base, Instruct and the model of D18; gpt-oss-120b (100 requests a day) against Instruct, over two days.
+
+## D20 - What the report may call better in round 3, and the measurements added for the brief
+Decided 2026-12-21 (19:30 PKT), before any part of round 3 was run. D19 still decides which model is shipped. D20 decides what the report may call an improvement, and adds
+measurements that the brief asks for and we lack. Numbers below come from files already in `results/`.
+
+- One GPU for every reported number: Base, Instruct, D18 and the round-3 models are scored again on the same Modal A100 with the scripts unchanged. Earlier Kaggle and Colab
+  numbers stay in D15-D18 only. Base ARC-C (25-shot) runs first and must be within 0.5 of 35.75; if it is not, we find out why before anything else.
+- Noise measured so far:
+  - bits per byte: ±0.014-0.016 for one model (bootstrap over documents);
+  - paired differences (`results/q2/significance.json`): FLORES chrF++ ±0.35-0.75, XL-Sum ROUGE-L ±0.94-1.23;
+  - judge score on 64 prompts in both orders: ±0.08-0.10, ±0.12-0.15 per language, about ±0.20 per category; 27-30% of prompts change verdict when the answer order is swapped;
+  - MMLU ±0.8, HellaSwag ±1.0, ARC-C ±2.7, Belebele ±2.9 points (stderr of the Base run).
+  - Seed-to-seed noise is not measured yet.
+- Called better or worse in the report only if one of the following holds; anything else is reported as "no detectable difference":
+  - bits per byte change by at least 0.010 and the paired per-document 95% CI excludes 0;
+  - chrF++ changes by at least 0.5, COMET by 0.010 or ROUGE-L by 1.0, and the paired bootstrap CI excludes 0;
+  - a judge score's 95% CI excludes 0.5, overall or per language (categories are never compared);
+  - a benchmark changes by more than the margins above, with McNemar p < 0.05 on the paired items;
+  - for Q2 with three seeds: all three seeds agree in sign and the pooled CI excludes 0.
+- Judge validity:
+  - (1) raw and length-controlled win rate for every pair (logistic fit on the word-count difference); so far the longer answer won 19 of 36 and 17 of 28 decisive prompts (gpt-oss-120b);
+  - (2) Cohen's kappa between gpt-oss-20b and gpt-oss-120b on the final model against Instruct (so far: the same verdict in 136 of 196);
+  - (3) 40 blind pairs of D18 against Instruct (30 Urdu, 10 English prompts), rated by two or three native Urdu speakers outside the group with `src/eval/human_eval.py`.
+    We report Fleiss' kappa between the raters and Cohen's kappa of each judge against their majority. Judge kappa 0.4 or more: the judge stays the main evidence.
+    0.2-0.4: the judge is reported with that caveat. Below 0.2: the human ratings lead and the judge results are reported as unreliable. Ratings by group members are not used for this.
+- Failure counts: one script (`src/eval/failures.py`) runs on the same outputs of Base, Instruct, D18 and the final model. Counts are given with Wilson 95% intervals.
+  - Categories:
+    - wrong language: not the expected language; for translation, the expected language is the target language;
+    - code-switching: two or more Latin-script words in an answer that should be Urdu, or sentences detected as Persian or Hindi;
+    - loops: under 60% distinct 4-word sequences in an answer of 30 or more words;
+    - cut-off: the token limit was hit;
+    - wrong facts: `facts.py`, also scored on the 36 questions without a near-copy in the training data;
+    - translationese: blind labels by two native speakers on 30 Urdu answers per model, with their agreement.
+  - Sets: the 64 judge prompts, FLORES in both directions, XL-Sum, the fact questions, and 24 two-turn probes.
+- Attribution: arm C (A without replay) is now required; arm D (the stage-2 checkpoint trained with A's settings) is optional. Test-set scores of C and D are computed only after the choice of D19
+  is recorded.
+- Added measurements:
+  - lm-eval (MMLU 5-shot, HellaSwag 10-shot, ARC-C 25-shot, Belebele-urd 5-shot) on the stage-3 checkpoint and the final model;
+  - per-token losses of Base, stage 2, stage 3 and the final model on the Urdu news and English sets, grouped by how often the word occurs in the corpus;
+  - absolute 1-10 judge scores for Base, Instruct, D18 and the final model;
+  - 24 two-turn probes, 12 of which switch language in the second turn;
+  - a trl check: SFTTrainer runs 50 steps on the same data and masks, and its loss is compared with fast_train's.
+- Cleaning: we checked every tenth corpus document (22,312 in all). 55 (0.25%) still contain HTML or wiki tags (`</i>`, `<ref>`, `<p>`, `<span ...>`), 40 (0.18%) control characters
+  and 11 (0.05%) U+FFFD. The stage-3 mix strips these; stages 1 and 2 are reported as they were trained.
+- Predictions, written before the runs:
+  - the stage-3 checkpoint reaches 0.54-0.56 bits/byte on unseen Urdu news;
+  - the final model reaches 0.57-0.58 on Urdu and about 0.92 on English;
+  - replay (A against C) lowers English bits per byte by 0.01 or more.
