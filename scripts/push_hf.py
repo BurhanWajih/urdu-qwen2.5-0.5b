@@ -146,7 +146,7 @@ def main():
                 print(open(f"{d}/README.md", encoding="utf-8").read())
                 continue
             from huggingface_hub import HfApi
-            api = HfApi(token=os.environ["HF_TOKEN"])
+            api = HfApi(token=os.environ.get("HF_TOKEN"))      # without HF_TOKEN: the login saved by `hf auth login`
             api.create_repo(repo, private=not a.public, exist_ok=True)
             api.upload_folder(repo_id=repo, folder_path=d, commit_message="Upload model")
             print("uploaded https://huggingface.co/" + repo, flush=True)

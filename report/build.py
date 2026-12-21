@@ -127,7 +127,7 @@ ENGLISH = (f"and two English benchmarks fall in both rounds: MMLU {B3['mmlu']:.1
            "Our rule for adopting a model did not include them, so it did not see this. Part of the MMLU loss is a bias towards answering “A”; HellaSwag has no answer letters.")
 j120 = q2.R("results/judge_r3", "e__vs__instruct.json"); kv = va["e:instruct"].get("kappa_with_gpt-oss-120b")
 J120 = (f"A second judge, gpt-oss-120b, gives a win rate of {pci(j120, 'all')} on {j120['judged_prompts']} of 64 prompts; the two judges agree on {100*kv['same']:.0f}% of them (Cohen's kappa {kv['kappa']:.2f}). " if j120 and kv else "")
-UPLOADED = False          # set to True once qwen2.5-0.5b-urdu-final-v3 is public on Hugging Face
+UPLOADED = True           # set to True once qwen2.5-0.5b-urdu-final-v3 is public on Hugging Face
 RELEASE = ("The final model (<code>qwen2.5-0.5b-urdu-final-v3</code>), rounds 1 and 2 and " if UPLOADED else '<span class="pend">PLACEHOLDER: upload the final model (v3)</span> The models of rounds 1 and 2 and ')
 rare = lambda m, k, i: f"{tl[m][k]['by_frequency'][i]:.2f}"
 jw = lambda k: f"{100*jd[k]['score']:.0f}%" if jd else "PENDING"
