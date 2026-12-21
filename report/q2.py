@@ -10,8 +10,8 @@ MODELS = [("base", "Base"), ("cpt_ur50", "CPT only (50% Urdu)"), ("sft_base_s42"
           ("chatvec", "(c) CPT + chat vector"), ("instruct", "(d) Qwen Instruct"), ("cpt_ur70", "CPT only (70% Urdu)"), ("sft_cpt70_s42", "(b′) CPT 70% → SFT")]
 MAIN = "sft_cpt_s42__vs__sft_base_s42"
 # the improved final model (docs/decisions.md D17) is reported next to (b), outside the Q2 comparison
-FINAL = [("sft_cpt_s42", "(b) CPT 10M → SFT"), ("sft_cpt70_s42", "(b′) CPT 10M, 70% → SFT"), ("cpt_ur70_60M", "CPT 60M, 70%, no SFT"), ("sft_final_s42", "Final: CPT 60M → SFT v2"),
-         ("cpt_stage2", "CPT stage 2, no SFT"), ("sft_v3_s42", "CPT stage 2 → SFT v3")]      # D18, shown once the results exist
+FINAL = [("sft_cpt_s42", "(b) CPT 10M → SFT"), ("sft_cpt70_s42", "(b′) CPT 10M, 70% → SFT"), ("sft_final_s42", "Round 1: CPT 60M → SFT"),
+         ("cpt_stage2", "CPT 118M, no SFT"), ("sft_v3_s42", "Final, round 2: CPT 118M → SFT")]      # D18, shown once the results exist
 
 def answers(tag):
     p = P("results", "eval", tag, "judge_answers.jsonl")
@@ -26,10 +26,12 @@ def metrics(tag):
     def share(lang):                # asked in this language, translation prompts excluded: answered in this language?
         s = [r["lang_consistent"] for r in a if r["lang"] == lang and r["category"] != "translation"]
         return 100 * sum(s) / len(s) if s else None
+    k = R("results/eval", tag, "judge_answers_summary.json") if not a else None   # counts copied from a run whose answers stayed remote
+    if k: share = lambda lang: k[f"{lang}_in_{lang}"]
     return {"bpb_ur": u["bpb"], "ppl_ur": u["token_ppl"], "bpb_en": e["bpb"], "ppl_en": e["token_ppl"],
             "enur": f["en-ur"]["chrf++"], "enur_comet": f["en-ur"]["comet22"], "enur_lang": 100 * f["en-ur"]["output_in_target_language"],
             "uren": f["ur-en"]["chrf++"], "uren_comet": f["ur-en"]["comet22"], "rougeL": xs_(x), "xl_cap": x["hit_max_tokens"],
-            "ur_in_ur": share("ur"), "en_in_en": share("en"), "cap64": sum(r["hit_max_tokens"] for r in a) if a else None}
+            "ur_in_ur": share("ur"), "en_in_en": share("en"), "cap64": sum(r["hit_max_tokens"] for r in a) if a else (k or {}).get("cap64")}
 xs_ = lambda x: x["rougeL"]
 
 def all_metrics():

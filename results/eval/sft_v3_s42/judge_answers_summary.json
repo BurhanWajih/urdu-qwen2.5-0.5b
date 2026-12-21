@@ -1,0 +1,7 @@
+{
+ "n": 64,
+ "ur_in_ur": 100.0,
+ "en_in_en": 95.8,
+ "cap64": 0,
+ "note": "transcribed by hand from the Kaggle run (notebook09e8a6aa45, 2026-12-21); per-prompt rows stay in that notebook's output"
+}

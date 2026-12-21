@@ -209,3 +209,12 @@ Two causes: only 60M tokens of CPT, and 9,844 machine-translated Alpaca answers 
   Its agreement with gpt-oss-120b is measured on the 196 judgments that already exist, and both are reported.
 - Rule for switching, fixed now: the new model replaces the one of D17 only if its test scores and a side-by-side reading of the 64 answers are better. Choices during development are made
   on held-out teacher prompts and validation loss, never on the 64 judge prompts.
+
+Outcome (2026-12-21): the model of D18 (`sft_v3_s42`) replaces the one of D17 in the demo and is public as `hammad911/qwen2.5-0.5b-urdu-final-v2`; the model of D17 stays public.
+Test scores against D17: unseen Urdu news 0.691 against 0.727 bits/byte; FLORES chrF++ 29.0 against 26.4 into Urdu and 35.9 against 33.6 into English (COMET 0.649 against 0.582 and 0.736
+against 0.710); XL-Sum ROUGE-L 24.8 against 23.4, with 3 against 48 of 300 summaries at the length limit; 0 against 7 judge answers at the length limit. Worse: English 0.984 against 0.910 bits/byte; the stage-2 CPT checkpoint alone is at 0.890, so most of that loss comes from SFT v3.
+gpt-oss-20b, both orders, 64 prompts: win rate 62% [52, 72] against D17 (72% on Urdu prompts, 52% on English ones), 75% [65, 84] against Instruct (31 of 32 Urdu prompts won), 82% [74, 89] against Base.
+The side-by-side reading of the 64 answers (`scripts/compare_answers.py`) favoured it too: fewer loops (3 against 10) and more natural Urdu, though facts are still often wrong.
+Facts (`src/eval/facts.py`, 60 held-out questions): 24 right from memory against 8, 37 against 25 with Wikipedia lookup. But 24 of the 60 resemble a teacher-written training row (all content words in its question and the answer in its reply; `results/facts/test_overlap_sft_v3.json`); on the other 36 the score is 8 against 3 from memory and 17 against 16 with lookup, so most of the gain from memory comes from those near-copies.
+Agreement of the two judges on the 98 earlier prompts that both rated (196 verdicts): the same verdict in 136 (69%), opposite outcomes on 5 prompts. gpt-oss-20b also finds (b) and (a) even: 14 wins, 36 ties, 14 losses (120b: 19, 27, 18).
+These results were computed on Kaggle and copied into `results/` by hand (files marked `"note": "transcribed ..."`); the per-item rows stay in the output of the Kaggle notebook.

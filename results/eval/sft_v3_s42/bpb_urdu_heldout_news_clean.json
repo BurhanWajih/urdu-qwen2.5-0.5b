@@ -1,0 +1,10 @@
+{
+ "model": "runs/sft_v3_s42/final",
+ "bpb": 0.6908,
+ "bpb_95ci": [
+  0.6746,
+  0.7064
+ ],
+ "token_ppl": 3.669,
+ "note": "transcribed by hand from the Kaggle run (notebook09e8a6aa45, 2026-12-21); per-prompt rows stay in that notebook's output"
+}

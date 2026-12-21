@@ -10,10 +10,13 @@ ABOUT = {"cpt_full": "Qwen2.5-0.5B after continued pretraining on {mix}. A base 
          "sft_base": "Qwen2.5-0.5B with supervised fine-tuning only (no Urdu pretraining). The control model of our Q2 experiment.",
          "sft_cpt": "Qwen2.5-0.5B after continued pretraining on {mix}, then supervised fine-tuning on 15,864 bilingual ChatML examples.",
          "sft_final": "Qwen2.5-0.5B after continued pretraining on 60M tokens ({mix}), then supervised fine-tuning on 26,452 bilingual ChatML examples. "
-                      "The final model of the project, used in its demo."}
+                      "The first final model of the project.",
+         "sft_v3": "Qwen2.5-0.5B after two stages of continued pretraining (60M tokens at 70% Urdu, then 58M more tokens at 75% Urdu), "
+                   "then supervised fine-tuning on 51,600 bilingual ChatML examples, most of them written in Urdu by an open teacher model. "
+                   "The final model of the project, used in its demo."}
 
 def card(path, repo, kind):
-    share = "70% Urdu / 30% English" if ("ur70" in path or "cpt70" in path or kind == "sft_final") else "50% Urdu / 50% English"
+    share = "70% Urdu / 30% English" if ("ur70" in path or "cpt70" in path or kind in ("sft_final", "sft_v3")) else "50% Urdu / 50% English"
     scores = ""
     tag = path.split("/")[1]
     tag = {"cpt_full_ur50_10000000": "cpt_ur50", "cpt_full_ur70_10000000": "cpt_ur70", "cpt_full_ur70_60000000": "cpt_ur70_60M"}.get(tag, tag)
@@ -36,14 +39,21 @@ print(tok.decode(model.generate(**ids, max_new_tokens=200)[0][ids["input_ids"].s
 ```
 """
     tokens = "60M" if kind == "sft_final" or "60000000" in path else "10M"
-    data = f"Pretraining text: Express News, Urdu Wikipedia, CC-100 Urdu and FineWeb-Edu ({tokens} tokens in total). The corpus is not redistributed.\n" if kind != "sft_base" else ""
-    if kind != "cpt_full":
+    if kind == "sft_v3": tokens = "about 118M"
+    data = f"Pretraining text: Express News, Urdu Wikipedia, CC-100 Urdu and FineWeb-Edu ({tokens} tokens in total{' over two stages' if kind == 'sft_v3' else ''}). The corpus is not redistributed.\n" if kind != "sft_base" else ""
+    if kind == "sft_v3":
+        data += ("\nInstruction data (51,600 rows, about 70% Urdu): Urdu questions and answers, facts, summaries, translations, reading-comprehension items and conversations "
+                 "written by Gemma 4 26B-A4B (Apache 2.0); sentence pairs translated by people (TED talks, Global Voices, Tatoeba), kept only when LaBSE similarity is at least 0.8; "
+                 "XL-Sum Urdu train summaries (CC-BY-NC-SA-4.0); SmolTalk for English; 300 seed examples drafted by an LLM (Claude). Rows overlapping our test sets or "
+                 "close to our judge prompts were removed. No machine-translated Alpaca, urdu-instruct or Aya rows.\n")
+    elif kind != "cpt_full":
         data += ("\nInstruction data: large-traversaal/urdu-instruct (CC-BY-SA-4.0), Aya, XL-Sum Urdu (train split, CC-BY-NC-SA-4.0), SmolTalk, and 300 examples drafted "
                  "by an LLM (Claude). Most of the Urdu instruction data is synthetic.\n")
     if kind == "sft_final":
         data += ("\nAlso Telugu-LLM-Labs/urdu_alpaca_yahma_cleaned_filtered (Alpaca, machine-translated to Urdu; its page states no licence), used for "
                  "Urdu questions and for translation pairs. Refusal and template rows of urdu-instruct were removed.\n")
     english = "" if kind == "sft_base" else " Continued pretraining slightly reduced its English quality."
+    if kind == "sft_v3": english = " Continued pretraining reduced its English quality: 0.98 bits per byte on English web text, against 0.83 for Qwen2.5-0.5B."
     return f"""---
 base_model: Qwen/Qwen2.5-0.5B
 language: [ur, en]
@@ -71,7 +81,7 @@ def main():
     for m in a.models:
         path, name = m.rsplit(":", 1)
         path = path.rstrip("/")
-        kind = next(k for k in ("cpt_full", "sft_base", "sft_cpt", "sft_final") if path.split("/")[1].startswith(k))
+        kind = next(k for k in ("cpt_full", "sft_base", "sft_cpt", "sft_final", "sft_v3") if path.split("/")[1].startswith(k))
         assert os.path.exists(f"{path}/config.json") and glob.glob(f"{path}/*.safetensors"), f"no model in {path}"
         repo = f"{a.user}/{name}"
         with tempfile.TemporaryDirectory() as d:      # not beside the model: a Kaggle input folder is read-only

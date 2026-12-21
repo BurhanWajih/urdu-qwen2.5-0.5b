@@ -149,7 +149,7 @@ def build(model_name, original=ORIGINAL):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="hammad911/qwen2.5-0.5b-urdu-final")
+    ap.add_argument("--model", default="hammad911/qwen2.5-0.5b-urdu-final-v2")
     ap.add_argument("--original", default=ORIGINAL, help="the model on the left of the second tab")
     ap.add_argument("--share", action="store_true")
     ap.add_argument("--port", type=int, default=7860)

@@ -15,7 +15,8 @@ buffer, then instruction-tune it in ChatML. Two research questions get controlle
 | 4 | Base and Instruct baselines; published scores reproduced | done: `results/eval/`, `docs/reproduction.md` |
 | 4 | LLM judge and blind human ratings | judge done (64 prompts, 19 wins / 27 ties / 18 losses): `results/judge/`; human ratings in progress |
 | 5 | Final model: 60M tokens of CPT at 70% Urdu, SFT on 26,452 rebalanced examples (D17) | done: `results/eval/sft_final_s42`; Urdu 0.727 bits/byte, FLORES en→ur 26.4 chrF++ (Q2 model: 0.923, 12.5) |
-| – | Model weights | public: [huggingface.co/hammad911](https://huggingface.co/hammad911) (final model [`qwen2.5-0.5b-urdu-final`](https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final), plus five Q1/Q2 models) |
+| 5 | Final model, round 2: 58M more tokens of CPT at 75% Urdu, SFT on 51,600 examples written by Gemma 4 and human translation pairs (D18) | done: `results/eval/sft_v3_s42`; Urdu 0.691 bits/byte, FLORES en→ur 29.0 chrF++; judge (gpt-oss-20b) win rate 75% against Qwen Instruct, 62% against round 1 |
+| – | Model weights | public: [huggingface.co/hammad911](https://huggingface.co/hammad911) (final model [`qwen2.5-0.5b-urdu-final-v2`](https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v2), its first round [`qwen2.5-0.5b-urdu-final`](https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final), plus five Q1/Q2 models) |
 | – | Report | `report/report.pdf` (human ratings pending) |
 | – | Demo | `demo/app.py` |
 

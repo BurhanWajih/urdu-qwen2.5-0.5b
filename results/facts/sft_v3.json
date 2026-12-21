@@ -1,0 +1,55 @@
+{
+ "model": "/kaggle/working/sft3/final",
+ "tag": "sft_v3",
+ "tune": {
+  "n": 60,
+  "memory_right": 22,
+  "lookup_right": 30,
+  "found": 54,
+  "passage_has_answer": 33
+ },
+ "test": {
+  "n": 60,
+  "memory_right": 24,
+  "lookup_right": 37,
+  "found": 51,
+  "passage_has_answer": 31,
+  "memory_right_idx": [
+   0,
+   2,
+   3,
+   4,
+   6,
+   8,
+   9,
+   12,
+   15,
+   17,
+   22,
+   23,
+   25,
+   26,
+   28,
+   31,
+   34,
+   37,
+   42,
+   43,
+   48,
+   50,
+   51,
+   56
+  ],
+  "clean": {
+   "n": 36,
+   "memory_right": 8,
+   "lookup_right": 17
+  },
+  "overlap": {
+   "n": 24,
+   "memory_right": 16,
+   "lookup_right": 20
+  }
+ },
+ "note": "transcribed by hand from the Kaggle run (notebook09e8a6aa45, 2026-12-21); per-question answers stay in that notebook's output"
+}

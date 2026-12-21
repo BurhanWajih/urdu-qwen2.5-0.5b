@@ -1,0 +1,10 @@
+{
+ "model": "runs/cpt_stage2/final",
+ "bpb": 0.8899215067761962,
+ "bpb_95ci": [
+  0.859672120750096,
+  0.9219366114470143
+ ],
+ "token_ppl": 16.242696798542802,
+ "note": "transcribed by hand from the Kaggle run (notebook09e8a6aa45, 2026-12-21); per-document rows stay in that notebook's output"
+}

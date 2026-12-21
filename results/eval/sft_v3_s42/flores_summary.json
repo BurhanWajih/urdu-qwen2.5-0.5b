@@ -1,0 +1,20 @@
+{
+ "model": "runs/sft_v3_s42/final",
+ "mode": "chat",
+ "en-ur": {
+  "n": 1009,
+  "chrf++": 29.0,
+  "output_in_target_language": 0.996,
+  "hit_max_tokens": 11,
+  "comet22": 0.649
+ },
+ "ur-en": {
+  "n": 1009,
+  "chrf++": 35.92,
+  "spbleu_or_bleu": 11.25,
+  "output_in_target_language": 0.996,
+  "hit_max_tokens": 2,
+  "comet22": 0.7363
+ },
+ "note": "transcribed by hand from the Kaggle run (notebook09e8a6aa45, 2026-12-21); per-prompt rows stay in that notebook's output"
+}

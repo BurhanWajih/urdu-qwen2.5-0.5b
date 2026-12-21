@@ -1,0 +1,9 @@
+{
+ "n": 64,
+ "consistent": 63,
+ "detected_urdu": 33,
+ "detected_english": 31,
+ "rate": 0.984,
+ "non_terminating": 0,
+ "note": "transcribed by hand from the Kaggle run (notebook09e8a6aa45, 2026-12-21); per-prompt rows stay in that notebook's output"
+}

@@ -1,0 +1,86 @@
+{
+ "x": "sft_v3_s42",
+ "y": "sft_final_s42",
+ "judged_prompts": 64,
+ "total_prompts": 64,
+ "all": {
+  "n": 64,
+  "win": 31,
+  "tie": 17,
+  "loss": 16,
+  "score": 0.617,
+  "score_95ci": [
+   0.516,
+   0.719
+  ]
+ },
+ "lang=ur": {
+  "n": 32,
+  "win": 20,
+  "tie": 6,
+  "loss": 6,
+  "score": 0.719,
+  "score_95ci": [
+   0.578,
+   0.844
+  ]
+ },
+ "lang=en": {
+  "n": 32,
+  "win": 11,
+  "tie": 11,
+  "loss": 10,
+  "score": 0.516,
+  "score_95ci": [
+   0.375,
+   0.656
+  ]
+ },
+ "cat=qa": {
+  "n": 16,
+  "win": 6,
+  "tie": 6,
+  "loss": 4,
+  "score": 0.562,
+  "score_95ci": [
+   0.375,
+   0.75
+  ]
+ },
+ "cat=summarization": {
+  "n": 16,
+  "win": 7,
+  "tie": 3,
+  "loss": 6,
+  "score": 0.531,
+  "score_95ci": [
+   0.312,
+   0.75
+  ]
+ },
+ "cat=translation": {
+  "n": 16,
+  "win": 9,
+  "tie": 5,
+  "loss": 2,
+  "score": 0.719,
+  "score_95ci": [
+   0.531,
+   0.875
+  ]
+ },
+ "cat=open_chat": {
+  "n": 16,
+  "win": 9,
+  "tie": 3,
+  "loss": 4,
+  "score": 0.656,
+  "score_95ci": [
+   0.438,
+   0.844
+  ]
+ },
+ "position_inconsistency": 0.344,
+ "judge": "openai/gpt-oss-20b (MXFP4 GGUF, llama.cpp b13548)",
+ "note": "transcribed by hand from the Kaggle run (notebook09e8a6aa45, 2026-12-21); per-prompt rows stay in that notebook's output"
+}
