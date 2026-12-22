@@ -342,3 +342,7 @@ Written 2026-12-21 23:53 PKT, after seed 43 had trained and its bits per byte ha
 - Update, 2026-12-22 01:00: the missing translation and summary tests of seed 44 were run (Hammad approved the cost; total $29.11). All three seeds are complete. By the rule of D20: Urdu BPB better (-0.123 [-0.127, -0.119]),
   English BPB worse (+0.011 [0.010, 0.013]), chrF++ into Urdu better (+0.9 [0.6, 1.1]) and into English better (+2.4 [2.1, 2.8]), ROUGE-L no detectable difference (+1.6, -0.2, +1.1; mean +0.8, below the 1.0 margin and
   not the same sign in every seed, although its interval [0.1, 1.5] excludes 0).
+
+## D22 - No human ratings (2026-12-22)
+
+The blind human ratings planned in D20 (3) are dropped. The brief asks only for perplexity and LLM-as-a-judge scoring, and outside raters could not be found before the deadline. The report says so in its limitations; judge validity rests on the second judge (gpt-oss-120b on all 64 prompts: 81% agreement, Cohen's kappa 0.63) and the length check. `src/eval/human_eval.py` and `results/human/` stay in the repository, unused.

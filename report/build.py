@@ -199,7 +199,7 @@ difference between Qwen's Instruct and Base models added to our CPT model. Instr
 any Q2 result, but it was not in our written predictions, so we report it as an additional result.</p>
 <p><b>Metrics.</b> We use BPB and perplexity on held-out text, FLORES-200 translation [3] (chrF++ and COMET-22), XL-Sum summarization [5], and Belebele reading comprehension [4]. Pairwise judging
 covers 64 prompts, eight per language in each of QA, summarization, translation and open chat. The judge is gpt-oss-120b, chosen because it is not from the Qwen family. It sees each pair in both orders, and
-for the final model we check a second judge against blind human ratings (Section 4.3). As a check on the harness, we reproduced Qwen's published Base scores [1]: MMLU 47.8 (published 47.5), HellaSwag 51.3 (52.1), ARC-C 35.8 (35.6).</p>
+for the final model a second judge checks the first (Section 4.3). As a check on the harness, we reproduced Qwen's published Base scores [1]: MMLU 47.8 (published 47.5), HellaSwag 51.3 (52.1), ARC-C 35.8 (35.6).</p>
 <div class="tab">{t_base}<p class="cap"><b>Table 4.</b> Starting points. FLORES shows chrF++ / COMET. "en→ur in Urdu" is the share of en→ur outputs that are actually Urdu. XL-Sum uses 300 articles.</p></div>
 
 <h2>4. Results</h2>
@@ -243,7 +243,6 @@ The loss sits in rare words: from Base to the round-3 checkpoint, English words 
 {t_j3}
 <p><b>The judge prefers the final model on Urdu prompts, not on English ones.</b> Against Instruct it wins {j3['instruct']['lang=ur']['win']} of 32 Urdu prompts, and English prompts are even. Its gain over round 2 is on English prompts. The judge does not simply reward length: the longer answer won only {va['e:instruct']['longer_answer_won'].replace(' decided','')} decided prompts against Instruct.
 {J120}The teacher wrote much of the SFT data, so the judge may partly reward its style.</p>
-{human_text()}
 
 <h2>5. Predictions against outcomes</h2>
 <div class="tab">{table(["Prediction (fixed before training)", "Outcome", ""], [
@@ -271,6 +270,7 @@ The loss sits in rare words: from Base to the round-3 checkpoint, English words 
 <ul><li><b>Few seeds.</b> Only Q2 (a) and (b) were trained more than once, and the judge saw only seed 42. Everything else rests on one run, so its intervals cover the choice of test documents, not training noise.</li>
 <li><b>Q2 models have no English benchmarks</b>, only BPB and the English judge prompts.</li>
 <li><b>LLM-written material.</b> The 64 judge prompts and 300 seed examples were drafted by Claude and reviewed by group members. They probably lean towards formal written Urdu. The audit of open SFT sources is incomplete.</li>
+<li><b>No human ratings.</b> No native speakers rated the answers, so the judge results rest on two LLM judges, which agree on {100*kv['same']:.0f}% of prompts; neither was checked against people.</li>
 <li><b>Narrow domain.</b> The cleanest Urdu test is one news site. Gains in conversational or literary Urdu are untested.</li></ul>
 
 <h2>8. Conclusion</h2>

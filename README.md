@@ -13,12 +13,12 @@ buffer, then instruction-tune it in ChatML. Two research questions get controlle
 | 2 | Q1: five CPT mixes, 50–100% Urdu, 10M tokens each | done: `results/q1/`; 50% Urdu picked (D13) |
 | 3 | Q2: SFT of Base and of the CPT model, a chat vector, and SFT of the 70% Urdu model (D16) | done; (a) and (b) with three seeds (D15, D21); Urdu likelihood and translation improve in all three, summaries do not reliably: `results/eval/`, `results/q2/seeds.json` |
 | 4 | Base and Instruct baselines; published scores reproduced | done: `results/eval/`, `docs/reproduction.md` |
-| 4 | LLM judge and blind human ratings | judge done (64 prompts, 19 wins / 27 ties / 18 losses): `results/judge/`; ratings by outside raters pending |
+| 4 | LLM judge | done (64 prompts, 19 wins / 27 ties / 18 losses): `results/judge/`; second judge for the final model; blind human ratings dropped (D22) |
 | 5 | Final model: 60M tokens of CPT at 70% Urdu, SFT on 26,452 rebalanced examples (D17) | done: `results/eval/sft_final_s42`; Urdu 0.727 bits/byte, FLORES en→ur 26.4 chrF++ (Q2 model: 0.923, 12.5) |
 | 5 | Final model, round 2: 58M more tokens of CPT at 75% Urdu, SFT on 51,600 examples written by Gemma 4 and human translation pairs (D18) | done: `results/eval/sft_v3_s42`; Urdu 0.691 bits/byte, FLORES en→ur 29.0 chrF++; judge (gpt-oss-20b) win rate 75% against Qwen Instruct, 62% against round 1 |
 | 5 | **Final model, round 3**: 180M more tokens of CPT at 70% Urdu, the round-2 SFT set with pretraining text mixed in as replay (D19-D20) | done: `results/eval_r3/e`, `results/judge_r3`; Urdu 0.566 bits/byte, FLORES en→ur 29.5 and ur→en 37.6 chrF++; judge (gpt-oss-20b) win rate 70% against Qwen Instruct (28 of 32 Urdu prompts won, English even), 60% against round 2. It costs English: MMLU 35.3 against 47.4 for Base |
 | – | Model weights | public: [huggingface.co/hammad911](https://huggingface.co/hammad911) (final model [`qwen2.5-0.5b-urdu-final-v3`](https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v3), its earlier rounds [`qwen2.5-0.5b-urdu-final-v2`](https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v2) and [`qwen2.5-0.5b-urdu-final`](https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final), plus five Q1/Q2 models) |
-| – | Report | `report/report.pdf` (human ratings pending) |
+| – | Report | `report/report.pdf` |
 | – | Demo | `demo/app.py` |
 
 ## Layout
