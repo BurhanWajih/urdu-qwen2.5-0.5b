@@ -346,3 +346,16 @@ Written 2026-12-21 23:53 PKT, after seed 43 had trained and its bits per byte ha
 ## D22 - No human ratings (2026-12-22)
 
 The blind human ratings planned in D20 (3) are dropped. The brief asks only for perplexity and LLM-as-a-judge scoring, and outside raters could not be found before the deadline. The report says so in its limitations; judge validity rests on the second judge (gpt-oss-120b on all 64 prompts: 81% agreement, Cohen's kappa 0.63) and the length check. `src/eval/human_eval.py` and `results/human/` stay in the repository, unused.
+
+## D23 - Damaged copy of the final model on Hugging Face, replaced (2026-12-22)
+
+The copy of arm E downloaded from the Modal volume to this Mac on 2026-12-21 had four regions of about 5.4 MiB that were all zeros (MLP weights of layers 1, 10 and 12 and part of the
+embeddings), although its size was right: `modal volume get` writes chunks in parallel and reaches the full file size before the last chunks arrive, and the copy was taken as complete at that
+point. That copy was published as `hammad911/qwen2.5-0.5b-urdu-final-v3` on 2026-12-22 at 03:00 and was the local demo's default model. On the first six held-out Urdu news documents it scored
+1.01-1.28 bits per byte against 0.35-0.54 in the report, and it agreed with only 80% of the tokens of the report's judge answers (healthy copies of other models: 99.8%).
+
+No number in the report is affected: all were measured on the intact copy on the volume (`/vol/runs/sft_e/final`, unchanged since 2026-12-21 21:48), and the one-hour Modal demo also used it.
+A second download, which the tool also reported as successful, had one blank region of 5.6 MiB, elsewhere. Outside their blank regions the two downloads are identical byte for byte, and the
+blank regions do not overlap, so the file was rebuilt from the second download with its gap filled from the first. Checks before use: no blank region; bits per byte of the six documents within
+0.003 of the report's values; 99.4% top-1 agreement with the report's judge answers. That file (sha256 e9da9d7c...828b) replaced the damaged one on Hugging Face. Model downloads are now
+checked by content (blank regions, bits per byte against the report), not by size.
