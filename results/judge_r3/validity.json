@@ -244,10 +244,10 @@
    ]
   },
   "kappa_with_gpt-oss-120b": {
-   "n": 50,
-   "same": 0.82,
-   "opposite": 2,
-   "kappa": 0.661
+   "n": 64,
+   "same": 0.812,
+   "opposite": 3,
+   "kappa": 0.629
   }
  },
  "e:base": {

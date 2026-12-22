@@ -1,77 +1,77 @@
 {
  "x": "e",
  "y": "instruct",
- "judged_prompts": 58,
+ "judged_prompts": 64,
  "total_prompts": 64,
  "all": {
-  "n": 58,
-  "win": 39,
+  "n": 64,
+  "win": 44,
   "tie": 6,
-  "loss": 13,
-  "score": 0.724,
+  "loss": 14,
+  "score": 0.734,
   "score_95ci": [
-   0.612,
-   0.828
+   0.633,
+   0.836
   ]
  },
  "lang=ur": {
-  "n": 28,
-  "win": 26,
+  "n": 32,
+  "win": 30,
   "tie": 1,
   "loss": 1,
-  "score": 0.946,
+  "score": 0.953,
   "score_95ci": [
-   0.857,
+   0.875,
    1.0
   ]
  },
  "lang=en": {
-  "n": 30,
-  "win": 13,
+  "n": 32,
+  "win": 14,
   "tie": 5,
-  "loss": 12,
-  "score": 0.517,
+  "loss": 13,
+  "score": 0.516,
   "score_95ci": [
-   0.35,
-   0.667
+   0.359,
+   0.672
   ]
  },
  "cat=open_chat": {
-  "n": 15,
-  "win": 7,
+  "n": 16,
+  "win": 8,
   "tie": 1,
   "loss": 7,
-  "score": 0.5,
+  "score": 0.531,
   "score_95ci": [
-   0.267,
-   0.733
+   0.312,
+   0.75
   ]
  },
  "cat=qa": {
-  "n": 15,
-  "win": 10,
+  "n": 16,
+  "win": 11,
   "tie": 3,
   "loss": 2,
-  "score": 0.767,
+  "score": 0.781,
   "score_95ci": [
-   0.567,
-   0.933
+   0.594,
+   0.938
   ]
  },
  "cat=summarization": {
-  "n": 14,
-  "win": 8,
+  "n": 16,
+  "win": 9,
   "tie": 2,
-  "loss": 4,
-  "score": 0.643,
+  "loss": 5,
+  "score": 0.625,
   "score_95ci": [
-   0.393,
-   0.857
+   0.406,
+   0.844
   ]
  },
  "cat=translation": {
-  "n": 14,
-  "win": 14,
+  "n": 16,
+  "win": 16,
   "tie": 0,
   "loss": 0,
   "score": 1.0,
@@ -80,7 +80,7 @@
    1.0
   ]
  },
- "position_inconsistency": 0.138,
+ "position_inconsistency": 0.125,
  "invalid_verdicts": 0,
  "judge": "openai/gpt-oss-120b",
  "rows": [
@@ -292,6 +292,15 @@
    "v_x_second": "A"
   },
   {
+   "id": "en-sum-08",
+   "lang": "en",
+   "category": "summarization",
+   "outcome": "loss",
+   "orders_agree": true,
+   "v_x_first": "B",
+   "v_x_second": "A"
+  },
+  {
    "id": "en-trans-01",
    "lang": "en",
    "category": "translation",
@@ -347,6 +356,15 @@
   },
   {
    "id": "en-trans-07",
+   "lang": "en",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "en-trans-08",
    "lang": "en",
    "category": "translation",
    "outcome": "win",
@@ -418,6 +436,15 @@
    "v_x_second": "tie"
   },
   {
+   "id": "ur-chat-08",
+   "lang": "ur",
+   "category": "open_chat",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
    "id": "ur-qa-01",
    "lang": "ur",
    "category": "qa",
@@ -473,6 +500,15 @@
   },
   {
    "id": "ur-qa-07",
+   "lang": "ur",
+   "category": "qa",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-qa-08",
    "lang": "ur",
    "category": "qa",
    "outcome": "win",
@@ -544,6 +580,15 @@
    "v_x_second": "A"
   },
   {
+   "id": "ur-sum-08",
+   "lang": "ur",
+   "category": "summarization",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
    "id": "ur-trans-01",
    "lang": "ur",
    "category": "translation",
@@ -599,6 +644,15 @@
   },
   {
    "id": "ur-trans-07",
+   "lang": "ur",
+   "category": "translation",
+   "outcome": "win",
+   "orders_agree": true,
+   "v_x_first": "A",
+   "v_x_second": "B"
+  },
+  {
+   "id": "ur-trans-08",
    "lang": "ur",
    "category": "translation",
    "outcome": "win",
