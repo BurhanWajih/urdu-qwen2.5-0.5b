@@ -15,6 +15,7 @@ data/eval/*.jsonl
 data/sft/*
 !data/sft/seed_native.jsonl
 !data/sft/audit/
+!data/sft/sft_stats.json
 data/sft_v2/*.jsonl
 data/sft_v3*/*.jsonl
 data/pilot/
@@ -26,6 +27,8 @@ wandb/
 .env
 *.env
 report/report.html
+report/latex/report.log
+report/latex/report_latex.zip
 
 # search index of the demo, built by demo/wiki_search.py
 demo/wiki_index/

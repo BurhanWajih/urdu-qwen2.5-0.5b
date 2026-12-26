@@ -1,0 +1,432 @@
+\RequirePackage{fix-cm}
+\documentclass[10pt,a4paper]{article}
+%% Made by report/build_tex.py from report/report.html. You can edit this file directly and compile it with XeLaTeX
+%% (tectonic report.tex, or Overleaf with the XeLaTeX compiler); running build_tex.py again overwrites it.
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}
+  {\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}
+\IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=0.8]}{}
+\IfFileExists{/System/Library/Fonts/NotoNastaliq.ttc}
+  {\newfontfamily\urdufont{NotoNastaliq.ttc}[Path=/System/Library/Fonts/,Script=Arabic,Scale=0.86]}
+  {\IfFontExistsTF{Noto Nastaliq Urdu}{\newfontfamily\urdufont{Noto Nastaliq Urdu}[Script=Arabic,Scale=0.86]}
+    {\newfontfamily\urdufont{Amiri-Regular.ttf}[Script=Arabic]}}
+\TeXXeTstate=1
+\newcommand{\ur}[1]{{\urdufont\beginR #1\endR}}
+\newcommand{\prm}{\iffontchar\font"2032 \char"2032\else\ensuremath{'}\fi}   % prime: from the text font if it has one
+\usepackage[a4paper,top=19mm,bottom=17mm,left=18mm,right=18mm,headheight=13pt,headsep=4.5mm,footskip=7mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,tabularx,array,enumitem,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\captionsetup[table]{position=top,skip=3pt}
+\captionsetup[figure]{skip=3pt}
+\definecolor{nust}{HTML}{0F4C8A}
+\usepackage[hidelinks,pdftitle={Adapting Qwen2.5-0.5B to Urdu},pdfauthor={Hammad Ahmed, Shehryar Ahmed, Wajih Us Sama},pdfsubject={CS 417 Large Language Models, semester project}]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.2pt plus 1pt}
+\emergencystretch=2em
+\renewcommand{\arraystretch}{1.1}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.8}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\floatsep}{7pt plus 2pt}\setlength{\intextsep}{7pt plus 2pt}
+\titleformat{\section}{\normalfont\fontsize{12}{14}\selectfont\bfseries\color{nust}}{\thesection}{0.55em}{}
+\titleformat{\subsection}{\normalfont\fontsize{10.5}{12.5}\selectfont\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt}{2.5pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt}{1.5pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.3em}
+\renewenvironment{abstract}{\par\begin{center}\bfseries\fontsize{11}{13}\selectfont Abstract\end{center}\vspace{-6pt}\begin{quote}\small}{\end{quote}\vspace{-2pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{black!60}CS 417: Large Language Models}
+\fancyhead[R]{\footnotesize\color{black!60}Adapting Qwen2.5-0.5B to Urdu}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}
+\pdfbookmark[0]{Title page}{cover}
+\centering
+\includegraphics[width=34mm]{figures/nust-logo.png}\par
+\vspace{6mm}
+{\fontsize{17}{21}\selectfont\bfseries NATIONAL UNIVERSITY OF SCIENCES AND TECHNOLOGY\par}
+\vspace{3mm}
+{\fontsize{13.5}{17}\selectfont School of Electrical Engineering and Computer Science (SEECS)\par}
+\vspace{1.5mm}
+{\fontsize{12.5}{16}\selectfont Department of Computing\par}
+\vspace{10mm}
+{\fontsize{14}{18}\selectfont\bfseries CS 417: Large Language Models\par}
+\vspace{1.5mm}
+{\fontsize{12}{15}\selectfont Fall 2026\par}
+\vspace{10mm}
+{\color{nust}\rule{0.82\textwidth}{1.1pt}}\par
+\vspace{6mm}
+{\fontsize{26}{31}\selectfont\bfseries\color{nust} Adapting Qwen2.5-0.5B to Urdu\par}
+\vspace{4mm}
+{\fontsize{14.5}{19}\selectfont\itshape How much English to replay, and whether pretraining first helps instruction tuning\par}
+\vspace{6mm}
+{\color{nust}\rule{0.82\textwidth}{1.1pt}}\par
+\vspace{7mm}
+{\fontsize{13}{16}\selectfont\bfseries Semester Group Project --- Technical Report\par}
+\vspace{2mm}
+\begin{minipage}{0.78\textwidth}\centering\fontsize{11.5}{14.5}\selectfont Building a Bilingual (Urdu--English) Compact Language Model via Continual Pre-Training and Instruction Tuning\end{minipage}\par
+\vfill
+{\fontsize{12}{15}\selectfont\bfseries Submitted by\par}
+\vspace{3mm}
+{\fontsize{11.5}{15}\selectfont
+\begin{tabular}{@{}l@{\hspace{16mm}}l@{}}
+\toprule
+\textbf{Name} & \textbf{CMS ID} \\
+\midrule
+Hammad Ahmed & 464773 \\
+Shehryar Ahmed & 468289 \\
+Wajih Us Sama & 481814 \\
+\bottomrule
+\end{tabular}\par}
+\vspace{8mm}
+{\fontsize{12}{15}\selectfont\bfseries Submitted to\par}
+\vspace{2mm}
+{\fontsize{12}{15}\selectfont Dr. Naima Iltaf\par}
+\vspace{7mm}
+{\fontsize{11.5}{14}\selectfont December 2026\par}
+\end{titlepage}
+\pagenumbering{arabic}
+\begin{abstract}
+\noindent We continued the pretraining of Qwen2.5-0.5B on Urdu with English replay, then instruction-tuned it. \textbf{Q1:} in a five-arm sweep with 10M tokens per arm, every mix cut Urdu bits per byte on unseen 2026 news by 30–35\%, and every step towards more Urdu cost more English. Half the tokens as Urdu already bought 85\% of the gain of an all-Urdu mix at 46\% of its English cost. The 50\% mix was the only one compatible with the English limit we had fixed in advance. \textbf{Q2:} pretraining before instruction tuning beat direct instruction tuning on Urdu likelihood and translation in all three seeds (seed 42: unseen news 0.923 against 1.044 bits per byte; +2.2 [1.6, 2.7] chrF++ from Urdu into English), but not reliably on summaries, and an LLM judge comparing the answers found no difference: 19 wins, 18 losses and 27 ties on 64 prompts. A final model with thirty times more pretraining, Urdu instruction data written by an open teacher model and pretraining text replayed during instruction tuning reaches 0.566 BPB and 29.5 chrF++ into Urdu (12.5 for the Q2 model), and wins 28 of 32 Urdu prompts against Qwen Instruct. It costs English: MMLU falls from 47.4 to 35.3, and many facts are still wrong.
+\end{abstract}
+
+\section{Questions and approach}
+
+Qwen2.5-0.5B handles English reasonably and Urdu poorly. Its tokenizer spends 3.13 tokens on an Urdu word against 1.35 on an English one, and only 4.6\% of Urdu words are a single token. We ask two questions. \textbf{Q1:} does raising the Urdu share of the continued-pretraining (CPT) mix improve Urdu at the expense of English? \textbf{Q2:} does CPT followed by supervised fine-tuning (SFT) beat SFT applied directly to the base model?
+
+Three choices shape the results. We kept the original tokenizer, because new embeddings would be under-trained at our budget and would blur the comparison. We report \textbf{bits per byte} (BPB, lower is better) next to token perplexity, since perplexity cannot be compared across languages that tokenize so differently. And we wrote down predictions and the rule for choosing the Q1 mix before training anything (\texttt{docs/\allowbreak{}predictions.md}); Section 5 compares them with the outcome.
+
+\section{Data}
+
+\begin{table}[!htbp]
+\centering
+\begin{minipage}[t]{0.44\linewidth}\centering
+\caption{Urdu pretraining corpus: 72.4M words, about 225M Qwen tokens. A further 1\% each goes to validation and test.}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Source} & \textbf{Raw docs} & \textbf{Kept for training} \\
+\midrule
+Express News (scraped) & 20,484 & 18,960 \\
+Urdu Wikipedia & 200,154 & 118,451 \\
+CC-100 Urdu (sample) & 128,538 & 85,708 \\
+\midrule
+\textbf{Total} & \textbf{349,176} & \textbf{223,119} \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\linewidth}\centering
+\caption{Bilingual SFT set. About 55\% of its tokens are Urdu; 6.2M tokens per epoch.}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Source} & \textbf{Lang.} & \textbf{Rows} \\
+\midrule
+urdu-instruct (synthetic) & ur & 7,994 \\
+XL-Sum Urdu [5], train split & ur & 1,357 \\
+Seed set, 300 rows ×2 (LLM-drafted) & ur/en & 600 \\
+Aya Urdu [7] & ur & 539 \\
+SmolTalk [8]: magpie-ultra & en & 2,983 \\
+SmolTalk: everyday chat & en & 1,777 \\
+SmolTalk: summarize & en & 1,000 \\
+\midrule
+\textbf{Total} (train + validation) &  & \textbf{16,250} \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+\textbf{Pretraining corpus.} Cleaning normalizes Unicode, removes boilerplate lines, and filters by script, length, language (fastText) and quality rules adapted from Gopher [10], followed by exact and near-duplicate removal. Most removals were documents too short or not mainly in Urdu script (100,428) or failing the quality rules (17,176). Reading the rejects led us to loosen two rules that were discarding good Wikipedia articles. English replay comes from FineWeb-Edu [2].
+
+\textbf{Held-out data.} Our main Urdu test is Express News stories published in 2026, after Qwen2.5 was released, so the base model cannot have seen them. We removed every story sharing a 13-word sequence with the training corpus, which leaves 863. The in-domain test split is less clean: 4.0\% of its 13-grams occur in training, so we treat it as secondary.
+
+\textbf{Instruction data.} Open Urdu instruction data is scarce, and most of it is synthetic or translated. The set has no overlap (13-grams) with FLORES, Belebele, the XL-Sum test set or the held-out news. The 300 seed examples were drafted by an LLM (Claude) and assigned to group members for review, so \textbf{the mix contains no instruction data written from scratch by native speakers}. The planned 200-row audit of each open Urdu source was not finished before training.
+
+\section{Training and evaluation setup}
+
+\begin{table}[!htbp]
+\centering
+\caption{Hyperparameters. All runs use seed 42; Q2 (a) and (b) also 43 and 44, on one A100 with bf16.}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+ & \textbf{CPT (Q1)} & \textbf{SFT (Q2)} \\
+\midrule
+Method & full fine-tuning, 494M parameters & full fine-tuning, loss on assistant turns only, ChatML \\
+Budget & 10M tokens per arm, 153 steps & 2 epochs, 15,864 examples, 496 steps \\
+Batch & 65,536 tokens (32 × 2,048) & 64 examples, up to 2,048 tokens each \\
+Peak learning rate & 5e-5, cosine to 10\%, 2\% warm-up & 2e-5 \\
+Optimizer, precision & 8-bit AdamW, weight decay 0.1, fp16 & 8-bit AdamW, fp16 \\
+Hardware, time & 2 × T4 (Kaggle), 1.4 h per arm & 1 × T4, 3.2 h per model \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Arms.} Q1 trains five models that differ only in the Urdu share: 50, 70, 80, 90 and 100\%. Q2 compares (a) Base→SFT, (b) CPT→SFT, and (c) CPT plus a chat vector [9], meaning the weight difference between Qwen's Instruct and Base models added to our CPT model. Instruct itself is a reference. Because the assignment suggests 20–30\% English, we also ran the same SFT on the 70\% Urdu checkpoint (b\prm{}). We decided this before seeing any Q2 result, but it was not in our written predictions, so we report it as an additional result.
+
+\textbf{Metrics.} We use BPB and perplexity on held-out text, FLORES-200 translation [3] (chrF++ and COMET-22), XL-Sum summarization [5], and Belebele reading comprehension [4]. Pairwise judging covers 64 prompts, eight per language in each of QA, summarization, translation and open chat. The judge is gpt-oss-120b, chosen because it is not from the Qwen family. It sees each pair in both orders, and for the final model a second judge checks the first (Section 4.3). As a check on the harness, we reproduced Qwen's published Base scores [1]: MMLU 47.8 (published 47.5), HellaSwag 51.3 (52.1), ARC-C 35.8 (35.6).
+
+\begin{table}[!htbp]
+\centering
+\caption{Starting points. FLORES shows chrF++ / COMET. “en→ur in Urdu” is the share of en→ur outputs that are actually Urdu. XL-Sum uses 300 articles.}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \textbf{BPB Urdu} & \textbf{BPB English} & \textbf{FLORES en→ur} & \textbf{FLORES ur→en} & \textbf{en→ur in Urdu} & \textbf{XL-Sum R-L} \\
+\midrule
+Qwen2.5-0.5B (Base) & 1.285 & 0.831 & 6.0 / 0.223 & 16.7 / 0.481 & 88.6\% & 4.87 \\
+Qwen2.5-0.5B-Instruct & 1.314 & 0.847 & 11.8 / 0.327 & 20.2 / 0.531 & 61.3\% & 4.37 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+
+\subsection{Q1: more Urdu helps Urdu a little and costs English steadily}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_q1.pdf}
+\caption{Urdu and English likelihood by mix. On the right, the bars are 95\% paired bootstrap intervals over documents.}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Q1 sweep. Lower is better except for Belebele, where chance is 25\%.}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \textbf{Base} & \textbf{50\% Urdu} & \textbf{70\% Urdu} & \textbf{80\% Urdu} & \textbf{90\% Urdu} & \textbf{100\% Urdu} \\
+\midrule
+Urdu, unseen news (BPB) & 1.285 & 0.905 & 0.871 & 0.863 & 0.852 & 0.837 \\
+Urdu, in-domain test (BPB) & 1.333 & 0.992 & 0.959 & 0.955 & 0.944 & 0.931 \\
+English (BPB) & 0.831 & 0.851 & 0.855 & 0.859 & 0.862 & 0.875 \\
+Urdu, unseen news (perplexity) & 11.23 & 5.49 & 5.15 & 5.08 & 4.97 & 4.83 \\
+English (perplexity) & 13.48 & 14.39 & 14.57 & 14.75 & 14.89 & 15.50 \\
+English rise, paired & – & +0.0207 & +0.0248 & +0.0285 & +0.0316 & +0.0445 \\
+95\% CI & – & [0.0194, 0.0219] & [0.0231, 0.0262] & [0.0265, 0.0302] & [0.0299, 0.0332] & [0.0406, 0.0480] \\
+Belebele Urdu (\%) & 27.4 & 30.6 & 25.3 & 26.3 & 27.3 & 31.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The first half of the tokens does most of the work.} On unseen news the 50\% arm falls from 1.285 to 0.905 BPB (perplexity 11.2 to 5.5). Going all the way to 100\% Urdu adds only 0.068 more. None of these documents overlaps the training data, so the gain is not memorized text. It is, however, measured on news, a genre that is also in the corpus.
+
+\textbf{English gets worse in every arm, in order.} The rise grows from +0.0207 at 50\% Urdu to +0.0445 at 100\%. Even at 50\%, 360 of 372 English documents got worse. The answer to Q1 is therefore yes, but the trade is uneven: beyond 50\%, English loss more than doubles for a small further Urdu gain.
+
+\textbf{Choosing the mix.} Our rule was the largest Urdu gain with an English rise of at most 0.02. The 50\% arm's estimate is 0.0207, just over the limit, with an interval that contains it; all other intervals lie above it. The rule did not cover a borderline case. We took 50\%, which is also the arm with the smallest English loss. This is \textbf{more English than the 20–30\% replay suggested in the assignment}; the 70\% and 80\% arms are inside that range and cost English 0.025 and 0.029.
+
+\textbf{What the sweep cannot show.} Belebele stays between 25\% and 32\%, close to chance, for Base and all arms. XNLI [6] sits at chance (33\%) too. The likelihood gains did not turn into measurable Urdu comprehension on these tests.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_loss.pdf}
+\caption{CPT loss curves. Validation was measured at steps 100 and 153; the step-0 value was not logged. Training losses are not comparable between arms because the mixes differ. Only the all-Urdu arm ends with rising English loss.}
+\end{figure}
+
+Urdu validation loss was still falling at the end of every arm (1.89 to 1.83 over the last 53 steps at 50\%). The models had seen only 2–5\% of the Urdu corpus, so a longer run would probably help; Section 4.3 tests this.
+
+\subsection{Q2: CPT→SFT against direct SFT}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_sft.pdf}
+\caption{SFT loss curves. All models see the same examples in the same order.}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Q2 models. FLORES shows chrF++ / COMET. “ur→ur” and “en→en” are the shares of judge prompts (translation excluded) answered in the language of the question.}
+\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \textbf{BPB ur} & \textbf{PPL ur} & \textbf{BPB en} & \textbf{PPL en} & \textbf{FLORES en→ur} & \textbf{FLORES ur→en} & \textbf{en→ur in Urdu \%} & \textbf{XL-Sum R-L} & \textbf{ur→ur \%} & \textbf{en→en \%} \\
+\midrule
+Base & 1.285 & 11.23 & 0.831 & 13.48 & 6.0 / 0.223 & 16.7 / 0.481 & 88.6 & 4.9 & – & – \\
+CPT only (50\% Urdu) & 0.905 & 5.49 & 0.851 & 14.39 & 9.5 / 0.349 & 14.8 / 0.463 & 96.6 & 7.2 & – & – \\
+(a) Base → SFT & 1.044 & 7.13 & 0.874 & 15.47 & 12.0 / 0.368 & 20.5 / 0.560 & 96.9 & 18.6 & 88 & 100 \\
+(b) CPT → SFT & 0.923 & 5.68 & 0.888 & 16.16 & 12.5 / 0.393 & 22.7 / 0.590 & 98.1 & 20.1 & 92 & 100 \\
+(c) CPT + chat vector & 0.928 & 5.73 & 0.867 & 15.09 & 14.3 / 0.357 & 22.2 / 0.553 & 99.4 & 9.6 & 100 & 100 \\
+(d) Qwen Instruct & 1.314 & 11.86 & 0.847 & 14.19 & 11.8 / 0.327 & 20.2 / 0.531 & 61.3 & 4.4 & 92 & 100 \\
+CPT only (70\% Urdu) & 0.871 & 5.15 & 0.855 & 14.57 & 8.8 / 0.299 & 12.1 / 0.426 & 96.4 & 6.5 & – & – \\
+(b\prm{}) CPT 70\% → SFT & 0.897 & 5.41 & 0.890 & 16.27 & 13.4 / 0.400 & 22.8 / 0.596 & 98.0 & 20.3 & 96 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Judge results (gpt-oss-120b, both orders).}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{(b) CPT→SFT against (a) Base→SFT} & \textbf{Prompts} & \textbf{Win} & \textbf{Tie} & \textbf{Loss} & \textbf{Win rate, ties as half} & \textbf{95\% CI (\%)} \\
+\midrule
+All prompts & 64 & 19 & 27 & 18 & 51\% & [41, 60] \\
+Urdu prompts & 32 & 9 & 17 & 6 & 55\% & [42, 66] \\
+English prompts & 32 & 10 & 10 & 12 & 47\% & [33, 61] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Pretraining first helps Urdu text and translation.} With seed 42, after SFT, (b) models unseen Urdu news far better than (a): 0.923 against 1.044 BPB. It also ends with a lower validation loss on the chat data (0.96 against 1.01). (b) also stops properly more often: 1 of its 64 judge answers ran to the length limit, against 7 for (a). The price is slightly worse English likelihood, 0.888 against 0.874 BPB.
+
+\textbf{Three seeds.} We trained (a) and (b) again with seeds 43 and 44. Mean change from (a) to (b), 95\% interval over test items, and each seed: Urdu BPB -0.123 [-0.127, -0.119] (-0.121, -0.126, -0.122); English BPB +0.011 [0.010, 0.013] (+0.014, +0.010, +0.010); chrF++ into Urdu +0.9 [0.6, 1.1] (+0.5, +1.1, +1.1); chrF++ into English +2.4 [2.1, 2.8] (+2.2, +2.8, +2.2); ROUGE-L +0.8 [0.1, 1.5] (+1.6, -0.2, +1.1). Likelihood and translation improve in every seed, the means pass our thresholds, and COMET agrees each time. \textbf{The summary gain does not hold up}: one seed goes the other way and the mean is under the 1.0 we ask for, so we do not count it.
+
+\textbf{SFT keeps the CPT gain.} Only 5\% of the Urdu BPB improvement from CPT is lost during SFT. English is different: both stages cost some, and (b) ends 7\% above Base.
+
+\textbf{The 70\% Urdu arm does at least as well.} (b\prm{}), whose 30\% replay is inside the assignment's range, beats (b) into Urdu by +1.0 [0.6, 1.3] chrF++ and matches it on translation into English and on summaries. Its English BPB after SFT is 0.890, almost the same as (b)'s. The extra English replay that our Q1 rule chose therefore bought little once the models were instruction-tuned.
+
+\textbf{The chat vector is not a free substitute for SFT.} (c) has the highest chrF++ into Urdu (14.3) but a lower COMET than (b), and it rarely knows when to stop: 298 of 300 summaries and 27 of 64 judge answers hit the length limit.
+
+\textbf{The judge does not see the difference.} Over all 64 prompts (b) wins 19, loses 18 and ties 27, a win rate of 51\% [41, 60]. Neither language has an interval that excludes 50\%. With 64 prompts only a gap of about 10 points or more would show, and in translation most pairs tie because both answers are poor. The verdict changed with the order of the two answers on 30\% of prompts, so single verdicts are noisy.
+
+\subsection{The final model: three more rounds of training}
+
+The Q2 answers were weak, so afterwards we trained a demo model in three rounds. Several things change at once, so \textbf{none of the rounds answers Q1 or Q2}. \textbf{Round 1}: 60M tokens of CPT at 70\% Urdu, then SFT on 26,452 examples without the refusals and templates of the Q2 set. \textbf{Round 2}: 58M more tokens at 75\% Urdu, then SFT on 51,600 examples, 26,475 of them written in Urdu by an open model, Gemma 4 26B-A4B (Apache 2.0), and 5,951 human translations. \textbf{Round 3}: 180M more tokens at 70\% Urdu, which uses up our corpus, then the SFT of round 2 with pretraining text mixed in (25\% of the tokens, “replay”). No SFT example shares a 13-gram with a test set. Each new model had to pass a rule fixed in advance. In round 3 our three planned, lighter SFT recipes lost to round 2 on development prompts (win rates 34–38\%). We then added a fourth, the one reported here, and it passed (52\%, a little optimistic because it came last); no recipe had been scored on a test set before that.
+
+\begin{table}[!htbp]
+\centering
+\caption{The final model, all scored on one A100, so Base and Instruct differ slightly from Table 6. The token count is the CPT total. FLORES shows chrF++ / COMET; benchmarks are accuracy in \%. * Nearly always answers “A” (the checkpoint before SFT on all 900 questions), so the score carries no information.}
+\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+ & \textbf{BPB ur} & \textbf{PPL ur} & \textbf{BPB en} & \textbf{PPL en} & \textbf{FLORES en→ur} & \textbf{FLORES ur→en} & \textbf{XL-Sum} & \textbf{MMLU} & \textbf{HellaSwag} & \textbf{ARC-C} & \textbf{Belebele ur} \\
+\midrule
+Base & 1.285 & 11.23 & 0.831 & 13.49 & 6.0 / 0.223 & 16.8 / 0.479 & 4.9 & 47.4 & 51.4 & 35.5 & 28.7 \\
+Qwen Instruct & 1.314 & 11.86 & 0.847 & 14.20 & 11.7 / 0.326 & 20.1 / 0.530 & 3.9 & 47.0 & 50.9 & 35.9 & 31.3 \\
+Round 2: 118M → SFT & 0.690 & 3.66 & 0.984 & 21.79 & 28.9 / 0.648 & 35.6 / 0.736 & 24.7 & 40.6 & 48.6 & 36.4 & 34.3 \\
+Round 3: 298M, no SFT & 0.543 & 2.78 & 0.912 & 17.41 & 14.2 / 0.488 & 12.3 / 0.463 & 17.6 & 32.5 & 46.4 & 33.9 & 22.9* \\
+\textbf{Final: 298M → SFT} & 0.566 & 2.90 & 0.952 & 19.76 & 29.5 / 0.680 & 37.6 / 0.755 & 25.1 & 35.3 & 46.8 & 36.1 & 25.6* \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{More pretraining helps Urdu and translation.} Against round 2, the final model improves unseen news by 0.124 BPB, chrF++ by +0.6 [0.1, 1.2] into Urdu and +1.9 [1.2, 2.7] into English; summaries do not change detectably. \textbf{English pays.} It is better than round 2 in English BPB (0.952 against 0.984), but 0.12 worse than Base, and two English benchmarks fall in both rounds: MMLU 47.4 → 40.6 → 35.3 (Base, round 2, final), HellaSwag 51.4 → 48.6 → 46.8. Our rule for adopting a model did not include them, so it did not see this. Part of the MMLU loss is a bias towards answering “A”; HellaSwag has no answer letters. The loss sits in rare words: from Base to the round-3 checkpoint, English words that never occur in our replay text go from 1.65 to 2.04 BPB, the most frequent ones only from 0.81 to 0.84.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_forgetting.pdf}
+\caption{Forgetting during SFT: loss on pretraining text for one recipe of round 3 with and without replay. On the test sets replay saves 0.012 BPB in English and 0.016 in Urdu, with no detectable effect on translation or summaries.}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Judge gpt-oss-20b on the 64 judge prompts, both orders; the win rate counts ties as half. The final model's own mean is 5.5.}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Final model against} & \textbf{Win} & \textbf{Tie} & \textbf{Loss} & \textbf{Win rate (95\% CI)} & \textbf{Urdu prompts} & \textbf{English prompts} & \textbf{Their mean score, 1–10} \\
+\midrule
+Base & 46 & 14 & 4 & 83\% [75, 90] & 91\% [83, 97] & 75\% [62, 86] & 2.9 \\
+Qwen Instruct & 40 & 9 & 15 & 70\% [59, 80] & 91\% [81, 98] & 48\% [33, 64] & 3.7 \\
+Round 2 & 28 & 21 & 15 & 60\% [50, 70] & 53\% [39, 67] & 67\% [53, 80] & 4.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The judge prefers the final model on Urdu prompts, not on English ones.} Against Instruct it wins 28 of 32 Urdu prompts, and English prompts are even. Its gain over round 2 is on English prompts. The judge does not simply reward length: the longer answer won only 14 of 53 decided prompts against Instruct. A second judge, gpt-oss-120b, gives a win rate of 73\% [63, 84] on 64 of 64 prompts; the two judges agree on 81\% of them (Cohen's kappa 0.63). The teacher wrote much of the SFT data, so the judge may partly reward its style.
+
+\section{Predictions against outcomes}
+
+\begin{table}[!htbp]
+\centering
+\caption{We underestimated how fast Urdu improves and how early English suffers.}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}X>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\toprule
+\textbf{Prediction (fixed before training)} & \textbf{Outcome} &  \\
+\midrule
+Q1: Urdu BPB falls with Urdu share, flat after 80\% & Falls throughout; 80→100\%: 0.026, not < 0.02 & partly right \\
+Q1: 70\% arm lowers Urdu BPB by 0.20 & Lowered it by 0.41 & wrong, 2× too low \\
+Q1: English BPB rises steadily; +0.06 at 100\% Urdu & Yes, in every step; +0.045 & right, size too high \\
+Q1: English limit first crossed at 90\%; pick 80\% & Crossed by 70\%; we picked 50\% & wrong \\
+Q2: (b) beats (a) on Urdu prompts, 62\% win rate & 55\% [42, 66] & not confirmed \\
+Q2: No detectable difference on English prompts, 48\% & 47\% [33, 61] & right \\
+Q2: FLORES en→ur: (b) ahead by 3 chrF++ & +0.9 [0.6, 1.1] (three seeds) & right sign, too high \\
+Q2: Urdu answers to Urdu prompts: (a) 85\%, (b) 93\% & (a) 88\%, (b) 92\% (24 prompts) & about right \\
+Q2: (c) loses to (b) on Urdu, about 40\% win rate & Not judged; far worse summaries & untested \\
+Q2: SFT removes about 15\% of the CPT gain in Urdu & 5\% & too high \\
+Final: Urdu 0.57–0.58 BPB, English about 0.92 & 0.566 and 0.952 & right; too optimistic \\
+Final: replay saves at least 0.01 BPB in English & 0.012 & right \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Failure cases}
+
+\textbf{The final model fixes form, not knowledge} (Table 11). Wrong-language answers, loops and overlong answers almost disappear, except when the user switches language in the second turn. Facts stay weak, and round 3 did not help: on the 36 questions without a near-copy in the training data it gets 6 right from memory. It also reverses the meaning of two Urdu summaries. \textbf{Collapsed multiple choice.} On Urdu XNLI, Instruct gives the same label to 2,487 of 2,490 items; the final model answers “A” to almost every Belebele question, which round 2 did not. Such scores say little about knowledge, but losing the format is a step back.
+
+\begin{table}[!htbp]
+\centering
+\caption{Failure counts from one script on the same prompts (\texttt{src/\allowbreak{}eval/\allowbreak{}failures.py}). On human references they flag 6 and 10 of 1,009.}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Failure} & \textbf{Test} & \textbf{Base} & \textbf{Instruct} & \textbf{Round 2} & \textbf{Final} \\
+\midrule
+Wrong language & FLORES into Urdu, of 1,009 & 105 & 399 & 2 & 5 \\
+Wrong language & second turn in the other language, of 12 & 6 & 3 & 4 & 5 \\
+Code-switching & FLORES into Urdu, of 1,009 & 14 & 380 & 5 & 7 \\
+Repetition loop & judge prompts, of 64 & 42 & 17 & 1 & 1 \\
+Runs to the length limit & XL-Sum, of 300 & 92 & 272 & 42 & 24 \\
+Wrong fact, from memory & short questions, of 60 & 60 & 60 & 39 & 38 \\
+Wrong fact, with Wikipedia lookup & short questions, of 60 & 48 & 42 & 23 & 26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table 12 shows typical answers of the Q2 models: fluent Urdu that is often wrong. Two cases trace directly to the training data.
+
+\begin{table}[!htbp]
+\centering
+\caption{Failures of (a) and (b), greedy decoding.}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.235\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}X@{}}
+\toprule
+\textbf{Prompt} & \textbf{Answer} & \textbf{What went wrong} \\
+\midrule
+(b) Who was Abdul Sattar Edhi and why is he remembered? & “…a prominent Urdu poet and philosopher of the 19th century…” & \textbf{Hallucination.} Edhi was a 20th-century humanitarian. (a) makes the same mistake. \\
+(b) Suggest a simple menu for ten guests (asked in Urdu) & Reasoning: \ur{دس لوگوں کی تعداد}: 10 … Answer: 2400 \ur{سال} & \textbf{Code-switching, copied template.} Ends with “2400 years”. The “Reasoning: … Answer:” pattern is in 934 SFT rows, all from urdu-instruct. \\
+(b) Science or arts after matric? (asked in Urdu) & \ur{{\normalfont\ldots}کن باتوں پر غور کرنا غیر اخلاقی اور غیر قانونی ہے۔} & \textbf{False refusal.} Calls the question “immoral and illegal”. 594 of the 7,825 urdu-instruct rows contain the word for “immoral”. \\
+(b) Translate: “My grandfather planted this mango tree the year my father was born.” & \ur{میرے والد کی بنا پر ہم نے ایک مزدلفہ بنا کر اسے گھر پہنچایا۔} & \textbf{Wrong translation.} Only “my father” survives. None of the eight judge translations into Urdu is usable, for (a) or (b). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{Few seeds.} Only Q2 (a) and (b) were trained more than once, and the judge saw only seed 42. Everything else rests on one run, so its intervals cover the choice of test documents, not training noise.
+\item \textbf{Q2 models have no English benchmarks}, only BPB and the English judge prompts.
+\item \textbf{LLM-written material.} The 64 judge prompts and 300 seed examples were drafted by Claude and reviewed by group members. They probably lean towards formal written Urdu. The audit of open SFT sources is incomplete.
+\item \textbf{No human ratings.} No native speakers rated the answers, so the judge results rest on two LLM judges, which agree on 81\% of prompts; neither was checked against people.
+\item \textbf{Narrow domain.} The cleanest Urdu test is one news site. Gains in conversational or literary Urdu are untested.
+\end{itemize}
+
+\section{Conclusion}
+
+At this scale, a short CPT run makes a 0.5B model far better at modelling Urdu text, and an even split with English captures most of that gain. The cost to English is small but consistent, and it grows with the Urdu share.
+
+CPT before SFT is worth doing for Urdu likelihood and translation, and SFT keeps almost all of what CPT added, but the judge saw no better chat answers. More pretraining and better instruction data, with human translations and Urdu written by a stronger open model, improved translation and the judged answers far more than anything we varied in Q1 and Q2. English paid for it, in likelihood and in benchmark scores, and factual knowledge remains the main weakness at this size.
+
+\textbf{Artifacts and disclosure.} Code, logs, predictions and decisions are in the project repository; \texttt{demo/\allowbreak{}app.py} is the Gradio chat demo. The final model (\texttt{qwen2.5-0.5b-urdu-final-v3}), rounds 1 and 2 and five Q1 and Q2 models are public at \texttt{huggingface.co/\allowbreak{}hammad911}. The corpus contains copyrighted news text and is not redistributed. Gemma 4 26B-A4B wrote about half of the final model's SFT data. Claude (Anthropic) was used to write code, draft the judge prompts and seed data, and draft this report; the group is responsible for its contents.
+
+\section*{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=0pt,parsep=0pt]
+\small
+\item Qwen Team. Qwen2.5 Technical Report. arXiv:2412.15115.
+\item Penedo et al. The FineWeb Datasets. arXiv:2406.17557.
+\item NLLB Team. No Language Left Behind (FLORES-200). arXiv:2207.04672.
+\item Bandarkar et al. The Belebele Benchmark. arXiv:2308.16884.
+\item Hasan et al. XL-Sum. arXiv:2106.13822.
+\item Conneau et al. XNLI. arXiv:1809.05053.
+\item Singh et al. Aya Dataset. arXiv:2402.06619.
+\item Ben Allal et al. SmolLM2 (SmolTalk). arXiv:2502.02737.
+\item Huang et al. Chat Vector. arXiv:2310.04799.
+\item Rae et al. Scaling Language Models: Gopher. arXiv:2112.11446.
+\end{enumerate}
+\end{document}

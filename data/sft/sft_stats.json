@@ -1,0 +1,33 @@
+{
+  "rows": {
+    "val": 325,
+    "train": 15925
+  },
+  "by_source": {
+    "smoltalk/everyday-conversations": 1777,
+    "urdu-instruct": 7994,
+    "smoltalk/smol-magpie-ultra": 2983,
+    "xlsum-train": 1357,
+    "seed-native": 600,
+    "smoltalk/smol-summarize": 1000,
+    "aya": 539
+  },
+  "by_lang": {
+    "en": 5860,
+    "ur": 10390
+  },
+  "by_provenance": {
+    "english": 5760,
+    "synthetic-urdu": 7994,
+    "native-task-derived": 1357,
+    "claude-draft": 600,
+    "human-partly-translated": 539
+  },
+  "dropped": {
+    "aya:xlsum_test_13gram": 1,
+    "aya:duplicate_prompt": 114,
+    "xlsum-train:xlsum_test_13gram": 143,
+    "smoltalk:duplicate_prompt": 18
+  },
+  "seed_native_rows": 300
+}
