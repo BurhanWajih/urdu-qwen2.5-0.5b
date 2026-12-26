@@ -413,7 +413,17 @@ At this scale, a short CPT run makes a 0.5B model far better at modelling Urdu t
 
 CPT before SFT is worth doing for Urdu likelihood and translation, and SFT keeps almost all of what CPT added, but the judge saw no better chat answers. More pretraining and better instruction data, with human translations and Urdu written by a stronger open model, improved translation and the judged answers far more than anything we varied in Q1 and Q2. English paid for it, in likelihood and in benchmark scores, and factual knowledge remains the main weakness at this size.
 
-\textbf{Code and model weights.} The code is at \href{https://github.com/BurhanWajih/urdu-qwen2.5-0.5b}{github.com/BurhanWajih/urdu-qwen2.5-0.5b}: scripts for data preprocessing (\texttt{src/\allowbreak{}data/\allowbreak{}}), CPT and SFT (\texttt{src/\allowbreak{}train/\allowbreak{}}, Hugging Face \texttt{transformers}, checked against \texttt{trl}'s SFTTrainer; \texttt{peft} for the optional LoRA mode) and evaluation (\texttt{src/\allowbreak{}eval/\allowbreak{}}), the Kaggle notebook and Modal runner, logs, predictions and decisions; \texttt{demo/\allowbreak{}app.py} is the Gradio chat demo. All models are full fine-tunes, so the Hub holds full checkpoints rather than LoRA adapters: the final model at \href{https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v3}{huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v3}, rounds 1 and 2 (\href{https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final}{…-final}, \href{https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v2}{…-final-v2}) and five Q1 and Q2 models at \href{https://huggingface.co/hammad911}{huggingface.co/hammad911}. The corpus contains copyrighted news text and is not redistributed. Gemma 4 26B-A4B wrote about half of the final model's SFT data. Claude (Anthropic) was used to write code, draft the judge prompts and seed data, and draft this report; the group is responsible for its contents.
+\textbf{Code and model weights.} The repository holds scripts for data preprocessing (\texttt{src/\allowbreak{}data/\allowbreak{}}), CPT and SFT (\texttt{src/\allowbreak{}train/\allowbreak{}}, Hugging Face \texttt{transformers}, checked against \texttt{trl}'s SFTTrainer; \texttt{peft} for the optional LoRA mode) and evaluation (\texttt{src/\allowbreak{}eval/\allowbreak{}}), the Kaggle notebook and Modal runner, logs, predictions, decisions and the Gradio demo (\texttt{demo/\allowbreak{}app.py}). All models are full fine-tunes, so the Hub holds full checkpoints rather than LoRA adapters.
+
+\begin{itemize}
+\item \textbf{Code:} \href{https://github.com/BurhanWajih/urdu-qwen2.5-0.5b}{github.com/BurhanWajih/urdu-qwen2.5-0.5b}
+\item \textbf{Final model:} \href{https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v3}{huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v3}
+\item \textbf{Round 2:} \href{https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v2}{huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v2}
+\item \textbf{Round 1:} \href{https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final}{huggingface.co/hammad911/qwen2.5-0.5b-urdu-final}
+\item \textbf{All models, including the five Q1 and Q2 models:} \href{https://huggingface.co/hammad911}{huggingface.co/hammad911}
+\end{itemize}
+
+The corpus contains copyrighted news text and is not redistributed. Gemma 4 26B-A4B wrote about half of the final model's SFT data. Claude (Anthropic) was used to write code, draft the judge prompts and seed data, and draft this report; the group is responsible for its contents.
 
 \section*{References}
 \begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=0pt,parsep=0pt]
