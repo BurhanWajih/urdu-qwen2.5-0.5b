@@ -1,4 +1,4 @@
-"""Build report/report.pdf. Every number comes from the result files. Usage: python report/figures.py && python report/build.py
+"""Build report/report.html, the source of the LaTeX report (report/build_tex.py -> report/latex/report.pdf). Every number comes from the result files. Usage: python report/figures.py && python report/build.py
 Sections that need Q2 are marked PENDING until results/eval/sft_* exist."""
 import json, math, os, subprocess
 import q2
@@ -278,7 +278,7 @@ The loss sits in rare words: from Base to the round-3 checkpoint, English words 
 <p>CPT before SFT is worth doing for Urdu likelihood and translation, and SFT keeps almost all of what CPT added, but the judge saw no better chat answers. More pretraining and better instruction data, with human
 translations and Urdu written by a stronger open model, improved translation and the judged answers far more than anything we varied in Q1 and Q2. English paid for it, in likelihood and in benchmark scores, and factual knowledge remains the main weakness at this size.</p>
 
-<p><b>Artifacts and disclosure.</b> Code, logs, predictions and decisions are in the project repository; <code>demo/app.py</code> is the Gradio chat demo. {RELEASE}five Q1 and Q2 models are public at <code>huggingface.co/hammad911</code>. The corpus contains copyrighted news text and is not redistributed. Gemma 4
+<p><b>Code and model weights.</b> The code is at <a href="https://github.com/BurhanWajih/urdu-qwen2.5-0.5b">github.com/BurhanWajih/urdu-qwen2.5-0.5b</a>: scripts for data preprocessing (<code>src/data/</code>), CPT and SFT (<code>src/train/</code>, Hugging Face <code>transformers</code>, checked against <code>trl</code>'s SFTTrainer; <code>peft</code> for the optional LoRA mode) and evaluation (<code>src/eval/</code>), the Kaggle notebook and Modal runner, logs, predictions and decisions; <code>demo/app.py</code> is the Gradio chat demo. All models are full fine-tunes, so the Hub holds full checkpoints rather than LoRA adapters: the final model at <a href="https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v3">huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v3</a>, rounds 1 and 2 (<a href="https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final">…-final</a>, <a href="https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v2">…-final-v2</a>) and five Q1 and Q2 models at <a href="https://huggingface.co/hammad911">huggingface.co/hammad911</a>. The corpus contains copyrighted news text and is not redistributed. Gemma 4
 26B-A4B wrote about half of the final model's SFT data. Claude (Anthropic) was used to write code, draft the judge prompts and seed data, and draft this report; the group is responsible for its contents.</p>
 <div class="refs"><h3>References</h3>
 <p>[1] Qwen Team. Qwen2.5 Technical Report. arXiv:2412.15115. &nbsp;[2] Penedo et al. The FineWeb Datasets. arXiv:2406.17557. &nbsp;[3] NLLB Team. No Language Left Behind (FLORES-200). arXiv:2207.04672.
@@ -286,6 +286,4 @@ translations and Urdu written by a stronger open model, improved translation and
 [8] Ben Allal et al. SmolLM2 (SmolTalk). arXiv:2502.02737. &nbsp;[9] Huang et al. Chat Vector. arXiv:2310.04799. &nbsp;[10] Rae et al. Scaling Language Models: Gopher. arXiv:2112.11446.</p></div>
 </body></html>"""
 open(os.path.join(ROOT, "report/report.html"), "w").write(html)
-subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                f"--print-to-pdf={ROOT}/report/report.pdf", f"file://{ROOT}/report/report.html"], check=True, capture_output=True)
-print("report.pdf built;", html.count('class="pend"'), "pending blocks")
+print("report/report.html built;", html.count('class="pend"'), "pending blocks. Next: python report/build_tex.py")

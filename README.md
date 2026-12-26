@@ -18,7 +18,7 @@ buffer, then instruction-tune it in ChatML. Two research questions get controlle
 | 5 | Final model, round 2: 58M more tokens of CPT at 75% Urdu, SFT on 51,600 examples written by Gemma 4 and human translation pairs (D18) | done: `results/eval/sft_v3_s42`; Urdu 0.691 bits/byte, FLORES en→ur 29.0 chrF++; judge (gpt-oss-20b) win rate 75% against Qwen Instruct, 62% against round 1 |
 | 5 | **Final model, round 3**: 180M more tokens of CPT at 70% Urdu, the round-2 SFT set with pretraining text mixed in as replay (D19-D20) | done: `results/eval_r3/e`, `results/judge_r3`; Urdu 0.566 bits/byte, FLORES en→ur 29.5 and ur→en 37.6 chrF++; judge (gpt-oss-20b) win rate 70% against Qwen Instruct (28 of 32 Urdu prompts won, English even), 60% against round 2. It costs English: MMLU 35.3 against 47.4 for Base |
 | – | Model weights | public: [huggingface.co/hammad911](https://huggingface.co/hammad911) (final model [`qwen2.5-0.5b-urdu-final-v3`](https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v3), its earlier rounds [`qwen2.5-0.5b-urdu-final-v2`](https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final-v2) and [`qwen2.5-0.5b-urdu-final`](https://huggingface.co/hammad911/qwen2.5-0.5b-urdu-final), plus five Q1/Q2 models) |
-| – | Report | `report/report.pdf`; the same text with the NUST cover page: `report/latex/report.pdf` (Word copy: `report/report.docx`) |
+| – | Report | `report/latex/report.pdf` |
 | – | Demo | `demo/app.py` |
 
 ## Layout
@@ -33,7 +33,7 @@ modal_app/  run.py  (round 3 and the extra Q2 seeds as named steps on Modal; pin
 notebooks/  kaggle_runner.ipynb  (Kaggle, GPU T4 x2) · push_hf.ipynb (uploads the weights)
 docs/       decisions.md · predictions.md · reproduction.md · team_tasks.md · training_data.md (rebuilding the training data)
 demo/       app.py  (Gradio chat)
-report/     figures.py · build.py · report.pdf · build_tex.py → latex/ (report.tex, report.pdf with the NUST cover page)
+report/     figures.py · build.py (→ report.html) · build_tex.py → latex/ (report.tex, report.pdf)
 tests/      test_bpb.py · test_judge.py · test_sft.py · checks of round 3 (check_*.py, compare_*.py, overlap_baseline.py)
 ```
 
@@ -51,7 +51,7 @@ GPU: upload `project_code.zip` (`scripts/package_code.sh`) and the corpus archiv
 
 Demo: `python demo/app.py` (downloads our final model, about 1 GB, the first time; `--model` takes another Hugging Face model id or a local folder; `--share` gives a public link).
 Modal (round 3, private volume `urdu-llm`): `modal run --detach modal_app/run.py --step <name>`; the steps and their order are listed in the file.
-Report: `python scripts/q2_significance.py && python scripts/q2_seeds.py && python report/figures.py && python report/fig_forgetting.py && python report/build.py` (needs Google Chrome for the PDF), then `python report/build_tex.py` for the LaTeX edition (needs tectonic and rsvg-convert).
+Report: `python scripts/q2_significance.py && python scripts/q2_seeds.py && python report/figures.py && python report/fig_forgetting.py && python report/build.py && python report/build_tex.py` → `report/latex/report.pdf` (needs tectonic and rsvg-convert; matplotlib 3.10.7 redraws the figures byte for byte).
 
 ## Ground rules
 - Comparisons across languages and models use **bits-per-byte**, not token perplexity (Qwen spends 2.3x more tokens per Urdu word).
