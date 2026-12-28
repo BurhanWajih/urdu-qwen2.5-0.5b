@@ -30,7 +30,23 @@ ADVICE = re.compile(r"چاہیے|چاہئے|کروں|کریں|لکھ(?:و|یں|�
 CSS = """.message, textarea, .answer {unicode-bidi: plaintext; text-align: start;}
 .message p, .message li, .answer p, .answer li {unicode-bidi: plaintext; text-align: start; font-size: 16px; line-height: 2.1;}
 .head h1 {line-height: 2.2; margin: 0;} button[role=tab], label span, textarea, .gallery, .gallery-item, td {line-height: 2.2 !important;}
-#before, #after {border: 1px solid var(--border-color-primary); border-radius: 8px; padding: 12px; min-height: 260px;}"""
+.gradio-container {max-width: 1100px !important; margin: 0 auto !important;}
+.head {background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 55%, #eff6ff 100%); border: 1px solid #d1fae5; border-radius: 16px; padding: 18px 24px !important; margin-bottom: 8px;}
+.head .head {background: none; border: none; border-radius: 0; padding: 0 !important; margin: 0;}
+.head h1 {color: #065f46; font-weight: 700;} .head p {color: #475569; margin: 4px 0 0;}
+button[role=tab][aria-selected=true] {color: #047857 !important; border-color: #10b981 !important; font-weight: 600;}
+#before, #after {background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; min-height: 260px; box-shadow: 0 1px 3px rgba(15, 23, 42, .05);}
+#after {border-color: #a7f3d0; background: #fcfffd;}"""
+# light, calm colours: off-white page, white cards, emerald accent; Noto Naskh Arabic for Urdu text when the fonts can be fetched
+THEME = gr.themes.Soft(primary_hue="emerald", secondary_hue="teal", neutral_hue="slate",
+                       font=[gr.themes.GoogleFont("Inter"), gr.themes.GoogleFont("Noto Naskh Arabic"), "system-ui", "sans-serif"]).set(
+    body_background_fill="#f7faf9", body_text_color="#1e293b", background_fill_primary="#ffffff", background_fill_secondary="#f8fafc",
+    block_background_fill="#ffffff", block_border_color="#e2e8f0", block_shadow="0 1px 3px rgba(15, 23, 42, .05)", block_radius="12px",
+    input_background_fill="#ffffff", input_border_color="#cbd5e1", input_border_color_focus="#10b981",
+    button_primary_background_fill="#059669", button_primary_background_fill_hover="#047857", button_primary_text_color="#ffffff")
+# always open in light mode, even when the computer is set to dark mode (Gradio follows the system setting otherwise)
+LIGHT = """() => { const u = new URL(window.location.href);
+  if (u.searchParams.get('__theme') !== 'light') { u.searchParams.set('__theme', 'light'); window.location.replace(u.href); } }"""
 
 
 class StopOnLoop(StoppingCriteria):
@@ -154,4 +170,4 @@ if __name__ == "__main__":
     ap.add_argument("--share", action="store_true")
     ap.add_argument("--port", type=int, default=7860)
     a = ap.parse_args()
-    build(a.model, a.original).launch(share=a.share, server_port=a.port, css=CSS)
+    build(a.model, a.original).launch(share=a.share, server_port=a.port, css=CSS, theme=THEME, js=LIGHT)
